@@ -1678,7 +1678,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v58 · 2026-11-27 (faster opening, series, faster search, rest day)';
+const APP_VERSION = 'v59 · 2026-12-01 (opens instantly, lighter updates)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -5601,7 +5601,14 @@ function contentSignature(rules) {
     .sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])));
 }
 
+// A PDF import or a backup restore under way: a new version of the app waits for it
+// to finish before it starts (see "Service worker" at the end).
+let fileWork = 0;
 async function importFiles(fileList) {
+  fileWork++;
+  try { return await importFilesNow(fileList); } finally { fileWork--; }
+}
+async function importFilesNow(fileList) {
   const all = [...fileList];
   // Accept a file if it looks like a PDF OR has no type info (iOS share/picker
   // often supplies an empty type and a name without ".pdf"). importPdf then
@@ -6516,6 +6523,10 @@ function cleanBackupBook(b) {
 }
 
 async function restoreBackup(file) {
+  fileWork++;   // a new version of the app waits for this (see importFiles)
+  try { return await restoreBackupNow(file); } finally { fileWork--; }
+}
+async function restoreBackupNow(file) {
   let payload;
   try { payload = JSON.parse(await file.text()); } catch (e) { payload = null; }
   const src = payload && payload.app === 'daily-mastery' && payload.data;
@@ -6919,16 +6930,60 @@ loadFirebase();   // after the first render, so sync never delays the screen
 warmSearch();
 if (mergedAtStart) setTimeout(() => toast(duplicateToast(mergedAtStart)), 600);
 
-// Service worker: keeps the installed (home-screen) app updating to the latest
-// build when online, instead of being stuck on a cached old version.
+// Service worker: the app opens at once from the copy saved on this device (sw.js),
+// and looks for a newer version in the background — as it opens, and each time it is
+// brought back to the screen. A new version is downloaded and saved while you use the
+// app; switching to it means starting the page again, so that happens only when it
+// can't get in your way: at once if the app hasn't been touched since it came on
+// screen, otherwise the next time you come back to it (or on "Update now").
 if ('serviceWorker' in navigator) {
-  let reloadedForUpdate = false;
-  // when a freshly-installed SW takes control, reload ONCE so the new code runs
-  // immediately — no more being stuck on a cached old version.
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloadedForUpdate) return;
-    reloadedForUpdate = true;
-    window.location.reload();
+  let touched = false, updateReady = false, restarting = false, hiddenAt = 0, pickedAt = 0;
+  for (const type of ['pointerdown', 'keydown', 'wheel']) {
+    window.addEventListener(type, () => { touched = true; }, { capture: true, passive: true });
+  }
+  // choosing a PDF or a backup file can take the app off screen for a while
+  for (const id of ['file-input', 'restore-input']) $(id).addEventListener('click', () => { pickedAt = Date.now(); });
+  const busy = () => {
+    const a = document.activeElement;
+    const typing = !!a && !!a.value && (a.tagName === 'TEXTAREA'
+      || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|file|range|color)$/.test(a.type)));
+    return fileWork > 0 || Date.now() - pickedAt < 120000 || typing;   // typing: something half-typed
+  };
+  const restart = () => {
+    if (restarting) return;
+    restarting = true;
+    flushSave();
+    location.reload();
+  };
+  // Is the page now saved on this device a newer one than this? (Not on a device's very
+  // first start, nor when this page already is the newest: then there's nothing to switch to.)
+  const newerPageSaved = async () => {
+    try {
+      const saved = await caches.match('index.html');
+      const m = saved && (await saved.text()).match(/const APP_VERSION = '([^']*)'/);
+      return !!m && m[1] !== APP_VERSION;
+    } catch (e) { return false; }
+  };
+  // The new version takes over as soon as it is installed, a moment before it has
+  // finished setting up (the earlier copies are still there till then): wait for that.
+  const setUp = (sw) => new Promise(done => {
+    const over = () => !sw || sw.state === 'activated' || sw.state === 'redundant';
+    if (over()) return done();
+    sw.addEventListener('statechange', () => { if (over()) done(); });
+    setTimeout(done, 10000);
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', async () => {
+    await setUp(navigator.serviceWorker.controller);
+    if (restarting || !(await newerPageSaved())) return;
+    if (!touched && !busy()) { restart(); return; }
+    updateReady = true;
+    toastAction('A new version is ready — it starts when you next come back', 'Update now', restart, 9000);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    touched = false;
+    // back after a while (not just a glance at a notification): the new version starts now
+    if (updateReady && Date.now() - hiddenAt > 30000 && !busy()) restart();
   });
   const registerWorker = () => {
     navigator.serviceWorker.register('sw.js').then(reg => {
@@ -6937,16 +6992,6 @@ if ('serviceWorker' in navigator) {
       // and again whenever the app is brought back to the foreground
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') check();
-      });
-      reg.addEventListener('updatefound', () => {
-        const nw = reg.installing;
-        if (!nw) return;
-        nw.addEventListener('statechange', () => {
-          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-            toast('Updating to the latest version…');
-            nw.postMessage && nw.postMessage('skipWaiting');
-          }
-        });
       });
     }).catch(() => { /* ignore */ });
   };
