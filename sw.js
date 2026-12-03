@@ -4,7 +4,7 @@
    new version (a new sw.js) is downloaded and saved while you use the app — the page
    decides when to switch to it (see "Service worker" at the end of index.html).
    Offline, everything the app ships with is here: icons, the PDF reader, Firebase. */
-const VERSION = 'v59-2026-12-01';
+const VERSION = 'v60-2026-12-03';
 const CACHE = 'daily-mastery-' + VERSION;   // the page, its manifest and icons: saved anew by each version
 // The libraries are big (about 1.9 MB) and seldom change, so they have a store of their own
 // that every version keeps: an update downloads only the page. Bump LIBS when one of them changes.

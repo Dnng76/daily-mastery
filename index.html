@@ -1678,7 +1678,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v59 · 2026-12-01 (opens instantly, lighter updates)';
+const APP_VERSION = 'v60 · 2026-12-03 (data kept safe, readable labels)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -1908,6 +1908,29 @@ function flushSave() {
       toast('⚠ Phone storage is full — couldn\'t save. Remove some books to free space.');
     }
   }
+  keepDataSafe();
+}
+
+// When an iPhone or iPad runs short of space, iOS may clear what websites have saved —
+// this app's whole library included — unless the app has asked to keep it ("persistent
+// storage"). Safari decides by itself, with no question on screen (an app on the Home
+// Screen is normally allowed), and once allowed it stays allowed. So the app asks as
+// soon as there is a book saved here (at startup, or when the first books are saved),
+// and on a later day again while it hasn't been allowed: at most once a day.
+const KEEP_ASKED_KEY = 'mastery_keep_asked';
+let keepCheckedOn = '';
+function keepDataSafe() {
+  const day = todayKey(), st = navigator.storage;
+  if (keepCheckedOn === day || !data.books.length || !st || typeof st.persist !== 'function') return;
+  keepCheckedOn = day;
+  (async () => {
+    try {
+      if (typeof st.persisted === 'function' && await st.persisted()) return;   // kept already
+      if (localStorage.getItem(KEEP_ASKED_KEY) === day) return;                   // asked today
+      localStorage.setItem(KEEP_ASKED_KEY, day);
+      await st.persist();
+    } catch (e) { /* not offered on this device: nothing to do */ }
+  })();
 }
 
 function uuid() {
@@ -2639,7 +2662,7 @@ function seriesMap() {
     const series = {
       key,
       name: stripLead((plain || list[0]).base),
-      color: list[0].b.color,
+      color: readableColor(list[0].b.color),
       ids: list.map(x => x.b.id)
     };
     for (const x of list) map.set(x.b.id, { series, part: x.part });
@@ -2653,10 +2676,57 @@ function bookShort(book) {
   const s = seriesMap().get(book.id);
   return s ? `${s.series.name} · Part ${s.part}` : stripLead(prettyName(book.name));
 }
-// The colour a book is drawn in: its series' colour, or its own.
+// The colour a book is drawn in: its series' colour, or its own (made readable, below).
 function tint(book) {
   const s = seriesMap().get(book.id);
-  return (s && s.series.color) || book.color;
+  return (s && s.series.color) || readableColor(book.color);
+}
+
+// A book's label prints its name in near-black (--on-book, #0a0a0c) on the book's colour,
+// and small text needs a contrast of 4.5:1 to read easily. A few of the colours given to
+// books past the first ten — the blue-to-purple shades — are too dark for that (3.6–3.9:1),
+// so such a colour is drawn just light enough to reach it, everywhere the book appears.
+// Every other colour is drawn exactly as saved, and the saved colour is never changed.
+const ON_BOOK_RGB = [10, 10, 12];
+const _readableColors = new Map();
+function readableColor(color) {
+  if (typeof color !== 'string') return color;
+  if (!_readableColors.has(color)) _readableColors.set(color, liftForLabel(color));
+  return _readableColors.get(color);
+}
+function liftForLabel(color) {
+  let rgb = null, hsl = null;
+  const m = color.match(/^hsl\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)%\s*,\s*(\d+(?:\.\d+)?)%\s*\)$/i);
+  if (m) { hsl = m.slice(1, 4).map(Number); rgb = hslToRgb(...hsl); }
+  else {
+    const x = (color.match(/^#([0-9a-f]{3,8})$/i) || [])[1];
+    if (x && (x.length === 3 || x.length === 4)) rgb = [0, 1, 2].map(i => parseInt(x[i] + x[i], 16));
+    else if (x && (x.length === 6 || x.length === 8)) rgb = [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16));
+    if (rgb) hsl = rgbToHsl(rgb);
+  }
+  if (!rgb || labelContrast(rgb) >= 4.5) return color;   // readable already, or a form not known here
+  let [h, s, l] = hsl;
+  do { l = Math.min(100, Math.floor(l) + 1); } while (l < 100 && labelContrast(hslToRgb(h, s, l)) < 4.5);
+  const one = (v) => Math.round(v * 10) / 10;
+  return `hsl(${one(h)}, ${one(s)}%, ${l}%)`;
+}
+function labelContrast(rgb) {
+  const lum = (c) => c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  return (lum(rgb) + 0.05) / (lum(ON_BOOK_RGB) + 0.05);
+}
+function hslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return [f(0), f(8), f(4)].map(v => Math.round(v * 255));
+}
+function rgbToHsl([r, g, b]) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (!d) return [0, 0, l * 100];
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, d / (1 - Math.abs(2 * l - 1)) * 100, l * 100];
 }
 function partOf(book) { const s = seriesMap().get(book.id); return s ? s.part : 0; }
 
@@ -6928,6 +6998,7 @@ writeTicks();
 renderAll();
 loadFirebase();   // after the first render, so sync never delays the screen
 warmSearch();
+keepDataSafe();   // asks the device to keep the library, if it isn't kept already
 if (mergedAtStart) setTimeout(() => toast(duplicateToast(mergedAtStart)), 600);
 
 // Service worker: the app opens at once from the copy saved on this device (sw.js),
