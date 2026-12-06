@@ -387,6 +387,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
      counts, "RULE 7", level badges, panel headings, day letters — were 10–11.5px. */
   .day-left { font-size: 0.75rem; color: var(--text-faint); margin-top: 2px; }
   .day-left.urgent { color: var(--red); }
+  /* The line under the title wraps inside its own column instead of pushing the 🔥 and the
+     ring onto a second row: it adds nothing to the column's width, and the column takes
+     the room the 🔥 and the ring leave. */
+  .brand { flex: 1 1 auto; }
+  .brand > div { flex: 1 1 auto; min-width: 0; }
+  .day-left { width: 0; min-width: 100%; }
   .header-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
   .streak-badge {
     font-size: 0.9rem;
@@ -438,13 +444,17 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     transition: background 0.15s, border-color 0.15s, color 0.15s;
     -webkit-tap-highlight-color: transparent;
   }
-  button:hover { background: var(--button-hover); border-color: var(--button-border-strong); }
+  /* Hover looks apply only where there is a pointer that hovers. On an iPhone a tapped
+     element keeps :hover until the next tap elsewhere — an unticked rule kept its green
+     ring and looked half-lived. Every :hover rule below sits in its own (hover: hover)
+     query, in place, so the order between rules is unchanged. */
+  @media (hover: hover) { button:hover { background: var(--button-hover); border-color: var(--button-border-strong); } }
   button:active { background: var(--button-active); }
   :is(button, input, a):focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
   button { min-height: 44px; }
   button:disabled { cursor: default; opacity: 0.45; }
   button.danger { color: var(--red); border-color: var(--danger-border); background: var(--danger-bg); }
-  button.danger:hover { background: var(--danger-hover); }
+  @media (hover: hover) { button.danger:hover { background: var(--danger-hover); } }
   button.icon-btn { padding: 10px; width: 44px; flex-shrink: 0; }
   .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
   .ui-icon { display: inline-block; width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
@@ -463,7 +473,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   #btn-browse { flex: 1 1 auto; min-width: 0; }
   #btn-find, #btn-theme { flex-shrink: 0; width: 52px; min-height: 52px; padding: 0; border-color: var(--browse-border); background: var(--browse-bg); }
   #btn-find .ui-icon, #btn-theme .ui-icon { color: var(--browse-icon); width: 22px; height: 22px; }
-  #btn-find:hover, #btn-theme:hover { background: var(--browse-hover); border-color: var(--cyan-edge); }
+  @media (hover: hover) { #btn-find:hover, #btn-theme:hover { background: var(--browse-hover); border-color: var(--cyan-edge); } }
   /* one-tap light/dark button: it shows where a tap takes you — a sun while the
      app is dark, a moon while it is light. Which one shows is decided here from
      <html data-theme>, so it is right however the look was changed. */
@@ -473,7 +483,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   #btn-browse { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 12px 16px; text-align: left; border-color: var(--browse-border); background: var(--browse-bg); }
   #btn-browse > .ui-icon:first-child { color: var(--browse-icon); width: 22px; height: 22px; }
   #btn-browse > .ui-icon:last-child { margin-left: auto; }
-  #btn-browse:hover { background: var(--browse-hover); border-color: var(--cyan-edge); }
+  @media (hover: hover) { #btn-browse:hover { background: var(--browse-hover); border-color: var(--cyan-edge); } }
   #btn-browse .filter-count { color: var(--text-dim); }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -516,7 +526,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     border: none; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--surface);
   }
   .menu-row:last-child { border-bottom: none; }
-  .menu-row:hover { background: var(--surface-2); }
+  @media (hover: hover) { .menu-row:hover { background: var(--surface-2); } }
   .menu-row .btn-content { gap: 12px; }
   .menu-row[hidden] { display: none; }
   .menu-note { font-size: 0.78rem; color: var(--text-dim); padding: 8px 14px; margin: 0; }
@@ -556,7 +566,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .list-group { grid-column: 1 / -1; margin: 6px 0 -6px; padding: 0 2px; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
   .list-group:first-child, .search-note + .list-group { margin-top: 0; }
   .streak-badge { cursor: pointer; }
-  .streak-badge:hover { border-color: var(--amber-border); }
+  @media (hover: hover) { .streak-badge:hover { border-color: var(--amber-border); } }
 
   /* ---------- When–then plan on the mission ---------- */
   .mission-plan { margin: 2px 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 0.9rem; line-height: 1.45; }
@@ -581,7 +591,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .dash-status { margin-top: 10px; font-size: 0.86rem; line-height: 1.45; color: var(--text-dim); }
   .dash-status b { color: var(--text); }
   .dash-status.dash-rest { margin-top: 6px; }
-  .dash-axis .rest-mark { font-size: 0.62rem; }
+  .dash-axis .rest-mark { font-size: 0.75rem; }
   .dash-meter { margin-top: 14px; }
   .dash-meter-track { height: 8px; border-radius: 999px; background: var(--amber-track); overflow: hidden; }
   .dash-meter-fill { height: 100%; min-width: 4px; border-radius: 999px; background: var(--amber-fill); }
@@ -612,6 +622,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .dash-level b { display: block; font-size: 1.05rem; }
   .dash-level span { font-size: 0.75rem; color: var(--text-dim); }
   .streak-badge.zero { color: var(--text-dim); }
+  /* today's state on the 🔥 (renderStreak): ✓ and a warm fill once today counts; the flame
+     dimmed while it doesn't yet; a red edge in the evening while the streak is at stake */
+  .streak-badge.banked { background: var(--amber-tint); border-color: var(--amber-border-strong); }
+  .streak-badge.pending .fl { opacity: 0.45; }
+  .streak-badge.at-risk, .streak-badge.at-risk:hover { border-color: var(--red); }
   .hist-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .hist-nav button { width: 44px; padding: 0; }
   .hist-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
@@ -626,7 +641,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .hist-day.today { outline: 2px solid var(--amber-fill); outline-offset: -2px; }
   /* a rest day: a day off that kept the streak going (see streakInfo) */
   .hist-day.rest { position: relative; }
-  .hist-day.rest::after { content: "💤"; position: absolute; top: 1px; right: 2px; font-size: 0.55rem; line-height: 1; }
+  .hist-day.rest::after { content: "💤"; position: absolute; top: 2px; right: 2px; font-size: 0.7rem; line-height: 1; }
   .hist-day.future, .hist-day.blank { background: transparent; color: var(--text-faint); }
   /* past days are buttons: tap one to see what you lived (a tooltip is no use on a phone) */
   button.hist-day { width: 100%; min-height: 0; padding: 0; border: 0; font-weight: 400; }
@@ -655,7 +670,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .hist-legend span { display: flex; align-items: center; gap: 8px; }
   .hl { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
   .hl.lv1 { background: var(--heat1-bg); } .hl.lv2 { background: var(--heat2-bg); } .hl.lv3 { background: var(--green); }
-  .hl-rest { width: 14px; font-style: normal; font-size: 0.7rem; text-align: center; line-height: 1; }
+  .hl-rest { width: 14px; font-style: normal; font-size: 0.75rem; text-align: center; line-height: 1; }
 
   /* ---------- Reminders ---------- */
   .rem-row { display: grid; gap: 6px; margin: 12px 0; }
@@ -676,7 +691,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .chip.active.neutral { color: var(--green-ink); background: var(--chip-on-bg); border-color: var(--chip-on-border); }
   .chip .btn-content { gap: 6px; }
   .chip .ui-icon { width: 15px; height: 15px; }
-  .chip:not(.active):hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+  @media (hover: hover) { .chip:not(.active):hover { color: var(--text); background: var(--surface-2); border-color: var(--border); } }
   /* one chip stands in for every book; tapping it opens the book picker */
   .chip-book { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; color: var(--text); border-color: var(--button-border); }
   .chip-book-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52vw; }
@@ -698,7 +713,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
     padding: 14px 6px; border: none; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent;
   }
-  .picker-row:hover { background: var(--surface-2); }
+  @media (hover: hover) { .picker-row:hover { background: var(--surface-2); } }
   .picker-row.active { background: var(--cyan-tint); }
   .picker-row .book-dot { width: 10px; height: 10px; }
   .picker-copy { flex: 1; min-width: 0; }
@@ -715,8 +730,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .picker-group { padding: 16px 6px 4px; font-size: 0.75rem; font-weight: 700; color: var(--text-faint); }
   .picker-meta.inside { color: var(--cyan); }   /* found by what the book says, not by its name */
   /* a rule's book tag doubles as a way into that book */
-  .book-link { cursor: pointer; }
-  .book-link:hover { filter: brightness(1.12); }
+  .book-link { cursor: pointer; position: relative; }
+  /* the tag is 24px tall: an invisible margin around it makes a finger-sized target
+     (a near miss opened the card instead of going to the book) */
+  .book-link::after { content: ''; position: absolute; inset: -10px -4px; }
+  @media (hover: hover) { .book-link:hover { filter: brightness(1.12); } }
   .book-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   .library-head .picker-options { margin-top: 8px; }
   .library-head .picker-options .book-results { margin-top: 0; }
@@ -743,6 +761,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .spotlight .std { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 18px; overflow-wrap: anywhere; max-width: 75ch; }
   .spotlight .spot-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
+  /* ---------- Yesterday's mission, until noon (renderGrace) ---------- */
+  .grace { background: var(--surface); border: 1px solid var(--amber-border-strong); border-radius: 14px; padding: 12px 14px 8px; margin: 0 0 20px; }
+  .grace-q { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+  .grace-rule { margin: 4px 0 10px; font-size: 0.85rem; line-height: 1.45; color: var(--text-dim); overflow-wrap: anywhere; }
+  .grace-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 4px; }
+  .grace-actions .link-btn { padding: 8px 12px; font-size: 0.9rem; }
+
   /* ---------- Today's Mission ---------- */
   .spotlight.mission .kicker { color: var(--amber); }
   .spotlight.mission.accomplished { border-bottom-color: var(--green-dim); }
@@ -764,12 +789,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .mission-body .para { color: var(--text-dim); overflow-wrap: anywhere; }
   .mission-body .standard-text { color: var(--text); font-weight: 500; border-left: 2px solid var(--cyan); padding: 2px 0 2px 14px; overflow-wrap: anywhere; }
   .lived-btn { font-weight: 700; border-color: var(--lived-bg); color: var(--lived-text); background: var(--lived-bg); padding: 10px 16px; }
-  .lived-btn:hover { background: var(--lived-hover); border-color: var(--lived-hover); }
+  @media (hover: hover) { .lived-btn:hover { background: var(--lived-hover); border-color: var(--lived-hover); } }
   .lived-btn.on { background: var(--lived-on-bg); border-color: var(--lived-on-border); color: var(--lived-on-text); }
-  .lived-btn.on:hover { background: var(--lived-on-hover); border-color: var(--lived-on-edge); }
+  @media (hover: hover) { .lived-btn.on:hover { background: var(--lived-on-hover); border-color: var(--lived-on-edge); } }
   .lived-btn.pop { animation: tick-pop 0.35s ease; }
   .link-btn { border: none; background: transparent; color: var(--text-dim); padding: 8px 6px; font-size: 0.8rem; }
-  .link-btn:hover { background: transparent; color: var(--text); }
+  @media (hover: hover) { .link-btn:hover { background: transparent; color: var(--text); } }
 
   /* ---------- Challenge ---------- */
   .challenge {
@@ -812,6 +837,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .challenge.finished h3 { font-size: 1.02rem; margin: 6px 0 4px; overflow-wrap: anywhere; }
   .challenge.finished p { font-size: 0.86rem; color: var(--text-dim); margin-bottom: 12px; }
   .ch-head-btns { display: flex; align-items: center; flex-shrink: 0; }
+  #ch-end { min-width: 44px; }
 
   /* ---------- Mission / challenge folded away once lived today ----------
      One short row that keeps the panel's coloured edge; a tap opens the panel again. */
@@ -822,9 +848,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     border-bottom: 1px solid var(--green-dim); border-left: 4px solid var(--green);
     padding: 6px 4px 12px 20px; margin: 0 0 24px;
   }
-  .today-fold:hover, .today-fold:active { background: transparent; border-color: var(--green-dim); border-left-color: var(--green); }
+  .today-fold:active { background: transparent; border-color: var(--green-dim); border-left-color: var(--green); }
+  @media (hover: hover) { .today-fold:hover { background: transparent; border-color: var(--green-dim); border-left-color: var(--green); } }
   .today-fold > .ui-icon { color: var(--text-faint); }
-  .today-fold:hover > .ui-icon { color: var(--text); }
+  @media (hover: hover) { .today-fold:hover > .ui-icon { color: var(--text); } }
   .fold-copy { display: block; min-width: 0; }
   .today-fold .kicker { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--green); }
   .fold-title { display: block; margin-top: 3px; font-size: 0.9rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -866,9 +893,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .card-actions .action-section-practice .btn-content { justify-content: flex-start; gap: 12px; }
   .card-actions .action-section-practice .ui-icon { width: 24px; height: 24px; stroke-width: 2; }
   .card-actions button[data-mission] { background: var(--mission-btn-bg); border-color: var(--mission-btn-border); }
-  .card-actions button[data-mission]:hover { background: var(--mission-btn-hover); border-color: var(--cyan-edge); }
+  @media (hover: hover) { .card-actions button[data-mission]:hover { background: var(--mission-btn-hover); border-color: var(--cyan-edge); } }
   .card-actions button[data-challenge] { background: var(--challenge-btn-bg); border-color: var(--challenge-btn-border); }
-  .card-actions button[data-challenge]:hover { background: var(--challenge-btn-hover); border-color: var(--amber-edge); }
+  @media (hover: hover) { .card-actions button[data-challenge]:hover { background: var(--challenge-btn-hover); border-color: var(--amber-edge); } }
   .card-actions button[data-mission].is-current { color: var(--cyan-ink); border-color: var(--cyan-border); background: var(--cyan-tint); }
   .card-actions button[data-challenge].is-current { color: var(--amber-ink); border-color: var(--amber-border-strong); background: var(--amber-tint); }
   @media (min-width: 600px) {
@@ -922,7 +949,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     transition: border-color 0.15s, background 0.15s, transform 0.08s ease;
     border-left-width: 4px;
   }
-  .card:hover { border-color: var(--card-hover-border); }
+  @media (hover: hover) { .card:hover { border-color: var(--card-hover-border); } }
   .card.open { grid-column: 1 / -1; cursor: default; }
   .card.done { background: var(--done-bg); }
   .card.done .card-title { color: var(--green-ink); }
@@ -967,8 +994,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     border-radius: 50%;
     z-index: -1;
   }
-  .tick:hover { background: transparent; }
-  .tick:hover::before { border-color: var(--green); }
+  @media (hover: hover) { .tick:hover { background: transparent; } }
+  @media (hover: hover) { .tick:hover::before { border-color: var(--green); } }
   .tick:active { transform: scale(0.9); background: transparent; }
   .tick.on { color: var(--on-accent); }
   .tick.on::before { background: var(--green); border-color: var(--green); }
@@ -1083,7 +1110,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .library-head .book-results { margin-top: 8px; }
   .book-row {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -1093,13 +1120,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .book-row:last-of-type { border-bottom: none; }
   .book-row-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
   .book-row-actions button { min-height: 44px; }
-  .reorder { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+  .reorder { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
   .reorder-btn {
-    padding: 0; width: 34px; height: 34px; min-height: 34px; line-height: 1; font-size: 0.7rem;
+    padding: 0; width: 44px; height: 44px; min-height: 44px; line-height: 1; font-size: 0.75rem;
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text-dim);
   }
   .reorder-btn:disabled { opacity: 0.3; cursor: default; }
-  .reorder-btn:not(:disabled):hover { color: var(--text); border-color: var(--text-faint); }
+  @media (hover: hover) { .reorder-btn:not(:disabled):hover { color: var(--text); border-color: var(--text-faint); } }
 
   /* Daily Focus size stepper */
   .focus-setting {
@@ -1135,7 +1162,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     font-weight: 600;
     padding: 9px 16px;
   }
-  .gbtn:hover { background: #f1f1f1; }
+  @media (hover: hover) { .gbtn:hover { background: #f1f1f1; } }
   .gbtn .gmark {
     font-weight: 700;
     font-size: 1rem;
@@ -1187,13 +1214,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .card-top-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; margin-left: auto; }
   .card-actions .star-btn { color: var(--button-text); }
   .card-actions .star-btn .ui-icon { color: var(--star); }
-  .card-actions .star-btn:hover { border-color: var(--star-border); background: var(--star-hover); }
+  @media (hover: hover) { .card-actions .star-btn:hover { border-color: var(--star-border); background: var(--star-hover); } }
   .card-actions .star-btn.on { color: var(--star-ink); border-color: var(--star-border); background: var(--star-bg); }
   .star-btn.pop { animation: tick-pop 0.35s ease; }
   .card.starred { border-color: var(--star-card-border); }
   .card-actions .hide-btn { color: var(--button-text); }
   .card-actions .hide-btn .ui-icon { color: var(--hide-icon); }
-  .card-actions .hide-btn:hover { color: var(--hide-ink); border-color: var(--hide-border); background: var(--hide-hover); }
+  @media (hover: hover) { .card-actions .hide-btn:hover { color: var(--hide-ink); border-color: var(--hide-border); background: var(--hide-hover); } }
   .card-actions .hide-btn.restore { color: var(--cyan-ink); border-color: var(--cyan-border); background: var(--cyan-tint); }
   .card-actions .hide-btn.restore .ui-icon { color: var(--cyan); }
   .hidden-row {
@@ -1237,7 +1264,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   #import-diag h4 { color: var(--amber); font-size: 0.8rem; margin-bottom: 6px; }
   #import-diag code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--cyan); word-break: break-all; }
   #import-diag .diag-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  #import-diag .diag-actions button { font-size: 0.78rem; padding: 5px 12px; min-height: 36px; }
+  #import-diag .diag-actions button { font-size: 0.78rem; padding: 5px 12px; min-height: 44px; }
   .book-warn { color: var(--amber); }
 
   /* ---------- Book section headers in grid ---------- */
@@ -1256,7 +1283,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     -webkit-tap-highlight-color: transparent;
     transition: background 0.15s;
   }
-  .section-header:hover { background: var(--surface-2); }
+  @media (hover: hover) { .section-header:hover { background: var(--surface-2); } }
   .section-header.sec-open { background: var(--surface-2); }
   .section-header .book-tag { flex: 1; min-width: 0; white-space: normal; }
   .section-count { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -1270,16 +1297,16 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   .sec-bar-fill { display: block; height: 100%; border-radius: 999px; transition: width 0.3s ease; }
   .collapse-arrow { padding: 2px 8px; font-size: 0.8rem; border: none; background: transparent; color: var(--text-faint); flex-shrink: 0; }
-  .collapse-arrow:hover { background: transparent; color: var(--text); }
+  @media (hover: hover) { .collapse-arrow:hover { background: transparent; color: var(--text); } }
   /* a series: one row for its parts; opened, the parts are listed under it, set in */
-  .series-parts { font-size: 0.72rem; color: var(--text-dim); white-space: nowrap; }
+  .series-parts { font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
   .section-header.part-header { margin-left: 18px; }
 
   /* ---------- Rename in library ---------- */
   .rename-btn { padding: 4px 8px; font-size: 0.95rem; line-height: 1; border: none; background: transparent; vertical-align: middle; margin-left: 2px; opacity: 0.75; }
-  .rename-btn:hover { background: transparent; opacity: 1; }
+  @media (hover: hover) { .rename-btn:hover { background: transparent; opacity: 1; } }
   .book-name-text { display: block; min-height: 44px; width: 100%; padding: 4px 0; border: 0; border-radius: 0; background: transparent; text-align: left; font: inherit; overflow-wrap: anywhere; }
-  .book-name-text:hover { background: transparent; color: var(--cyan); text-decoration: underline; }
+  @media (hover: hover) { .book-name-text:hover { background: transparent; color: var(--cyan); text-decoration: underline; } }
 
   /* ---------- Rename modal ---------- */
   .rename-modal { max-width: 400px; border-radius: 16px; }
@@ -1298,7 +1325,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   .rename-field:focus { border-color: var(--green); }
   .primary-btn { background: var(--green); border-color: var(--green); color: var(--on-accent); font-weight: 600; }
-  .primary-btn:hover { background: var(--green-hover); border-color: var(--green-hover); }
+  @media (hover: hover) { .primary-btn:hover { background: var(--green-hover); border-color: var(--green-hover); } }
   .mission-body h4 { font-size: 0.75rem; }
   .mission-body h4, .spotlight .kicker, .challenge .kicker, .lvl, .ver-mark, .section-label { letter-spacing: 0; }
   @media (min-width: 760px) {
@@ -1341,7 +1368,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     display: block; width: 100%; margin: 0 0 22px; padding: 10px 14px 11px; text-align: left;
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-weight: 400;
   }
-  .reward-strip:hover { background: var(--surface-2); border-color: var(--amber-border); }
+  .reward-strip[hidden] { display: none; }
+  @media (hover: hover) { .reward-strip:hover { background: var(--surface-2); border-color: var(--amber-border); } }
+  .rs-today { font-size: 0.75rem; font-weight: 700; color: var(--amber); white-space: nowrap; }
   .rs-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
   .rs-level { font-size: 0.95rem; font-weight: 800; color: var(--amber-ink); white-space: nowrap; }
   .rs-rank { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1521,6 +1550,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 
   <button class="reward-strip" id="reward-strip" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
 
+  <div id="grace-box"></div>
   <div id="spotlight-box"></div>
   <div id="challenge-box"></div>
 
@@ -1578,7 +1608,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 <div class="modal-backdrop" id="rename-modal">
   <div class="modal rename-modal" role="dialog" aria-modal="true" aria-labelledby="rename-title">
     <h3 id="rename-title">Rename book</h3>
-    <input type="text" id="rename-input" class="rename-field" autocomplete="off" placeholder="Book name">
+    <input type="text" id="rename-input" class="rename-field" autocomplete="off" placeholder="Book name" enterkeyhint="done">
     <div class="modal-footer">
       <button id="rename-cancel">Cancel</button>
       <button id="rename-save" class="primary-btn" data-icon="Check">Save</button>
@@ -1691,7 +1721,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 <div class="modal-backdrop" id="reminders-modal">
   <div class="modal reminders-modal" role="dialog" aria-modal="true" aria-labelledby="reminders-title">
     <div class="modal-heading"><h3 id="reminders-title">Daily reminders</h3><button id="reminders-close" data-icon="X" title="Close" aria-label="Close"></button></div>
-    <p class="menu-note">Adds two repeating events to your phone's calendar, so you get a real alert every day — each links back to this app:</p>
+    <p class="menu-note">Adds two repeating events to your phone's calendar, so you get a real alert every day. When one goes off, open Mastery from your Home Screen:</p>
     <div class="rem-row"><span>☀️ <b>7:30 am</b> — Pick today's mission</span></div>
     <div class="rem-row"><span>🌙 <b>9:00 pm</b> — Did you live it?</span></div>
     <div class="modal-footer">
@@ -1753,7 +1783,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v61 · 2026-12-06 (rewards: points, levels, badges)';
+const APP_VERSION = 'v62 · 2026-12-06 (safer sync, today counts ✓, yesterday fix-up)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -1867,6 +1897,7 @@ function writeTicks() {
 function refreshDaylog() {
   const log = data.daylog || (data.daylog = {});
   const missions = (data.plan && data.plan.missions) || {};
+  const settledFrom = opsCutoff();
   for (const k of Object.keys(data)) {
     if (!k.startsWith('ticks_') || !Array.isArray(data[k])) continue;
     const day = k.slice(6), ticks = data[k], ms = missions[day], cur = log[day];
@@ -1874,8 +1905,11 @@ function refreshDaylog() {
     if (ms ? missionLivedOn(ms, ticks) : (cur && cur.m)) rec.m = 1;
     // today's goal is set when the day's record starts and can only come down
     // during the day; a past day keeps the goal it was lived under
-    const g = day === currentDay ? Math.min((cur && cur.g) || focusSize, focusSize) : (cur && cur.g);
+    const g = day === currentDay ? focusGoalToday(cur) : (cur && cur.g);
     if (g) rec.g = g;
+    // a day past the reach of unticking is settled: its record can rise (a late tick from
+    // your other device) but never drop — a partial tick list (an old backup) can't lower it
+    if (cur && day < settledFrom) { rec.t = Math.max(rec.t, cur.t || 0); if (cur.m) rec.m = 1; }
     if (!rec.t && !rec.m) { if (cur) delete log[day]; continue; }
     if (!cur || cur.t !== rec.t || (cur.m || 0) !== (rec.m || 0) || (cur.g || 0) !== (rec.g || 0)) log[day] = rec;
   }
@@ -1908,6 +1942,26 @@ function remoteMissingOurLog(remoteLog) {
 
 // The number of rules that made "Focus done" on that day (older records: today's size).
 function dayGoal(r) { return (r && r.g) || focusSize; }
+// Today's number: your Focus size — or every rule you have, when the library holds fewer
+// (then Focus lists them all, and living them all counts, as the ring says). Once today's
+// record has started it can only come down. An empty library (books still on their way,
+// or all removed) never lowers it, nor does a library that hasn't all arrived yet.
+function focusGoalToday(cur) {
+  const eligible = data.books.length && libraryComplete() ? allRules().filter(r => !isHidden(r.uid)).length : 0;
+  const cap = eligible > 0 ? Math.min(focusSize, eligible) : focusSize;
+  return Math.min((cur && cur.g) || cap, cap);
+}
+
+// Is this device's whole library here? Signed in: once the cloud's books have arrived. A
+// device that was signed in before, while its sign-in hasn't come back yet: not yet. (The
+// goal syncs and devices keep the smaller one, so a phone still filling up mustn't lower it.)
+function libraryComplete() {
+  try {
+    if (fbUser) return booksSeen;
+    if (!authChecked && localStorage.getItem(SYNC_WAS_ON_KEY) === '1') return false;
+  } catch (e) { return false; }   // (also while the sync code hasn't been read yet)
+  return true;
+}
 
 // Does this day count toward the streak? Lived your mission, or finished Focus.
 function dayCounts(day) {
@@ -1919,6 +1973,7 @@ function dayCounts(day) {
 // legacy blob marks everything dirty once, then writes stay per-book forever.
 const dirtyBookIds = new Set();
 const removedBookIds = new Set();
+let booksWriteFailed = false;   // the last book write failed (storage full) → see saveCloudTs
 if (needsLocalMigration) for (const b of data.books) dirtyBookIds.add(b.id);
 
 // Migration: give every rule a stable unique id. assignRuleIds keeps id = number
@@ -1947,8 +2002,9 @@ function writeBooks() {
     localStorage.setItem(INDEX_KEY, JSON.stringify(data.books.map(b => b.id)));
     localStorage.removeItem(STORE_KEY);  // drop legacy blobs once migrated
     localStorage.removeItem(BOOKS_KEY);
+    booksWriteFailed = false;
     return true;
-  } catch (e) { return false; }
+  } catch (e) { booksWriteFailed = true; return false; }
 }
 
 // Write both halves at once (used by the sync merge).
@@ -1974,16 +2030,19 @@ function save() {
   scheduleSync();
 }
 
-function flushSave() {
+function flushSave() {   // → false when the books could not be written
   clearTimeout(persistTimer);
   writeTicks();
+  let ok = true;
   if (booksDirty) {
     booksDirty = false;
     if (!writeBooks()) {
+      ok = false;
       toast('⚠ Phone storage is full — couldn\'t save. Remove some books to free space.');
     }
   }
   keepDataSafe();
+  return ok;
 }
 
 // When an iPhone or iPad runs short of space, iOS may clear what websites have saved —
@@ -2133,16 +2192,40 @@ function invalidateRules() { _allRulesCache = null; _ruleByUid = null; _focusCac
 
 // Local book edits (import/remove/rename) sync per-book: only the touched
 // records are recompressed and pushed, never the whole library.
+// The list of books still to upload is kept on this device (mastery_cloud_pending): an
+// edit made offline, while signed out, or just before the phone closed the app still goes
+// up later — without it the older cloud copy came back over the edit at the next start.
 const cloudDirtyBooks = new Set();
 const cloudRemovedBooks = new Set();
+const bookGen = new Map();   // book id → edits made: an upload clears only the edits it carried
+let cloudTs = null, cloudTsDirty = false;   // the cloud copies held here: { uid, ts: { id: ts } } — see "Cloud sync"
+const CLOUD_PENDING_KEY = 'mastery_cloud_pending';
+function saveCloudPending() {
+  try {
+    if (!cloudDirtyBooks.size && !cloudRemovedBooks.size) localStorage.removeItem(CLOUD_PENDING_KEY);
+    else localStorage.setItem(CLOUD_PENDING_KEY, JSON.stringify({ dirty: [...cloudDirtyBooks], removed: [...cloudRemovedBooks] }));
+  } catch (e) { /* ignore */ }
+}
+(function loadCloudPending() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(CLOUD_PENDING_KEY)); } catch (e) { /* ignore */ }
+  if (!p || typeof p !== 'object') return;
+  const have = new Set(data.books.map(b => b.id));
+  for (const id of Array.isArray(p.dirty) ? p.dirty : []) if (have.has(id)) cloudDirtyBooks.add(id);
+  for (const id of Array.isArray(p.removed) ? p.removed : []) if (!have.has(id)) cloudRemovedBooks.add(id);
+})();
+const bumpBookGen = (id) => bookGen.set(id, (bookGen.get(id) || 0) + 1);
 function booksChanged(...ids) {
   invalidateRules();
-  for (const id of ids) { dirtyBookIds.add(id); cloudDirtyBooks.add(id); }
+  for (const id of ids) { dirtyBookIds.add(id); cloudDirtyBooks.add(id); bumpBookGen(id); }
+  saveCloudPending();
 }
 function bookRemoved(id) {
   invalidateRules();
   dirtyBookIds.delete(id); cloudDirtyBooks.delete(id);
-  removedBookIds.add(id); cloudRemovedBooks.add(id);
+  removedBookIds.add(id); cloudRemovedBooks.add(id); bumpBookGen(id);
+  forgetCloudTs(id);
+  saveCloudPending();
 }
 // A rule's stable identity. Uses rule.id when present (assigned at import so
 // compendium PDFs with repeating rule NUMBERS still tick independently);
@@ -2309,6 +2392,13 @@ function setFocusSize(n) {
   renderAll();
 }
 
+// Was this tick on a past day made before today began? A tick added to yesterday this
+// morning ("Yesterday's mission: did you live it?") is left out of today's Focus draw, so
+// it changes tomorrow's list, not the one you are working through — the same on every device.
+function tickedBeforeToday(day, uid) {
+  const e = data.tickOps && data.tickOps[day] && data.tickOps[day][uid];
+  return !(e > 0 && e >= dayStartMs());
+}
 // uid -> day number of most recent tick strictly before today
 function lastTickedMap() {
   const map = {};
@@ -2317,7 +2407,7 @@ function lastTickedMap() {
     const day = k.slice(6);
     if (day >= currentDay) continue;
     const dn = Math.floor(Date.parse(day + 'T00:00:00') / 86400000);
-    for (const uid of data[k] || []) if (!(uid in map) || dn > map[uid]) map[uid] = dn;
+    for (const uid of data[k] || []) if (tickedBeforeToday(day, uid) && (!(uid in map) || dn > map[uid])) map[uid] = dn;
   }
   return map;
 }
@@ -2331,8 +2421,9 @@ function getDailyFocus() {
   // days lived BEFORE today (so the selection stays fixed while you tick today)
   const pastLived = {};
   for (const k of Object.keys(data)) {
-    if (!k.startsWith('ticks_') || k.slice(6) >= currentDay) continue;
-    for (const uid of data[k] || []) pastLived[uid] = (pastLived[uid] || 0) + 1;
+    const day = k.slice(6);
+    if (!k.startsWith('ticks_') || day >= currentDay) continue;
+    for (const uid of data[k] || []) if (tickedBeforeToday(day, uid)) pastLived[uid] = (pastLived[uid] || 0) + 1;
   }
   const scored = all.map(r => {
     let score = (r.uid in last) ? Math.min(dayN - last[r.uid], NEVER_TICKED) : NEVER_TICKED;
@@ -2342,10 +2433,15 @@ function getDailyFocus() {
   // Most-neglected first. Ties (e.g. the hundreds of never-lived rules) break by a
   // per-day shuffle — the old alphabetical tie-break filled Focus with one book.
   // Same inputs on every device → same list on phone and iPad.
-  scored.sort((a, b) => b.score - a.score || a.shuffle - b.shuffle);
+  // A book added today joins tomorrow's draw: today its rules only fill slots the rest of
+  // the library can't, and it doesn't change how many each book may bring — so adding a
+  // book (here or on your other device) doesn't swap out rules you have already lived today.
+  const fresh = new Set(data.books.filter(b => b.importedAt === currentDay).map(b => b.id));
+  const settled = data.books.length - fresh.size;
+  scored.sort((a, b) => (fresh.has(a.book) - fresh.has(b.book)) || b.score - a.score || a.shuffle - b.shuffle);
   // At most `cap` rules per book so the day draws from several books;
   // top up from the rest if the library is too small to fill the set that way.
-  const cap = Math.max(2, Math.ceil(focusSize / Math.max(1, data.books.length)));
+  const cap = Math.max(2, Math.ceil(focusSize / Math.max(1, settled || data.books.length)));
   const picked = [], taken = new Set(), perBook = new Map(), skipped = [];
   const room = (s) => (perBook.get(s.book) || 0) < cap;
   const take = (s) => { picked.push(s.uid); taken.add(s.uid); perBook.set(s.book, (perBook.get(s.book) || 0) + 1); };
@@ -2354,17 +2450,23 @@ function getDailyFocus() {
   // else. The other half is always drawn from the whole library. Before, every
   // starred rule went in first — star a Focus-ful of rules and nothing else in
   // the library ever surfaced again. (A Focus of 1 alternates: star day, library day.)
+  // The stars as they stood when today began: starring a rule now changes tomorrow's list,
+  // not the one you are working through (hiding a rule still takes it out at once).
   const starSlots = focusSize === 1 ? dayN % 2 : Math.floor(focusSize / 2);
   for (const s of scored) {
     if (picked.length >= starSlots) break;
-    if (isStarred(s.uid) && room(s)) take(s);
+    if (starredAtDayStart(s.uid) && room(s)) take(s);
   }
+  // (a book added today waits until even the over-the-cap rules of the rest are used —
+  // unless every book is new today, as on the first day)
+  const late = [], freshWaits = settled > 0;
   for (const s of scored) {
     if (picked.length >= focusSize) break;
     if (taken.has(s.uid)) continue;
-    if (room(s)) take(s); else skipped.push(s.uid);
+    if (freshWaits && fresh.has(s.book)) late.push(s.uid);
+    else if (room(s)) take(s); else skipped.push(s.uid);
   }
-  for (const uid of skipped) { if (picked.length >= focusSize) break; picked.push(uid); }
+  for (const uid of [...skipped, ...late]) { if (picked.length >= focusSize) break; picked.push(uid); }
   _focusCache = new Set(picked);
   _focusDay = currentDay;
   return _focusCache;
@@ -2436,6 +2538,22 @@ function plan() {
 function markOf(uid) { const m = data.plan && data.plan.marks && data.plan.marks[uid]; return m ? m.v : null; }
 function isStarred(uid) { return markOf(uid) === 'star'; }
 function isHidden(uid) { return markOf(uid) === 'hide'; }
+// A mark changed today also keeps what it was at midnight (`was`), so today's Focus can be
+// drawn from the stars as they stood when the day began — the same on every device, as the
+// field syncs with the mark. (A mark written today by an older version has no `was`: then
+// its current value is used, as before.)
+function dayStartMs() { const [y, m, d] = currentDay.split('-').map(Number); return new Date(y, m - 1, d).getTime(); }
+function starredAtDayStart(uid) {
+  const m = data.plan && data.plan.marks && data.plan.marks[uid];
+  if (!m) return false;
+  if (!(m.at >= dayStartMs())) return m.v === 'star';
+  return 'was' in m ? m.was === 'star' : m.v === 'star';
+}
+function markEntry(uid, v) {   // the new mark, keeping what it was at midnight
+  const old = plan().marks[uid];
+  const was = !old ? null : !(old.at >= dayStartMs()) ? old.v : ('was' in old ? old.was : old.v);
+  return { v: v || null, at: Math.max(Date.now(), ((old && old.at) || 0) + 1), was: was || null };
+}
 function markCount(v) {
   let n = 0;
   for (const [uid, m] of Object.entries((data.plan && data.plan.marks) || {})) if (m && m.v === v && ruleByUid(uid)) n++;
@@ -2448,8 +2566,8 @@ function toggleMark(uid, v) {
   const p = plan();
   const prev = markOf(uid);
   const next = prev === v ? null : v;
-  p.marks[uid] = { v: next, at: Math.max(Date.now(), (p.marks[uid]?.at || 0) + 1) };
-  _focusCache = null;            // hiding/starring changes what today's Focus draws from
+  p.marks[uid] = markEntry(uid, next);
+  _focusCache = null;            // hiding changes what today's Focus draws from (starring: tomorrow's)
   save();
   renderAll();
   const hit = ruleByUid(uid);
@@ -2462,8 +2580,7 @@ function toggleMark(uid, v) {
 
 function setMark(uid, v) {
   if (!ruleByUid(uid)) return;
-  const marks = plan().marks;
-  marks[uid] = { v: v || null, at: Math.max(Date.now(), (marks[uid]?.at || 0) + 1) };
+  plan().marks[uid] = markEntry(uid, v);
   _focusCache = null;
   save();
   renderAll();
@@ -2494,6 +2611,7 @@ function setMission(uid) {
   todayOpenUid = null;
   planEditing = true;          // straight into "When ___, I will ___"
   renderToday();
+  renderStatus();   // a rule you'd already lived → today may count now
   window.scrollTo({ top: 0, behavior: 'smooth' });
   toast('⚔️ Mission set — now decide when you\'ll do it');
 }
@@ -2505,6 +2623,7 @@ function clearMission() {
   plan().missions[currentDay] = { uid: null, at: Math.max(Date.now(), ((cur && cur.at) || 0) + 1), ...credit };
   save();
   renderToday();
+  renderStatus();
   if (credit.was) toast('✓ Today still counts — you already lived a mission', 3500);
 }
 
@@ -2576,8 +2695,10 @@ function startChallenge(uid) {
   $('duration-error').textContent = '';
   $('challenge-submit').innerHTML = buttonContent(editing ? 'Check' : 'CalendarDays', editing ? 'Save duration' : 'Start daily challenge');
   $('challenge-modal').classList.add('show');
-  $('challenge-duration').focus();
-  $('challenge-duration').select();
+  // With a mouse, straight into the number. On a phone the number pad would open over the
+  // Start button (and it has no Return key), so focus waits on Start: 7 days is one tap.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) { $('challenge-duration').focus(); $('challenge-duration').select(); }
+  else $('challenge-submit').focus({ preventScroll: true });
 }
 
 function closeChallengeDialog() {
@@ -2614,6 +2735,7 @@ function commitChallenge() {
   closeChallengeDialog();
   save();
   renderToday();
+  renderStatus();
   window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   toast(editing ? `Challenge updated to ${duration} day${duration === 1 ? '' : 's'}` : `${duration}-day challenge started`);
 }
@@ -2627,6 +2749,7 @@ function endChallenge() {
   plan().challenge = { uid: null, at: Math.max(Date.now(), (plan().challenge?.at || 0) + 1) };
   save();
   renderToday();
+  renderStatus();
 }
 
 function completedChallenges() { return plan().challengeLog.filter(c => c.days >= challengeDuration(c)).length; }
@@ -2901,12 +3024,13 @@ function burstAt(x, y, n = 22) {
 }
 
 let lastProgress = null;   // { day, done, total } as last drawn → a cheer when Focus has just been finished
-function renderProgress() {
+function renderProgress(fromTick) {
   // The ring measures TODAY'S FOCUS, not the whole library (which would sit near 0%).
   const { done, total } = focusProgress();
   const prev = lastProgress;
   lastProgress = { day: currentDay, done, total };
-  if (prev && prev.day === currentDay && prev.total === total && total > 0 && prev.done < total && done >= total) {
+  // the cheer is for the tap that finished it here — not for ticks arriving from your other device
+  if (fromTick && prev && prev.day === currentDay && prev.total === total && total > 0 && prev.done < total && done >= total) {
     const box = $('ring-label').closest('.ring-box');
     playOnce(box, 'cheer', 950);
     const tap = recentTap();
@@ -2914,7 +3038,7 @@ function renderProgress() {
     // a message too (the ring is often scrolled out of sight); joins a mission message shown this moment
     const t = $('toast');
     if (Date.now() - toastAt < 400 && t.classList.contains('show')) toast(`${t.textContent} · 🎯 Focus done`);
-    else toast(`🎯 Focus done — all ${total} lived today`);
+    else toast(total === 1 ? '🎯 Focus done — lived today' : `🎯 Focus done — all ${total} lived today`);
   }
   const pct = total ? Math.round(done / total * 100) : 0;
   const r = 22, circ = 2 * Math.PI * r;   // r matches the circles in the header's <svg class="ring">
@@ -3156,7 +3280,67 @@ function renderChallenge() {
   $('ch-edit').onclick = () => startChallenge(c.uid);
 }
 
-function renderToday() { renderSpotlight(); renderChallenge(); renderCardPracticeActions(); }
+function renderToday() { renderGrace(); renderSpotlight(); renderChallenge(); renderCardPracticeActions(); }
+
+/* Forgot to tick yesterday's mission? Until noon the next morning, one row above today's
+   mission asks whether you lived it — one tap counts it on yesterday (and so keeps the
+   streak). Only for the mission, only for yesterday, only while yesterday didn't count
+   anyway, and only until noon. "No" puts it away (per device). The tick goes into
+   yesterday's list with its own time, so it syncs like any other tick. */
+const GRACE_UNTIL_HOUR = 12;
+const GRACE_SEEN_KEY = 'mastery_grace_seen';   // the last day answered "No" on this device
+function graceMission() {
+  if (new Date().getHours() >= GRACE_UNTIL_HOUR || todayKey() !== currentDay) return null;
+  const y = addDays(currentDay, -1);
+  const ms = plan().missions[y];
+  if (!ms || !ms.uid || isHidden(ms.uid) || dayCounts(y)) return null;
+  if ((data['ticks_' + y] || []).includes(ms.uid)) return null;
+  let seen = '';
+  try { seen = localStorage.getItem(GRACE_SEEN_KEY) || ''; } catch (e) { /* ignore */ }
+  if (seen === y) return null;
+  const hit = ruleByUid(ms.uid);
+  return hit ? { ...hit, day: y } : null;
+}
+let _graceHtml = '';
+function renderGrace() {
+  const box = $('grace-box');
+  if (!box) return;
+  const g = graceMission();
+  const html = g ? `
+    <div class="grace" role="group" aria-labelledby="grace-q">
+      <p class="grace-q" id="grace-q">🌅 <b>Yesterday's mission</b> wasn't ticked — did you live it?</p>
+      <p class="grace-rule">Rule ${g.rule.n} — ${esc(g.rule.title)}</p>
+      <div class="grace-actions">
+        <button class="primary-btn" id="grace-yes">${buttonContent('Check', 'Yes, I lived it')}</button>
+        <button class="link-btn" id="grace-no">No</button>
+      </div>
+    </div>` : '';
+  if (html === _graceHtml) return;   // unchanged → leave it (keeps keyboard focus)
+  _graceHtml = html;
+  box.innerHTML = html;
+  if (!g) return;
+  $('grace-yes').onclick = () => logYesterdayMission(g.uid, g.day);
+  $('grace-no').onclick = () => {
+    try { localStorage.setItem(GRACE_SEEN_KEY, g.day); } catch (e) { /* ignore */ }
+    renderGrace();
+  };
+}
+function logYesterdayMission(uid, day) {
+  // still the same morning, and still yesterday's mission, unticked?
+  const g = graceMission();
+  if (!g || g.uid !== uid || g.day !== day) { renderGrace(); return; }
+  const before = rewardsState().points, streakBefore = computeStreak();
+  const now = Date.now(), key = 'ticks_' + day, ops = dayOps(day);
+  data[key] = [...new Set([...(Array.isArray(data[key]) ? data[key] : []), uid])];
+  ops[uid] = opStamp(ops[uid], now);
+  data.tickStamp = { ...(data.tickStamp || {}), [day]: now };
+  _doneSet = null; _livedCache = null;
+  save();
+  renderAll();   // the streak, points and rewards are worked out again — with a card for any reward earned
+  const after = rewardsState().points, s = computeStreak();
+  floatPoints(after - before);
+  toast(s > streakBefore ? `✓ Yesterday counted — your streak is 🔥 ${s}` : '✓ Yesterday\'s mission counted', 3500);
+}
 
 function chipHtml(c) {
   // while a search covers the whole library, no filter is in force → none is lit
@@ -3319,7 +3503,7 @@ function renderPickerList() {
   } else if (newest) {
     entries.sort((x, y) => newestFirst(x.b, y.b));   // stable: same moment → stays A–Z
   }
-  $('picker-results').textContent = `${entries.length} of ${data.books.length} books`;
+  $('picker-results').textContent = `${entries.length} of ${plural(data.books.length, ['book', 'books'])}`;
 
   // label: what the row is called — a part inside its series row says just "Part 3"
   const row = (b, inside = 0, label = bookShort(b)) => {
@@ -3335,7 +3519,7 @@ function renderPickerList() {
       <span class="book-dot" style="background:${tint(b)}"></span>
       <span class="picker-copy"><span class="picker-name">${esc(label)}</span>
       ${inside ? `<span class="picker-meta inside">${inside} rule${inside === 1 ? ' mentions' : 's mention'} “${esc(term)}”</span>` : ''}
-      <span class="picker-meta">${b.rules.length} rules · ${done} done today${hidden ? ` · ${hidden} hidden` : ''}</span>
+      <span class="picker-meta">${plural(b.rules.length, ['rule', 'rules'])} · ${done} done today${hidden ? ` · ${hidden} hidden` : ''}</span>
       ${addedNote ? `<span class="picker-meta">${esc(addedNote)}</span>` : ''}</span>
       ${uiIcon(filter === b.id ? 'Check' : 'ChevronRight')}
     </button>`;
@@ -3351,7 +3535,7 @@ function renderPickerList() {
     html += `
     <button class="picker-row ${filter === 'all' ? 'active' : ''}" data-pick="all" aria-current="${filter === 'all' ? 'true' : 'false'}">
       <span class="book-dot" style="background:var(--text-faint)"></span>
-      <span class="picker-copy"><span class="picker-name">All books</span><span class="picker-meta">${data.books.length} books in your library</span></span>
+      <span class="picker-copy"><span class="picker-name">All books</span><span class="picker-meta">${plural(data.books.length, ['book', 'books'])} in your library</span></span>
       ${uiIcon(filter === 'all' ? 'Check' : 'ChevronRight')}
     </button>`;
     // "Recently opened" helps find a book by name; above "Recently added" it would put
@@ -3384,7 +3568,7 @@ function renderPickerList() {
     return heading + `<button class="picker-row series-row" data-series-toggle="${esc(u.series.key)}" aria-expanded="${open}">
       <span class="book-dot" style="background:${u.series.color}"></span>
       <span class="picker-copy"><span class="picker-name">${esc(u.series.name)}</span>
-      <span class="picker-meta">${esc(partsLabel(books))} · ${rules} rules · ${done} done today</span></span>
+      <span class="picker-meta">${esc(partsLabel(books))} · ${plural(rules, ['rule', 'rules'])} · ${done} done today</span></span>
       ${uiIcon(open ? 'ChevronUp' : 'ChevronDown')}
     </button>` + (open ? books.map(b => row(b, 0, `Part ${partOf(b)}`)).join('') : '');
   }).join('');
@@ -3579,7 +3763,7 @@ function newestFirst(a, b) {
 // "3:42 pm" — the time a book was added, when it is known.
 function addedTime(book) {
   const t = Number(book.addedAt);
-  return t > 0 ? new Date(t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
+  return t > 0 ? dtf({ hour: 'numeric', minute: '2-digit' }).format(new Date(t)) : '';
 }
 
 // Heading over the books added on one day, in the "Recently added" order.
@@ -4015,7 +4199,7 @@ function cardHtml(book, rule, uid, showTag, snippet = '', needles = null) {
         <span class="lvl-slot">${lvlBadge(uid)}</span>
       </div>
       <div class="card-top-right">
-        ${isHidden(uid) ? '' : `<button class="tick ${done ? 'on' : ''}" data-tick="${uid}" title="Lived it today" aria-label="Lived rule ${rule.n} today" aria-pressed="${done}">${uiIcon('Check')}</button>`}
+        ${isHidden(uid) ? '' : `<button class="tick ${done ? 'on' : ''}" data-tick="${uid}" title="Lived it today" aria-label="Lived it today: ${esc(rule.title)}" aria-pressed="${done}">${uiIcon('Check')}</button>`}
       </div>
     </div>
     <button class="card-expand" aria-expanded="${open}" aria-controls="body-${cssId(uid)}"><span class="card-title">${needles ? markWords(rule.title, needles) : esc(rule.title)}</span><span class="card-chevron" aria-hidden="true">${uiIcon('ChevronDown')}</span></button>
@@ -4187,7 +4371,7 @@ function renderGrid() {
       booksHtml = `<div class="search-note" role="status">${bookHits.length} book${bookHits.length === 1 ? '' : 's'} named “${esc(term)}”</div>`
         + bookHits.slice(0, SHOW).map(b => `<div class="section-header book-hit" data-open-book="${b.id}" style="border-left-color:${tint(b)}">
             <span class="book-tag" style="background:${tint(b)}">${esc(bookShort(b))}</span>
-            <span class="section-count">${b.rules.length} rules</span>
+            <span class="section-count">${plural(b.rules.length, ['rule', 'rules'])}</span>
             <button class="collapse-arrow" aria-label="Open ${esc(bookShort(b))}">${uiIcon('ChevronRight')}</button>
           </div>`).join('')
         + (bookHits.length > SHOW ? `<button class="more-cards" id="more-books">${buttonContent('Library', `See all ${bookHits.length} books`)}</button>` : '');
@@ -4339,7 +4523,7 @@ function renderLibrary() {
   const nRules = allRules().length;
   const term = $('library-search').value.trim();
   const books = data.books.filter(book => bookMatches(book, term));
-  $('library-results').textContent = `${books.length} of ${nBooks} books · ${nRules} total rules`;
+  $('library-results').textContent = `${books.length} of ${plural(nBooks, ['book', 'books'])} · ${nRules} total ${nRules === 1 ? 'rule' : 'rules'}`;
   if (title) {
     title.textContent = 'Manage library';
   }
@@ -4371,7 +4555,7 @@ function renderLibrary() {
           <div class="book-row-name">
             <button class="book-name-text" data-open-book="${b.id}" title="Open ${esc(prettyName(b.name))}">${esc(prettyName(b.name))}</button>
           </div>
-          <div class="book-row-meta">${b.rules.length} rules · ${esc(addedLabel(b.importedAt).replace(/^Added /, 'added ').replace(/^Date not recorded$/, 'date added not recorded'))}${addedTime(b) ? ', ' + esc(addedTime(b)) : ''}${looksMisread(b) ? '<br><span class="book-warn">⚠ Read wrongly by an older version — import its PDF again to repair it</span>' : ''}</div>
+          <div class="book-row-meta">${plural(b.rules.length, ['rule', 'rules'])} · ${esc(addedLabel(b.importedAt).replace(/^Added /, 'added ').replace(/^Date not recorded$/, 'date added not recorded'))}${addedTime(b) ? ', ' + esc(addedTime(b)) : ''}${looksMisread(b) ? '<br><span class="book-warn">⚠ Read wrongly by an older version — import its PDF again to repair it</span>' : ''}</div>
         </div>
       </div>
       <div class="book-row-actions">
@@ -4430,14 +4614,25 @@ function startRename(id) {
   const book = data.books.find(b => b.id === id);
   if (!book) return;
   renameId = id;
+  renameReturnFocus = document.activeElement;
   $('rename-input').value = book.name;
   $('rename-modal').classList.add('show');
-  setTimeout(() => { const i = $('rename-input'); i.focus(); i.select(); }, 60);
+  // in the tap itself: an iPhone opens the keyboard only for a focus made inside the tap
+  const i = $('rename-input'); i.focus(); i.select();
+}
+let renameReturnFocus = null;
+function closeRename() {   // and put keyboard focus back where it was, not on the hidden box
+  $('rename-input').blur();
+  $('rename-modal').classList.remove('show');
+  const back = renameReturnFocus;
+  renameReturnFocus = null;
+  if (back && back.isConnected && back !== document.body) back.focus({ preventScroll: true });
+  else if ($('library-modal').classList.contains('show')) $('library-search').focus({ preventScroll: true });
 }
 
 function commitRename() {
   const book = data.books.find(b => b.id === renameId);
-  $('rename-modal').classList.remove('show');
+  closeRename();
   if (!book) return;
   const v = $('rename-input').value.trim();
   if (!v || v === book.name) return;
@@ -4445,10 +4640,20 @@ function commitRename() {
   booksChanged(book.id);
   save();
   renderAll();
+  // the library list was drawn again: focus its new Rename button for this book
+  if ($('library-modal').classList.contains('show') && document.activeElement === document.body) {
+    const btn = [...document.querySelectorAll('#book-list [data-rename]')].find(b => b.dataset.rename === book.id);
+    (btn || $('library-search')).focus({ preventScroll: true });
+  }
   toast(`Renamed to "${v}"`);
 }
 
-function cancelRename() { $('rename-modal').classList.remove('show'); }
+function cancelRename() { closeRename(); }
+
+// From this hour a streak that today hasn't counted for yet is shown as at risk:
+// the 🔥 gets a red edge and the line under the date says how long is left to keep it.
+const EVENING_HOUR = 18;
+function streakAtRisk(s, now) { return s > 0 && !dayCounts(currentDay) && (now || new Date()).getHours() >= EVENING_HOUR; }
 
 function renderCountdown() {
   const now = new Date();
@@ -4458,13 +4663,21 @@ function renderCountdown() {
   const el = $('countdown');
   const { done, total } = focusProgress();
   const left = total - done;
-  const [y, mo, d] = currentDay.split('-').map(Number);
-  const dayLabel = new Date(y, mo - 1, d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-  // nothing to live yet (empty library) is not "done" — no celebration for that
-  el.textContent = `${dayLabel} · ` + (h ? `${h}h` : `${m}m`) + ' left' +
-    (left > 0 ? ` · ${left} to go` : total ? ' · focus done 🎉' : '');
-  el.title = left > 0 ? `${left} of today's ${total} focus rules still to live` : total ? 'Today\'s focus is done' : '';
-  el.classList.toggle('urgent', h < 2 && left > 0);
+  const dayLabel = friendlyDate(currentDay);
+  const timeLeft = h ? `${h}h` : `${m}m`;
+  const s = computeStreak(), atRisk = streakAtRisk(s, now), counted = dayCounts(currentDay);
+  // nothing to live yet (empty library) is not "done" — no celebration for that.
+  // Kept short: a longer line pushes the 🔥 and the ring onto a second row on a phone.
+  el.textContent = `${dayLabel} · ` + (
+    left <= 0 && total ? 'focus done 🎉'
+    : atRisk ? `${timeLeft} to keep 🔥 ${s}`
+    : counted ? `${timeLeft} left · ✓ counted`
+    : `${timeLeft} left` + (left > 0 ? ` · ${left} to go` : ''));
+  el.title = left <= 0 && total ? 'Today\'s focus is done'
+    : atRisk ? `Today isn't counted yet: live your mission, or ${plural(focusGoalToday(data.daylog && data.daylog[currentDay]), ['rule', 'rules'])}, before midnight to keep your ${s}-day streak`
+    : counted ? `Today counts toward your streak${left > 0 ? ` · ${left} of today's ${total} focus rules still to live` : ''}`
+    : left > 0 ? `${left} of today's ${total} focus rules still to live` : '';
+  el.classList.toggle('urgent', atRisk);
 }
 
 /* ================= Streak ================= */
@@ -4524,10 +4737,18 @@ function renderStreak() {
   lastStreakShown = s;
   // Always there once you have a book or any history: it is the way into the dashboard.
   if (s > 0 || data.books.length || Object.keys(data.daylog || {}).length) {
-    el.hidden = false; el.textContent = `🔥 ${s}`;
+    // ✓ once today counts; while it doesn't yet the flame is dimmed, and in the evening
+    // the badge gets a red edge (see EVENING_HOUR)
+    const counted = dayCounts(currentDay), pending = s > 0 && !counted;
+    el.hidden = false;
+    el.innerHTML = `<span class="fl">🔥</span> ${s}${counted ? ' ✓' : ''}`;
     el.classList.toggle('zero', s === 0);
-    el.title = `${s}-day streak — days you lived your mission or finished Focus; one day off a week is a rest day that keeps it going. Tap for your dashboard.`;
-    el.setAttribute('aria-label', `${s}-day streak. Open dashboard`);
+    el.classList.toggle('banked', counted);
+    el.classList.toggle('pending', pending);
+    el.classList.toggle('at-risk', streakAtRisk(s));
+    const today = counted ? ' Today is counted.' : pending ? ' Today isn\'t counted yet.' : '';
+    el.title = `${s}-day streak.${today} A day counts when you live your mission or as many rules as your daily Focus; one day off a week is a rest day that keeps it going. Tap for your dashboard.`;
+    el.setAttribute('aria-label', `${s}-day streak, ${counted ? 'today counted' : 'today not counted yet'}. Open dashboard`);
   } else el.hidden = true;
 }
 
@@ -4535,9 +4756,18 @@ function renderStreak() {
 let histMonth = null;   // 'YYYY-MM' being shown
 let histDay = null;     // day whose details are open under the calendar
 
+// One date formatter per set of options, made once: toLocaleDateString with options builds a
+// new one on every call (~0.4 ms), and Manage library / Browse made hundreds per redraw.
+const _dtf = new Map();
+function dtf(opts) {
+  const k = JSON.stringify(opts);
+  let f = _dtf.get(k);
+  if (!f) _dtf.set(k, f = new Intl.DateTimeFormat(undefined, opts));
+  return f;
+}
 function friendlyDate(key, opts) {
   const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, opts || { weekday: 'short', day: 'numeric', month: 'short' });
+  return dtf(opts || { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(y, m - 1, d));
 }
 
 function dayLevel(day) {
@@ -4579,7 +4809,9 @@ function renderDashboard() {
   // --- the streak, and what today needs ---
   const next = STREAK_MILESTONES.find(m => m > streak) || (Math.floor(streak / 500) + 1) * 500;
   const toGo = next - streak;
-  const how = total ? `Live your mission or finish Focus (${done} of ${total})` : 'Live your mission';
+  // what counts a day (see dayCounts): the mission, or as many rules lived as today's goal
+  const tToday = ((log[currentDay] && log[currentDay].t) || 0), gToday = focusGoalToday(log[currentDay]);
+  const how = total ? `Live your mission, or ${plural(gToday, ['rule', 'rules'])} (${tToday} so far)` : 'Live your mission';
   const status = !data.books.length && !allDays.length ? 'Import a book, then live your mission or finish your daily Focus — each day you do adds one to your streak.'
     : dayCounts(currentDay) ? `<b>✓ Today is counted.</b>${streak > 1 && streak === best ? ' This is your best streak so far.' : ''}`
     : info.pending ? `<b>Yesterday was your rest day.</b> ${how} today to keep your streak going — a second day off in a row would end it.`
@@ -4667,7 +4899,8 @@ function renderDashboard() {
    so a new one is celebrated once, on the device where you earn it.
 
    Points, for each day:
-     +10 for every rule lived · +25 for living your mission · +25 for finishing your Focus
+     +10 for every rule lived · +25 for living your mission · +25 for a whole Focus (as many
+     rules lived as your Focus size — the same test that counts a day for the streak)
      · and on a day that counts toward your streak, a streak bonus: +2 for each day the
        streak has lasted, up to +60 (from day 30 on). */
 const POINTS = { rule: 10, mission: 25, focus: 25, perStreakDay: 2, streakMax: 60 };
@@ -4687,7 +4920,8 @@ const RANKS = [[1, 'Beginner'], [3, 'Learner'], [5, 'Practitioner'], [8, 'Commit
   [16, 'Expert'], [20, 'Master'], [25, 'Sage'], [30, 'Legend']];
 function rankOf(level) { let name = RANKS[0][1]; for (const [from, n] of RANKS) if (level >= from) name = n; return name; }
 
-const fmtNum = (n) => Number(n).toLocaleString();
+const _numFmt = new Intl.NumberFormat();
+const fmtNum = (n) => _numFmt.format(Number(n));
 const shortNum = (n) => (n >= 1000 ? `${+(n / 1000).toFixed(1)}k` : String(n));
 const plural = (n, [one, many]) => `${fmtNum(n)} ${n === 1 ? one : many}`;
 
@@ -4707,8 +4941,8 @@ const REWARD_SETS = [
     cheer: n => (n === 1 ? 'Your first mission, lived. The first of many.' : `${n} days you lived your mission. Impressive.`) },
   { key: 'focus', icon: '🎯', name: 'Focus finished', steps: [1, 7, 30, 100, 200, 365], unit: ['day', 'days'],
     title: n => (n === 1 ? 'First Focus finished' : `Focus finished on ${n} days`),
-    how: n => `Live every rule of your daily Focus${n === 1 ? '' : ` on ${n} days`}.`,
-    cheer: n => (n === 1 ? 'Every rule of your Focus, lived in one day.' : `${n} days with your whole Focus lived.`) },
+    how: n => `Live as many rules in a day as your daily Focus holds (${focusSize}) — rules outside it count too${n === 1 ? '' : ` — on ${n} days`}.`,
+    cheer: n => (n === 1 ? 'A whole Focus worth of rules, lived in one day.' : `${n} days with a whole Focus worth of rules lived.`) },
   { key: 'weeks', icon: '🗓️', name: 'Perfect weeks', steps: [1, 4, 12, 26, 52], unit: ['week', 'weeks'],
     title: n => (n === 1 ? 'First perfect week' : `${n} perfect weeks`),
     how: n => `Make every day of a Monday-to-Sunday week count toward your streak (your one rest day allowed)${n === 1 ? '' : ` — ${n} weeks`}.`,
@@ -4757,9 +4991,18 @@ function rewardsState() {
     }
     for (const key of ['streak', 'lived', 'missions', 'focus', 'weeks']) reach(key, day);
   }
-  // finished challenges (every day of them lived), in the order they ended
-  const finished = plan().challengeLog.filter(c => c.days >= challengeDuration(c)).sort((a, b) => (a.at || 0) - (b.at || 0));
-  for (const c of finished) { value.challenges++; reach('challenges', c.at ? dateKey(new Date(c.at)) : currentDay); }
+  // finished challenges (every day of them lived), on the day each one ended — the one you
+  // have just finished counts at once, not only when it is closed and filed in the log
+  const finished = plan().challengeLog.filter(c => c.days >= challengeDuration(c));
+  const filed = new Set(finished.map(challengeKey));
+  const cur = activeChallenge();
+  if (cur && cur.finished && cur.doneCount >= cur.duration && !filed.has(challengeKey(cur))) finished.push(cur);
+  const endedOn = (c) => {
+    const e = /^\d{4}-\d{2}-\d{2}$/.test(c.start || '') ? addDays(c.start, challengeDuration(c) - 1)
+      : c.at ? dateKey(new Date(c.at)) : currentDay;
+    return e > currentDay ? currentDay : e;
+  };
+  for (const day of finished.map(endedOn).sort()) { value.challenges++; reach('challenges', day); }
   const level = levelOf(points);
   return {
     points, level, rank: rankOf(level), from: levelStart(level), to: levelStart(level + 1),
@@ -4796,13 +5039,15 @@ function renderRewards() {
   if (any) {
     const pct = Math.min(100, Math.round((st.points - st.from) / (st.to - st.from) * 100));
     const nx = headlineReward(st);
+    // the numbers say what the bar shows: the points made in this level, of the level's size
     strip.innerHTML = `
       <span class="rs-top"><span class="rs-level">Level ${st.level}</span><span class="rs-rank">${esc(st.rank)}</span>
-        <span class="rs-pts">${fmtNum(st.points)} / ${fmtNum(st.to)} pts</span></span>
+        ${st.today > 0 ? `<span class="rs-today">+${fmtNum(st.today)} today</span>` : ''}
+        <span class="rs-pts">${fmtNum(st.points - st.from)} / ${fmtNum(st.to - st.from)} pts</span></span>
       <span class="rs-track"><span class="rs-fill" style="width:${pct}%"></span></span>
       <span class="rs-next">${nx ? `Next reward: <b>${nx.set.icon} ${esc(nx.set.title(nx.n))}</b> <span class="rs-left">· ${esc(leftText(nx))}</span>` : '🏆 Every reward earned — legendary.'}</span>`;
     strip.title = 'Your level, points and rewards';
-    strip.setAttribute('aria-label', `Level ${st.level}, ${st.rank}: ${fmtNum(st.points)} points, ${fmtNum(st.to - st.points)} to level ${st.level + 1}.` +
+    strip.setAttribute('aria-label', `Level ${st.level}, ${st.rank}: ${fmtNum(st.points)} points${st.today > 0 ? ` (${fmtNum(st.today)} today)` : ''}, ${fmtNum(st.to - st.points)} to level ${st.level + 1}.` +
       (nx ? ` Next reward: ${nx.set.title(nx.n)}, ${leftText(nx)}.` : '') + ' Open your rewards');
   }
   checkRewards(st);
@@ -4831,7 +5076,7 @@ function renderDashRewards() {
       <div class="rw-level-row"><span class="rw-level-num">Level ${st.level}</span><span class="rw-level-rank">${esc(st.rank)}</span>
         <span class="rw-today">${st.today ? `+${fmtNum(st.today)} points today` : 'no points yet today'}</span></div>
       <span class="rw-track" role="progressbar" aria-label="Points toward level ${st.level + 1}" aria-valuemin="${st.from}" aria-valuemax="${st.to}" aria-valuenow="${st.points}"><span class="rw-fill" style="width:${pct}%"></span></span>
-      <div class="rw-level-label"><span>${plural(st.to - st.points, ['point', 'points'])} to level ${st.level + 1}${nextRank !== st.rank ? ` — ${esc(nextRank)}` : ''}</span><span>${fmtNum(st.points)} / ${fmtNum(st.to)}</span></div>
+      <div class="rw-level-label"><span>${plural(st.to - st.points, ['point', 'points'])} to level ${st.level + 1}${nextRank !== st.rank ? ` — ${esc(nextRank)}` : ''}</span><span>${fmtNum(st.points)} in all</span></div>
     </div>
     <div class="rw-sets">${REWARD_SETS.map(set => {
       const nx = nextStep(set, st), got = set.steps.filter(n => st.earnedOn[rewardId(set, n)]).length;
@@ -4845,7 +5090,7 @@ function renderDashRewards() {
       </div>`;
     }).join('')}</div>
     <div class="rw-readout" id="rw-readout" aria-live="polite"></div>
-    <p class="dash-note">Points: +10 for each rule you live · +25 for your mission · +25 for finishing Focus · and on a day that counts toward your streak, +2 for each day of it (up to +60). Tap a reward to see what it takes.</p>`;
+    <p class="dash-note">Points: +10 for each rule you live · +25 for your mission · +25 when you live as many rules as your Focus (${focusSize}) · and on a day that counts toward your streak, +2 for each day of it (up to +60). Tap a reward to see what it takes.</p>`;
   const show = (id) => {
     const r = rewardById(id);
     if (!r) return;
@@ -4889,26 +5134,39 @@ function checkRewards(st) {
     try { rewardsSeen = JSON.parse(localStorage.getItem(REWARDS_SEEN_KEY)); } catch (e) { rewardsSeen = null; }
     if (!rewardsSeen || !Array.isArray(rewardsSeen.ids)) {
       // the first time on this device: everything earned so far is welcomed in one card, not one by one
+      // (a new device with no books yet gets that card when its library first arrives)
       rewardsSeen = { ids: earned, level: st.level };
+      if (data.books.length) setTimeout(showRewardIntro, 1200); else rewardsSeen.intro = 1;
       saveRewardsSeen();
-      if (data.books.length) setTimeout(showRewardIntro, 1200);
       return;
     }
   }
   const seen = new Set(rewardsSeen.ids);
   const fresh = earned.filter(id => !seen.has(id));
   const levelUp = st.level > (rewardsSeen.level || 1);
+  if (rewardsSeen.intro && data.books.length) {
+    // the library (and its history) has just come over to this new device: one welcome
+    // card for all of it, instead of a "level up" with a long list of rewards
+    rewardsSeen = { ids: [...rewardsSeen.ids, ...fresh], level: Math.max(st.level, rewardsSeen.level || 1) };
+    saveRewardsSeen();
+    setTimeout(showRewardIntro, 1200);
+    return;
+  }
   if (!fresh.length && !levelUp) return;
-  rewardsSeen = { ids: [...rewardsSeen.ids, ...fresh], level: Math.max(st.level, rewardsSeen.level || 1) };
+  rewardsSeen = { ids: [...rewardsSeen.ids, ...fresh], level: Math.max(st.level, rewardsSeen.level || 1), ...(rewardsSeen.intro ? { intro: 1 } : {}) };
   saveRewardsSeen();
-  if (justActed()) showRewardCard(fresh.map(rewardById).filter(Boolean), levelUp ? st : null, st);
+  // only for what you have just done here — not for what arrived from your other device
+  if (justActed() && !rewardsQuiet) showRewardCard(fresh.map(rewardById).filter(Boolean), levelUp ? st : null, st);
 }
 function showRewardIntro() {
   if ($('reward-pop')) return;
   const st = rewardsState();
   openRewardPop({
     icon: '🎖️', kicker: 'New: rewards', title: `You're Level ${st.level} — ${st.rank}`,
-    text: `Living your principles now earns points, levels and rewards. You've already earned ${plural(st.earned, ['reward', 'rewards'])} from the days you've lived so far.`,
+    // (a brand-new library has no history to welcome: say how the first points come instead)
+    text: st.earned
+      ? `Living your principles now earns points, levels and rewards. You've already earned ${plural(st.earned, ['reward', 'rewards'])} from the days you've lived so far.`
+      : 'Living your principles earns points, levels and rewards. When you have applied a rule, tap “I lived it today” (or its ✓) to earn your first points.',
     next: headlineReward(st), main: 'See my rewards', mainOpens: true, other: 'Close'
   });
 }
@@ -4928,6 +5186,7 @@ function closeRewardPop() {
   const pop = $('reward-pop');
   if (!pop) return;
   pop.remove();
+  lockScroll();
   if (pop._back && pop._back.isConnected) pop._back.focus({ preventScroll: true });
 }
 function openRewardPop(o) {
@@ -4942,7 +5201,7 @@ function openRewardPop(o) {
       <div class="rc-kicker">${esc(o.kicker)}</div>
       <h3 id="rc-title">${esc(o.title)}</h3>
       ${o.text ? `<p>${esc(o.text)}</p>` : ''}
-      ${o.list && o.list.length ? `<ul class="rc-list">${o.list.map(x => `<li>${x.set.icon} ${esc(x.set.title(x.n))}</li>`).join('')}</ul>` : ''}
+      ${o.list && o.list.length ? `<ul class="rc-list">${o.list.slice(0, 5).map(x => `<li>${x.set.icon} ${esc(x.set.title(x.n))}</li>`).join('')}${o.list.length > 5 ? `<li>+ ${fmtNum(o.list.length - 5)} more — see them in Rewards</li>` : ''}</ul>` : ''}
       ${o.next ? `<p class="rc-next">Next: ${o.next.set.icon} ${esc(o.next.set.title(o.next.n))} <span class="rs-left">· ${esc(leftText(o.next))}</span></p>` : ''}
       <div class="rc-actions">
         <button class="rc-other">${esc(o.other)}</button>
@@ -4950,6 +5209,7 @@ function openRewardPop(o) {
       </div>
     </div>`;
   document.body.appendChild(pop);
+  lockScroll();
   const act = (opens) => { closeRewardPop(); if (opens) openRewards(); };
   pop.querySelector('.rc-main').onclick = () => act(o.mainOpens);
   pop.querySelector('.rc-other').onclick = () => act(o.otherOpens);
@@ -4998,9 +5258,9 @@ function renderHistory() {
 
   renderDashboard();
   const activeThisMonth = allDays.filter(d => d.startsWith(histMonth) && (log[d].t || 0) > 0).length;
-  $('hist-monthnote').textContent = `${activeThisMonth} active day${activeThisMonth === 1 ? '' : 's'} in ${new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long' })}`;
+  $('hist-monthnote').textContent = `${activeThisMonth} active day${activeThisMonth === 1 ? '' : 's'} in ${dtf({ month: 'long' }).format(new Date(y, m - 1, 1))}`;
 
-  $('hist-month').textContent = new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  $('hist-month').textContent = dtf({ month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1));
   $('hist-prev').disabled = histMonth <= firstMonth;
   $('hist-next').disabled = histMonth >= thisMonth;
 
@@ -5044,7 +5304,7 @@ function renderHistDetail() {
   const sum = [];
   if (r.t) sum.push(`${r.t} rule${r.t === 1 ? '' : 's'} lived`);
   if (r.m) sum.push('⚔️ mission lived');
-  if (r.t && r.t >= dayGoal(r)) sum.push('🎯 Focus done');
+  if (r.t && r.t >= dayGoal(r)) sum.push(`🎯 a whole Focus (${dayGoal(r)}+)`);
   if (streakInfo().rests.has(histDay)) sum.push('💤 rest day — your streak carried on');
   let html = `<strong>${esc(friendlyDate(histDay, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</strong>
     <p class="hist-sum">${sum.length ? sum.join(' · ') : histDay === currentDay ? 'Nothing lived yet today.' : 'Nothing lived on this day.'}</p>`;
@@ -5096,6 +5356,21 @@ function renderAll() {
   if ($('library-modal').classList.contains('show')) renderLibrary();
   if ($('history-modal').classList.contains('show')) renderHistory();
   renderSyncUI();
+}
+// For a redraw caused by something that ARRIVED (your other device, a restored backup):
+// rewards earned in it are added quietly — they were celebrated where they happened.
+let rewardsQuiet = 0;
+function renderAllQuietly() { rewardsQuiet++; try { renderAll(); } finally { rewardsQuiet--; } }
+// Everything that shows how today is going: the ring, the line under the date, the 🔥,
+// the level strip and the chip counts. After an action that can change whether today
+// counts without a tick (setting a mission on a rule you'd already lived, a challenge).
+function renderStatus() {
+  renderProgress();
+  renderCountdown();
+  renderStreak();
+  renderRewards();
+  renderChips();
+  if ($('history-modal').classList.contains('show')) renderHistory();
 }
 
 /* ================= Actions ================= */
@@ -5150,7 +5425,7 @@ function toggleTick(uid) {
     }
   }
 
-  renderProgress();
+  renderProgress(true);   // true: this tap may be the one that finished Focus → cheer
   renderCountdown();
   renderStreak();
   renderRewards();   // level, points, next reward — and a card for a reward just earned
@@ -5240,7 +5515,7 @@ function removeBook(id) {
   const index = data.books.findIndex(b => b.id === id);
   const book = data.books[index];
   if (!book) return;
-  if (!confirm(`Remove "${prettyName(book.name)}" and its ${book.rules.length} rules?`)) return;
+  if (!confirm(`Remove "${prettyName(book.name)}" and its ${plural(book.rules.length, ['rule', 'rules'])}?`)) return;
   const tickedToday = getTicks().filter(uid => uid.startsWith(id + ':'));
   data.books = data.books.filter(b => b.id !== id);
   bookRemoved(id);
@@ -5347,6 +5622,12 @@ function checkDayRollover() {
     todayOpenUid = null;
     missionUnfolded = false; challengeUnfolded = false;
     closeAllSections();   // 12 am: open book sections close for the new day
+    // …and the screen starts the day where a fresh start does: on today's Focus, at the
+    // top, with no search or letter left over from last night
+    clearTimeout(searchTimer);
+    searchTerm = ''; searchAll = true; pickedLetter = ''; filter = 'focus';
+    if ($('search')) $('search').value = '';
+    window.scrollTo(0, 0);
   }
 }
 
@@ -6375,8 +6656,39 @@ const firebaseConfig = {
 };
 
 let fbAuth = null, fbDb = null, fbUser = null, fbUnsub = null;
-let syncStatus = { state: 'off', lastSync: null, error: null }; // off | syncing | ok | error
-let pushTimer = null;
+let syncStatus = { state: 'off', lastSync: null, error: null }; // off | syncing | offline | ok | error
+let pushTimer = null, pushPending = false;
+// Has the SERVER answered each listener since sign-in? Until it has, nothing is uploaded:
+// an upload replaces the cloud's tick record with this device's, so it must come after this
+// device has merged what the cloud holds. (The first server answer pushes whatever the
+// cloud lacks — ticks made offline included — see onMetaSnapshot / onBooksSnapshot.)
+let metaSeen = false, booksSeen = false;
+
+// Which cloud copy of each book this device already holds (book id → that copy's ts), so a
+// start doesn't unpack and compare all the books again — only the ones changed since.
+// Kept per account; written only once the books it vouches for are saved on this device.
+const CLOUD_TS_KEY = 'mastery_cloud_ts';   // (cloudTs itself is declared with the upload queue, under "Derived state")
+function cloudTsFor(uid) {
+  if (!cloudTs) { try { cloudTs = JSON.parse(localStorage.getItem(CLOUD_TS_KEY)); } catch (e) { cloudTs = null; } }
+  if (!cloudTs || cloudTs.uid !== uid || !cloudTs.ts || typeof cloudTs.ts !== 'object') cloudTs = { uid, ts: {} };
+  return cloudTs.ts;
+}
+function noteCloudTs(id, ts) {
+  if (!fbUser || !Number.isFinite(ts)) return;
+  const m = cloudTsFor(fbUser.uid);
+  if (m[id] !== ts) { m[id] = ts; cloudTsDirty = true; }
+}
+function forgetCloudTs(id) {
+  if (cloudTs && cloudTs.ts && id in cloudTs.ts) { delete cloudTs.ts[id]; cloudTsDirty = true; }
+}
+function saveCloudTs() {
+  if (!cloudTsDirty || !cloudTs) return;
+  // the books themselves first: while they couldn't be saved (storage full), nothing is
+  // vouched for — the next start then takes those cloud copies again
+  if (booksWriteFailed || (booksDirty && !flushSave())) return;
+  cloudTsDirty = false;
+  try { localStorage.setItem(CLOUD_TS_KEY, JSON.stringify(cloudTs)); } catch (e) { /* ignore */ }
+}
 
 function fbReady() { return typeof firebase !== 'undefined' && firebase.apps; }
 
@@ -6410,16 +6722,22 @@ function initFirebase() {
 function onAuthChange(user) {
   fbUser = user;
   authChecked = true;
+  metaSeen = booksSeen = false;
+  _lastTk = _lastTomb = null;   // what an earlier sign-in sent proves nothing about this one
   if (fbUnsub) { fbUnsub(); fbUnsub = null; }
   if (user) {
     try { localStorage.setItem(SYNC_WAS_ON_KEY, '1'); } catch (e) { /* ignore */ }
     syncStatus = { state: 'syncing', lastSync: null, error: null };
     renderSyncUI();
-    // live listeners: meta doc (ticks + tombstones) and per-book records
+    // live listeners: meta doc (ticks + tombstones) and per-book records. With metadata
+    // changes on, the server's answer reaches us even when it changes nothing the device
+    // shows (a new account, or an empty cloud, after an offline start) — without it that
+    // answer never came, and nothing was uploaded until the next start.
+    const meta = { includeMetadataChanges: true };
     const metaUnsub = fbDb.collection('users').doc(user.uid)
-      .onSnapshot(onMetaSnapshot, onRemoteError);
+      .onSnapshot(meta, onMetaSnapshot, onRemoteError);
     const booksUnsub = fbDb.collection('users').doc(user.uid).collection('books')
-      .onSnapshot(onBooksSnapshot, onRemoteError);
+      .onSnapshot(meta, onBooksSnapshot, onRemoteError);
     fbUnsub = () => { metaUnsub(); booksUnsub(); };
   } else {
     syncStatus = { state: 'off', lastSync: null, error: null };
@@ -6458,20 +6776,30 @@ async function pushBooks() {          // upload only changed books / delete remo
   if (!fbUser) return;
   const col = fbDb.collection('users').doc(fbUser.uid).collection('books');
   const ops = [];
-  for (const id of cloudRemovedBooks) ops.push({ del: true, id });
-  for (const id of cloudDirtyBooks) {
+  for (const id of cloudRemovedBooks) ops.push({ del: true, id, gen: bookGen.get(id) || 0 });
+  for (const id of [...cloudDirtyBooks]) {
     const book = data.books.find(b => b.id === id);
-    if (book) ops.push({ id, z: LZString.compressToBase64(JSON.stringify(book)) });
+    if (book) ops.push({ id, gen: bookGen.get(id) || 0, z: LZString.compressToBase64(JSON.stringify(book)) });
+    else cloudDirtyBooks.delete(id);   // gone from the library since — nothing to upload
   }
   for (let i = 0; i < ops.length; i += 400) {   // Firestore batches cap at 500 ops
-    const batch = fbDb.batch();
-    for (const op of ops.slice(i, i + 400)) {
-      op.del ? batch.delete(col.doc(op.id)) : batch.set(col.doc(op.id), { z: op.z, ts: Date.now() });
+    const batch = fbDb.batch(), chunk = ops.slice(i, i + 400);
+    for (const op of chunk) {
+      if (op.del) batch.delete(col.doc(op.id));
+      else { op.ts = Date.now(); batch.set(col.doc(op.id), { z: op.z, ts: op.ts }); }
     }
     await batch.commit();
+    // these are in the cloud now — unless a book was changed again while it went up:
+    // then that newer edit stays queued for the next upload
+    for (const op of chunk) {
+      if ((bookGen.get(op.id) || 0) !== op.gen) continue;
+      if (op.del) cloudRemovedBooks.delete(op.id);
+      else { cloudDirtyBooks.delete(op.id); noteCloudTs(op.id, op.ts); }
+    }
+    saveCloudPending();
   }
-  cloudDirtyBooks.clear();
-  cloudRemovedBooks.clear();
+  saveCloudPending();
+  saveCloudTs();
 }
 
 // legacy migration helper: rewrite the meta doc without the old whole-library blob
@@ -6504,21 +6832,40 @@ function syncOk() {
   syncStatus = { state: 'ok', lastSync: new Date(), error: null };
   renderSyncUI();
 }
+// Firestore answered from this device's memory, not from the server (offline, or a signal
+// too weak to get through): what you do is kept here and goes up once the server answers.
+function syncWaiting() {
+  if (syncStatus.state === 'error') return;
+  syncStatus = { state: 'offline', lastSync: syncStatus.lastSync, error: null };
+  renderSyncUI();
+}
 
 function onMetaSnapshot(snap) {
   // local echo of our own write (not yet committed) — nothing new to process
   if (snap.metadata && snap.metadata.hasPendingWrites) return;
+  const fromServer = !(snap.metadata && snap.metadata.fromCache);
+  // the server's first answer since sign-in always checks what the cloud lacks, even if it
+  // matches what this device last saw (from its memory, offline) — an offline tick goes up
+  const firstServer = fromServer && !metaSeen;
 
   const d = snap.data();
-  if (!d) {  // first sign-in on this account → seed cloud with local data
-    for (const b of data.books) cloudDirtyBooks.add(b.id);
-    pushMeta().then(() => pushBooks()).then(syncOk).catch(onRemoteError);
+  if (!d) {
+    // No record in the cloud. Only the server can say so: offline, Firestore answers from
+    // an empty memory cache, which looks just the same — and taking that for a new account
+    // uploaded this device's older library over the newer one in the cloud.
+    if (!fromServer) { syncWaiting(); return; }
+    // first sign-in on this account → seed the cloud with local data (the books go up
+    // from the books listener, which uploads every book the cloud doesn't have)
+    metaSeen = true;
+    pushMeta().then(syncOk).catch(onRemoteError);
     return;
   }
+  if (fromServer) metaSeen = true;
 
   // Legacy whole-library doc (bx / cz / json) → merge it once, then migrate the
   // cloud to per-book records so the 1 MB doc ceiling stops mattering.
   if (d.bx || d.cz || d.json) {
+    if (!fromServer) return;
     let remote;
     try {
       if (d.bx) {
@@ -6531,14 +6878,15 @@ function onMetaSnapshot(snap) {
     } catch (e) { return; }
     if (!remote || !Array.isArray(remote.books)) return;
     mergeRemote(remote);
-    renderAll();
+    renderAllQuietly();
     for (const b of data.books) cloudDirtyBooks.add(b.id);
+    saveCloudPending();
     dropLegacyMeta().then(() => pushBooks()).then(syncOk).catch(onRemoteError);
     return;
   }
 
   // confirmed echo of exactly what we sent → nothing to merge
-  if (d.tk === _lastTk && d.tomb === _lastTomb) { syncOk(); return; }
+  if (!firstServer && d.tk === _lastTk && d.tomb === _lastTomb) { fromServer ? syncOk() : syncWaiting(); return; }
   _lastTk = d.tk || null; _lastTomb = d.tomb || null;
 
   let changed = false;
@@ -6546,7 +6894,8 @@ function onMetaSnapshot(snap) {
     if (d.tomb) changed = applyRemoteTombs(JSON.parse(d.tomb)) || changed;
     if (d.tk) changed = mergeTicks(JSON.parse(d.tk)) || changed;
   } catch (e) { return; }
-  if (changed) { flushSave(); renderAll(); }
+  if (changed) { flushSave(); renderAllQuietly(); }
+  if (!fromServer) { syncWaiting(); return; }
 
   // cloud missing ticks we hold (e.g. ticked while offline) → push them back
   let remoteTicks = {};
@@ -6562,40 +6911,60 @@ function onMetaSnapshot(snap) {
 }
 
 function onBooksSnapshot(snap) {
+  const fromServer = !snap.metadata.fromCache;
+  const changes = snap.docChanges();
+  // no book changed: the server confirming what this device already shows, or our own
+  // upload landing. Only the first server answer matters (it opens uploads, below).
+  if (!changes.length && (booksSeen || !fromServer)) { if (!fromServer) syncWaiting(); return; }
+  const held = fbUser ? cloudTsFor(fbUser.uid) : {};
   let changed = false;
-  for (const change of snap.docChanges()) {
+  for (const change of changes) {
     if (change.doc.metadata && change.doc.metadata.hasPendingWrites) continue; // our own write
     const id = change.doc.id;
-    if (change.type === 'removed') {
-      // deletions are driven by tombstones in the meta doc; a bare doc removal
-      // without a tombstone is ignored so a glitch can never wipe a book
-      if ((data.deletedBooks || {})[id]) changed = dropLocalBook(id) || changed;
-      continue;
+    try {
+      if (change.type === 'removed') {
+        // deletions are driven by tombstones in the meta doc; a bare doc removal
+        // without a tombstone is ignored so a glitch can never wipe a book
+        if ((data.deletedBooks || {})[id]) changed = dropLocalBook(id) || changed;
+        continue;
+      }
+      const rec = change.doc.data();
+      if (!rec || !rec.z) continue;
+      // the very copy this device already holds (each start lists every book again)
+      if (rec.ts && held[id] === rec.ts && data.books.some(b => b.id === id)) continue;
+      const book = JSON.parse(LZString.decompressFromBase64(rec.z));
+      if (!book || book.id !== id || !Array.isArray(book.rules) || !book.rules.every(r => r && typeof r === 'object')) continue;
+      // taken or already the same here → remember this copy; kept back (removed here, or
+      // a newer edit of ours waiting to go up) → not this copy, so look at it next time too
+      const kept = !!(data.deletedBooks || {})[id] || cloudDirtyBooks.has(id);
+      changed = applyRemoteBook(book) || changed;
+      if (!kept && rec.ts) noteCloudTs(id, rec.ts);
+    } catch (e) {
+      console.warn('Skipped a cloud book that could not be read:', id, e);   // one bad copy mustn't stop the rest
     }
-    const rec = change.doc.data();
-    if (!rec || !rec.z) continue;
-    let book;
-    try { book = JSON.parse(LZString.decompressFromBase64(rec.z)); } catch (e) { continue; }
-    if (!book || book.id !== id || !Array.isArray(book.rules)) continue;
-    changed = applyRemoteBook(book) || changed;
   }
   if (changed) {
     // the same PDF imported on two devices arrives here as a second copy — merge it
     const m = dedupeBooks();
-    flushSave(); renderAll();
+    flushSave(); renderAllQuietly();
     if (m) toast(duplicateToast(m));
   }
+  saveCloudTs();
+  if (!fromServer) { syncWaiting(); return; }
+  booksSeen = true;
 
-  // reconcile: local books the cloud doesn't have yet (imported offline, or the
-  // one-time migration) get queued for upload. Only from a fresh server read.
-  if (!snap.metadata.fromCache && !snap.metadata.hasPendingWrites && fbUser) {
+  // reconcile: local books the cloud doesn't have yet (imported offline, the first sign-in
+  // on an account, or the one-time migration) get queued for upload. Only from a server read.
+  if (!snap.metadata.hasPendingWrites && fbUser) {
     const remoteIds = new Set(snap.docs.map(doc => doc.id));
     let queued = false;
     for (const b of data.books) {
       if (!remoteIds.has(b.id) && !cloudDirtyBooks.has(b.id)) { cloudDirtyBooks.add(b.id); queued = true; }
     }
-    // also upload book changes made before sync started (e.g. the page-band clean-up at startup)
-    if (queued || cloudDirtyBooks.size) pushBooks().then(syncOk).catch(onRemoteError);
+    if (queued) saveCloudPending();
+    // also upload book changes made before sync started (offline, signed out, the page-band
+    // clean-up at startup, or an upload the phone cut short last time)
+    if (cloudDirtyBooks.size || cloudRemovedBooks.size) pushBooks().then(syncOk).catch(onRemoteError);
   }
   syncOk();
 }
@@ -6619,6 +6988,7 @@ function dropLocalBook(id) {
   data.books = data.books.filter(b => b.id !== id);
   if (data.books.length === before) return false;
   invalidateRules();
+  forgetCloudTs(id);
   removedBookIds.add(id);
   _doneSet = null;
   return true;
@@ -6759,11 +7129,21 @@ function mergeRemote(remote) {
 function scheduleSync() {
   if (!fbUser) return;
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => {
-    const jobs = [pushMeta()];
-    if (cloudDirtyBooks.size || cloudRemovedBooks.size) jobs.push(pushBooks());
-    Promise.all(jobs).then(syncOk).catch(onRemoteError);
-  }, 1200);
+  pushPending = true;
+  pushTimer = setTimeout(pushNow, 1200);
+}
+// Also called when the app is put away, so a change doesn't wait out the pause above
+// while the phone may close the app. Before the server has answered, the answer itself
+// uploads what the cloud lacks (see metaSeen).
+function pushNow() {
+  clearTimeout(pushTimer);
+  if (!fbUser || !pushPending) return;
+  if (!metaSeen) return;   // still pending: the server's first answer uploads what the cloud lacks
+  pushPending = false;
+  const jobs = [];
+  if (metaSeen) jobs.push(pushMeta());
+  if (booksSeen && (cloudDirtyBooks.size || cloudRemovedBooks.size)) jobs.push(pushBooks());
+  if (jobs.length) Promise.all(jobs).then(syncOk).catch(onRemoteError);
 }
 
 async function signIn() {
@@ -6808,6 +7188,9 @@ function renderSyncAlert() {
   } else if (!fbUser && authChecked && wasOn) {
     html = `<span class="sync-alert-text">☁ <b>Sync is off on this device</b> — it was signed in before. Until you sign in again, this device and your others will drift apart.</span>
       <span class="sync-alert-actions"><button id="sync-alert-signin" class="primary-btn">Sign in</button><button id="sync-alert-dismiss" class="link-btn">Not now</button></span>`;
+  } else if (safariNoteDue()) {
+    html = `<span class="sync-alert-text">📱 <b>You're in Safari.</b> If you added Mastery to your Home Screen, your library and streak live there — this is a separate copy. Open Mastery from your Home Screen.</span>
+      <span class="sync-alert-actions"><button id="safari-note-ok" class="link-btn">Got it</button></span>`;
   }
   if (html === _syncAlertHtml) return;   // unchanged → leave it alone (keeps keyboard focus)
   _syncAlertHtml = html;
@@ -6821,6 +7204,21 @@ function renderSyncAlert() {
     try { localStorage.removeItem(SYNC_WAS_ON_KEY); } catch (e) { /* ignore */ }
     renderSyncAlert();
   });
+  on('safari-note-ok', () => {
+    try { localStorage.setItem(SAFARI_NOTE_KEY, '1'); } catch (e) { /* ignore */ }
+    renderSyncAlert();
+  });
+}
+// On an iPhone or iPad, a link — a reminder in Calendar, a message — opens Safari, not the
+// app on the Home Screen, and the two keep separate storage: Safari shows an empty or old
+// library, and what you tick there never reaches the real one. Said once (until "Got it"),
+// only in Safari on a touch device, and only while this copy has no library or no sync.
+const SAFARI_NOTE_KEY = 'mastery_safari_note_seen';
+function safariNoteDue() {
+  if (navigator.standalone !== false || !navigator.maxTouchPoints) return false;   // navigator.standalone exists only on Apple devices
+  if (matchMedia('(display-mode: standalone)').matches) return false;
+  if (data.books.length && (fbUser || !authChecked)) return false;   // a library that syncs is fine anywhere
+  try { return localStorage.getItem(SAFARI_NOTE_KEY) !== '1'; } catch (e) { return false; }
 }
 
 function renderSyncUI() {
@@ -6847,6 +7245,7 @@ function renderSyncUI() {
     const permHint = /permission|insufficient/i.test(syncStatus.error || '')
       ? '<br>Sync rules need a one-time update in the Firebase console — ask for the new rule text.' : '';
     const line = syncStatus.state === 'syncing' ? '⏳ Connecting…'
+      : syncStatus.state === 'offline' ? `☁ Offline — what you do is kept on this device and syncs when you're back online${syncStatus.lastSync ? ` (last synced ${when})` : ''}`
       : syncStatus.state === 'error' ? `<span class="sync-err">⚠ ${esc(syncStatus.error)}</span>${permHint}`
       : `✓ Synced as ${who} · ${when}`;
     box.innerHTML = `
@@ -6957,7 +7356,7 @@ async function exportBackup() {
   }
   try { localStorage.setItem(LAST_BACKUP_KEY, String(Date.now())); } catch (e) { /* ignore */ }
   renderBackupNote();
-  toast(`💾 Backup saved — ${data.books.length} books, ${rules} rules, all your history`);
+  toast(`💾 Backup saved — ${plural(data.books.length, ['book', 'books'])}, ${plural(rules, ['rule', 'rules'])}, all your history`);
 }
 
 // A backup is a file from outside the app, so a book is only taken in if it is
@@ -7002,7 +7401,7 @@ async function restoreBackupNow(file) {
   const src = payload && payload.app === 'daily-mastery' && payload.data;
   if (!src || !Array.isArray(src.books)) { toast('That file isn\'t a Daily Mastery backup.'); return; }
   const when = payload.exportedAt ? new Date(payload.exportedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'an unknown date';
-  if (!confirm(`Restore from the backup made ${when}?\n\nIt has ${src.books.length} books. Anything missing from the app is added back — nothing you have now is removed or overwritten.`)) return;
+  if (!confirm(`Restore from the backup made ${when}?\n\nIt has ${plural(src.books.length, ['book', 'books'])}. Anything missing from the app is added back — nothing you have now is removed or overwritten.`)) return;
 
   checkDayRollover();
   const live = () => new Set(data.books.map(b => b.id));
@@ -7047,11 +7446,15 @@ async function restoreBackupNow(file) {
   // (a merged or brought-back book has a new one), so a tick you already have
   // isn't added — or counted — a second time.
   mergeAliases(src.bookAlias);
-  const opsFrom = opsCutoff();
+  const opsFrom = opsCutoff(), keepTicksFrom = dateKey(new Date(Date.now() - HISTORY_DAYS * 86400000));
+  const oldLists = [];
   for (const k of Object.keys(src)) {
     if (!k.startsWith('ticks_') || !Array.isArray(src[k])) continue;
     const day = k.slice('ticks_'.length), had = new Set(data[k] || []);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    // older than the kept tick history: those days come back through the day log below
+    // (which only ever raises them) — a partial list would rewrite their totals lower
+    if (day < keepTicksFrom) { oldLists.push([day, src[k]]); continue; }
     let add = [...new Set(src[k].filter(uid => typeof uid === 'string').map(aliasUid))].filter(uid => !had.has(uid));
     // today's list only ever holds rules that exist (removing a book takes its ticks out of today)
     if (day === currentDay) add = add.filter(uid => ruleByUid(uid));
@@ -7062,13 +7465,23 @@ async function restoreBackupNow(file) {
     if (day >= opsFrom) for (const uid of add) dayOps(day)[uid] = opStamp(dayOps(day)[uid]);
   }
   mergePlan(src.plan);
+  // …except the days a running challenge still needs: it keeps its own lived days past the
+  // tick history (see archiveChallengeDays), and a long one may reach back that far
+  const ch = data.plan && data.plan.challenge;
+  if (ch && ch.uid && ch.start && oldLists.length) {
+    const end = addDays(ch.start, MAX_CHALLENGE_DAYS - 1), lived = new Set(ch.livedDays || []), n = lived.size;
+    for (const [day, list] of oldLists) {
+      if (day >= ch.start && day <= end && list.some(uid => typeof uid === 'string' && aliasUid(uid) === ch.uid)) lived.add(day);
+    }
+    if (lived.size !== n) ch.livedDays = [...lived].sort();
+  }
   mergeDaylog(src.daylog);
   applyAliases();
   invalidateRules();
   _doneSet = null; _livedCache = null; _focusCache = null;
   const dupes = dedupeBooks();
   save(); flushSave();
-  renderAll();
+  renderAllQuietly();   // rewards in the backup were celebrated when you earned them
   const books = addedBooks + revived;
   const skipped = leftOut ? `${leftOut} removed book${leftOut === 1 ? ' was' : 's were'} left out` : '';
   toast(books || addedTicks
@@ -7118,8 +7531,9 @@ function closeModal(id) {
 for (const id of ['more-modal', 'sort-modal', 'history-modal', 'reminders-modal']) {
   $(id).addEventListener('keydown', e => bookDialogKeydown(e, $(id), () => closeModal(id)));
 }
-// While any sheet is open the page behind must not scroll (see body.modal-open).
-const lockScroll = () => document.body.classList.toggle('modal-open', !!document.querySelector('.modal-backdrop.show'));
+// While any sheet — or the card celebrating a reward — is open, the page behind must not
+// scroll (see body.modal-open).
+function lockScroll() { document.body.classList.toggle('modal-open', !!document.querySelector('.modal-backdrop.show, #reward-pop')); }
 for (const m of document.querySelectorAll('.modal-backdrop')) {
   new MutationObserver(lockScroll).observe(m, { attributes: true, attributeFilter: ['class'] });
 }
@@ -7255,7 +7669,10 @@ $('file-input').addEventListener('change', (e) => {
 $('btn-browse').onclick = openBookPicker;
 $('btn-library').onclick = openLibrary;
 $('btn-modal-close').onclick = () => closeLibrary();
-$('library-search').addEventListener('input', renderLibrary);
+// the two sheet searches redraw once you pause typing, like the main search (each redraw
+// lists every book; per letter typed that was felt on a phone)
+const debounced = (fn, ms) => { let t = null; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+$('library-search').addEventListener('input', debounced(renderLibrary, 150));
 $('library-modal').addEventListener('click', (e) => {
   if (e.target === $('library-modal')) closeLibrary();
 });
@@ -7289,7 +7706,7 @@ $('challenge-modal').addEventListener('keydown', e => {
   }
 });
 
-$('picker-search').addEventListener('input', renderPickerList);
+$('picker-search').addEventListener('input', debounced(renderPickerList, 150));
 // The Browse sheet keeps the order you chose (per device), and a new order slides in from the top.
 const PICKER_SORT_KEY = 'mastery_picker_sort';
 try {
@@ -7358,7 +7775,7 @@ document.addEventListener('drop', (e) => {
 // Make sure any pending (debounced) save is written before the app closes/backgrounds.
 window.addEventListener('pagehide', flushSave);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') { flushSave(); refoldToday(); }   // put away → lived panels fold again
+  if (document.visibilityState === 'hidden') { flushSave(); pushNow(); refoldToday(); }   // put away → lived panels fold again
   else refreshIfNewDay();   // back in view → never keep showing yesterday
 });
 window.addEventListener('pageshow', refreshIfNewDay);
@@ -7367,7 +7784,7 @@ window.addEventListener('focus', refreshIfNewDay);
 // Tick the countdown every minute; full re-render at day rollover
 setInterval(() => {
   if (todayKey() !== currentDay) renderAll();
-  else renderCountdown();
+  else { renderCountdown(); renderStreak(); renderGrace(); }   // the evening state; the morning fix-up leaves at noon
 }, 60 * 1000);
 
 $('ver-mark').textContent = APP_VERSION.split(' ')[0]; // small always-visible build mark, e.g. "v11"
