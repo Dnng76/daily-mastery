@@ -1333,6 +1333,78 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     .book-row { grid-template-columns: 34px minmax(0, 1fr); }
     .modal { padding: 18px; }
   }
+  /* ---------- Rewards ----------
+     The strip on the main screen (your level and the next reward to earn), the Rewards
+     part of the dashboard, the card that celebrates a new one, and the "+12" that rises
+     from a tick. */
+  .reward-strip {
+    display: block; width: 100%; margin: 0 0 22px; padding: 10px 14px 11px; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-weight: 400;
+  }
+  .reward-strip:hover { background: var(--surface-2); border-color: var(--amber-border); }
+  .rs-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .rs-level { font-size: 0.95rem; font-weight: 800; color: var(--amber-ink); white-space: nowrap; }
+  .rs-rank { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rs-pts { margin-left: auto; font-size: 0.75rem; color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rs-track, .rw-track { display: block; height: 6px; margin: 7px 0; border-radius: 999px; background: var(--amber-track); overflow: hidden; }
+  .rs-fill, .rw-fill { display: block; height: 100%; min-width: 4px; border-radius: 999px; background: var(--amber-fill); transition: width 0.4s ease; }
+  .rs-next { display: block; font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+  .rs-next b { color: var(--text); font-weight: 600; }
+  .rs-left { white-space: nowrap; }   /* "· 12 days to go" stays on one line */
+
+  .rw-level { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+  .rw-level-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rw-level-num { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--amber-ink); }
+  .rw-level-rank { font-size: 0.95rem; font-weight: 600; color: var(--text-dim); }
+  .rw-today { margin-left: auto; font-size: 0.78rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .rw-level-label { display: flex; justify-content: space-between; gap: 10px; font-size: 0.75rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .rw-sets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* long rows scroll, they don't widen the sheet */
+  .rw-set-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 6px; }
+  .rw-set-h b { color: var(--text); font-size: 0.86rem; font-weight: 700; }
+  .rw-badges { display: flex; gap: 8px; overflow-x: auto; padding: 3px 3px 5px; margin: 0 -3px; scrollbar-width: none; }
+  .rw-badges::-webkit-scrollbar { display: none; }
+  .rw-badge {
+    flex: 0 0 auto; min-width: 48px; min-height: 44px; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-faint);
+  }
+  .rw-badge.got { background: var(--amber-tint); border-color: var(--amber-border-strong); color: var(--amber-ink); }
+  .rw-badge.next {
+    color: var(--text); border-color: var(--amber-border-strong);
+    background: linear-gradient(to top, var(--amber-tint) var(--p, 0%), var(--surface-2) var(--p, 0%));
+  }
+  .rw-badge.sel { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .rw-readout { min-height: 2.9em; margin-top: 10px; font-size: 0.82rem; line-height: 1.45; color: var(--text-dim); }
+  .rw-readout b { color: var(--text); }
+
+  .reward-pop { position: fixed; inset: 0; z-index: 140; display: grid; place-items: center; padding: 24px; background: var(--backdrop); }
+  .reward-card {
+    width: min(340px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; text-align: center;
+    background: var(--surface); border: 1px solid var(--amber-border-strong); border-radius: 16px;
+    padding: 22px 20px 18px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  }
+  .rc-icon { font-size: 2.75rem; line-height: 1; }
+  .rc-kicker { margin-top: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+  .reward-card h3 { margin: 6px 0 6px; font-size: 1.25rem; line-height: 1.3; }
+  .reward-card p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--text-dim); }
+  .rc-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; text-align: left; }
+  .rc-list li { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; font-weight: 600; }
+  .reward-card .rc-next { margin-top: 12px; font-size: 0.8rem; }
+  .rc-actions { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+  .rc-actions .primary-btn { min-width: 96px; }
+
+  @keyframes pts-up {
+    0% { opacity: 0; transform: translate(-50%, 0) scale(0.9); }
+    15% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -48px); }
+  }
+  .pts-float {
+    position: fixed; z-index: 150; pointer-events: none; font-size: 0.95rem; font-weight: 800; color: var(--amber);
+    text-shadow: 0 1px 2px var(--bg); animation: pts-up 0.9s ease-out forwards;
+  }
+  .reward-pop.show { animation: fade-in 0.2s ease-out; }
+  .reward-pop.show > .reward-card { animation: sheet-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
   /* ---------- Motion ----------
      Short (under a third of a second) and only on things you just did, so nothing
      waits on an animation. Reduce Motion on the device switches all of it off (below). */
@@ -1446,6 +1518,8 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     <button id="btn-find" data-icon="Search" title="Search your principles" aria-label="Search your principles"></button>
     <button id="btn-theme" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="ui-icon to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ui-Sun"></use></svg><svg class="ui-icon to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ui-Moon"></use></svg></button>
   </nav>
+
+  <button class="reward-strip" id="reward-strip" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
 
   <div id="spotlight-box"></div>
   <div id="challenge-box"></div>
@@ -1592,6 +1666,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   <div class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
     <div class="modal-heading"><h3 id="history-title">Dashboard</h3><button id="history-close" data-icon="X" title="Close" aria-label="Close"></button></div>
     <div id="dash-hero"></div>
+    <div id="dash-rewards"></div>
     <div class="hist-stats" id="hist-stats"></div>
     <div id="dash-chart"></div>
     <div id="dash-mastery"></div>
@@ -1678,7 +1753,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v60 · 2026-12-03 (data kept safe, readable labels)';
+const APP_VERSION = 'v61 · 2026-12-06 (rewards: points, levels, badges)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -4406,7 +4481,8 @@ function renderCountdown() {
 const REST_GAP = 7;   // a rest day at most once in any 7 days
 function streakInfo() {
   refreshDaylog();
-  const info = { current: 0, best: 0, rests: new Set(), pending: null, lastRest: null };
+  // runs: the length the streak had reached on each day that counted (the rewards' streak bonus)
+  const info = { current: 0, best: 0, rests: new Set(), pending: null, lastRest: null, runs: new Map() };
   let day = Object.keys(data.daylog || {}).filter(d => d <= currentDay && dayCounts(d)).sort()[0];
   if (!day) return info;
   let run = 0, lastRest = null, pending = null;
@@ -4414,6 +4490,7 @@ function streakInfo() {
     if (dayCounts(day)) {
       if (pending) { info.rests.add(pending); lastRest = pending; pending = null; }
       run++;
+      info.runs.set(day, run);
       if (run > info.best) info.best = run;
     } else if (day === currentDay) {
       // today isn't over: not a day off (yet)
@@ -4577,6 +4654,325 @@ function renderDashboard() {
     <p class="dash-note">Rules by how many days you lived them in the last ${HISTORY_DAYS} days (1, 3, 7 and 14 days).</p>`;
   const see = $('dash-see-mastery');
   if (see) see.onclick = () => { closeModal('history-modal'); filter = 'mastery'; searchAll = false; renderAll(); $('chips').scrollIntoView({ block: 'start' }); };
+
+  renderDashRewards();
+}
+
+/* ================= Rewards =================
+   Points for living your principles, levels with a name, and rewards to earn for your
+   streak and for living them day after day. All of it is worked out from what the app
+   already keeps (the permanent day log, the mission and challenge records), so it is the
+   same on every device, counts what you lived before rewards existed, and nothing new is
+   synced. Each device keeps the rewards it has already celebrated (mastery_rewards_seen),
+   so a new one is celebrated once, on the device where you earn it.
+
+   Points, for each day:
+     +10 for every rule lived · +25 for living your mission · +25 for finishing your Focus
+     · and on a day that counts toward your streak, a streak bonus: +2 for each day the
+       streak has lasted, up to +60 (from day 30 on). */
+const POINTS = { rule: 10, mission: 25, focus: 25, perStreakDay: 2, streakMax: 60 };
+function dayPoints(r, run) {
+  if (!r) return 0;
+  const t = r.t || 0;
+  return t * POINTS.rule + (r.m ? POINTS.mission : 0) + (t >= dayGoal(r) ? POINTS.focus : 0)
+    + (run ? Math.min(run * POINTS.perStreakDay, POINTS.streakMax) : 0);
+}
+function todayPoints() { return dayPoints((data.daylog || {})[currentDay], streakInfo().runs.get(currentDay) || 0); }
+
+// Level n starts at 250·n·(n−1) points: level 2 at 500, 3 at 1,500, 4 at 3,000 … 10 at 22,500,
+// so each level takes a little longer than the one before (a good day is worth about 200).
+const levelStart = (n) => 250 * n * (n - 1);
+function levelOf(points) { let n = 1; while (levelStart(n + 1) <= points) n++; return n; }
+const RANKS = [[1, 'Beginner'], [3, 'Learner'], [5, 'Practitioner'], [8, 'Committed'], [12, 'Disciplined'],
+  [16, 'Expert'], [20, 'Master'], [25, 'Sage'], [30, 'Legend']];
+function rankOf(level) { let name = RANKS[0][1]; for (const [from, n] of RANKS) if (level >= from) name = n; return name; }
+
+const fmtNum = (n) => Number(n).toLocaleString();
+const shortNum = (n) => (n >= 1000 ? `${+(n / 1000).toFixed(1)}k` : String(n));
+const plural = (n, [one, many]) => `${fmtNum(n)} ${n === 1 ? one : many}`;
+
+// Each kind of reward is a ladder of steps: a 3-day streak, then a 7-day streak …
+const REWARD_SETS = [
+  { key: 'streak', icon: '🔥', name: 'Streak', steps: STREAK_MILESTONES, unit: ['day', 'days'],
+    title: n => `${n}-day streak`,
+    how: n => `Keep your streak going ${n} days in a row.`,
+    cheer: n => `${n} days in a row of living your principles. Keep it going!` },
+  { key: 'lived', icon: '📖', name: 'Rules lived', steps: [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000], unit: ['rule', 'rules'],
+    title: n => `${fmtNum(n)} rules lived`,
+    how: n => `Live ${fmtNum(n)} rules in all — every tick counts.`,
+    cheer: n => `You've lived ${fmtNum(n)} rules. That's real change, one day at a time.` },
+  { key: 'missions', icon: '⚔️', name: 'Missions lived', steps: [1, 10, 25, 50, 100, 200, 365], unit: ['mission', 'missions'],
+    title: n => (n === 1 ? 'First mission lived' : `${n} missions lived`),
+    how: n => `Live your mission of the day${n === 1 ? '' : ` on ${n} days`}.`,
+    cheer: n => (n === 1 ? 'Your first mission, lived. The first of many.' : `${n} days you lived your mission. Impressive.`) },
+  { key: 'focus', icon: '🎯', name: 'Focus finished', steps: [1, 7, 30, 100, 200, 365], unit: ['day', 'days'],
+    title: n => (n === 1 ? 'First Focus finished' : `Focus finished on ${n} days`),
+    how: n => `Live every rule of your daily Focus${n === 1 ? '' : ` on ${n} days`}.`,
+    cheer: n => (n === 1 ? 'Every rule of your Focus, lived in one day.' : `${n} days with your whole Focus lived.`) },
+  { key: 'weeks', icon: '🗓️', name: 'Perfect weeks', steps: [1, 4, 12, 26, 52], unit: ['week', 'weeks'],
+    title: n => (n === 1 ? 'First perfect week' : `${n} perfect weeks`),
+    how: n => `Make every day of a Monday-to-Sunday week count toward your streak (your one rest day allowed)${n === 1 ? '' : ` — ${n} weeks`}.`,
+    cheer: n => (n === 1 ? 'A whole week where every day counted.' : `${n} weeks where every day counted.`) },
+  { key: 'challenges', icon: '🏁', name: 'Challenges finished', steps: [1, 3, 5, 10, 25], unit: ['challenge', 'challenges'],
+    title: n => (n === 1 ? 'First challenge finished' : `${n} challenges finished`),
+    how: n => `Finish ${n === 1 ? 'a daily challenge' : `${n} daily challenges`}, every day of it lived.`,
+    cheer: n => (n === 1 ? 'Challenge complete — every single day.' : `${n} challenges complete.`) }
+];
+const rewardId = (set, n) => `${set.key}-${n}`;
+function rewardById(id) {
+  const at = String(id).lastIndexOf('-'), set = REWARD_SETS.find(s => s.key === String(id).slice(0, at)), n = Number(String(id).slice(at + 1));
+  return set && set.steps.includes(n) ? { set, n, id } : null;
+}
+function weekdayOf(key) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).getDay(); }
+
+// Points, level and every reward with the day it was earned, walked day by day from the
+// first day on record — so the rewards you had earned before they existed keep their day.
+function rewardsState() {
+  const log = data.daylog || {};
+  const info = streakInfo();
+  const value = { streak: 0, lived: 0, missions: 0, focus: 0, weeks: 0, challenges: 0 };
+  const earnedOn = {};   // reward id → the day it was earned
+  const reach = (key, day) => {
+    const set = REWARD_SETS.find(s => s.key === key);
+    for (const n of set.steps) if (value[key] >= n && !earnedOn[rewardId(set, n)]) earnedOn[rewardId(set, n)] = day;
+  };
+  // a rest day still waiting on today (yesterday off, today not counted yet) isn't settled:
+  // it can't make a week perfect until today counts
+  const restSettled = (d) => info.rests.has(d) && d !== info.pending;
+  let points = 0;
+  const first = Object.keys(log).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= currentDay).sort()[0];
+  for (let day = first; day && day <= currentDay; day = addDays(day, 1)) {
+    const r = log[day], run = info.runs.get(day) || 0;
+    if (r) {
+      points += dayPoints(r, run);
+      value.lived += r.t || 0;
+      if (r.m) value.missions++;
+      if ((r.t || 0) >= dayGoal(r)) value.focus++;
+    }
+    if (run > value.streak) value.streak = run;
+    if (weekdayOf(day) === 0) {   // a Sunday: its week, from Monday, is complete
+      let perfect = true;
+      for (let i = 6; i >= 0 && perfect; i--) { const d = addDays(day, -i); perfect = dayCounts(d) || restSettled(d); }
+      if (perfect) value.weeks++;
+    }
+    for (const key of ['streak', 'lived', 'missions', 'focus', 'weeks']) reach(key, day);
+  }
+  // finished challenges (every day of them lived), in the order they ended
+  const finished = plan().challengeLog.filter(c => c.days >= challengeDuration(c)).sort((a, b) => (a.at || 0) - (b.at || 0));
+  for (const c of finished) { value.challenges++; reach('challenges', c.at ? dateKey(new Date(c.at)) : currentDay); }
+  const level = levelOf(points);
+  return {
+    points, level, rank: rankOf(level), from: levelStart(level), to: levelStart(level + 1),
+    today: dayPoints(log[currentDay], info.runs.get(currentDay) || 0),
+    value, earnedOn, streak: info.current,
+    earned: Object.keys(earnedOn).length, total: REWARD_SETS.reduce((n, s) => n + s.steps.length, 0)
+  };
+}
+
+// The next step of a ladder: how far along it is (0–1) and what is left. A streak step is
+// reached by the streak you are on now, so it counts from today's streak, not your best.
+function nextStep(set, st) {
+  const n = set.steps.find(s => !st.earnedOn[rewardId(set, s)]);
+  if (n == null) return null;
+  const have = set.key === 'streak' ? st.streak : st.value[set.key];
+  return { set, n, id: rewardId(set, n), have, left: Math.max(1, n - have), frac: Math.min(1, have / n) };
+}
+const leftText = (x) => `${plural(x.left, x.set.unit)} to go`;
+// The reward the main screen points to: the next streak reward, unless another one is
+// nearly earned (90% of the way) — one that close is the better nudge.
+function headlineReward(st) {
+  const steps = REWARD_SETS.map(s => nextStep(s, st)).filter(Boolean);
+  const close = steps.filter(x => x.set.key !== 'streak' && x.frac >= 0.9).sort((a, b) => b.frac - a.frac)[0];
+  return close || steps.find(x => x.set.key === 'streak') || steps.sort((a, b) => b.frac - a.frac)[0] || null;
+}
+
+// The strip under the top buttons: your level, the points to the next one, the next reward.
+function renderRewards() {
+  const strip = $('reward-strip');
+  if (!strip) return;
+  const st = rewardsState();
+  const any = data.books.length > 0 || Object.keys(data.daylog || {}).length > 0;
+  strip.hidden = !any;
+  if (any) {
+    const pct = Math.min(100, Math.round((st.points - st.from) / (st.to - st.from) * 100));
+    const nx = headlineReward(st);
+    strip.innerHTML = `
+      <span class="rs-top"><span class="rs-level">Level ${st.level}</span><span class="rs-rank">${esc(st.rank)}</span>
+        <span class="rs-pts">${fmtNum(st.points)} / ${fmtNum(st.to)} pts</span></span>
+      <span class="rs-track"><span class="rs-fill" style="width:${pct}%"></span></span>
+      <span class="rs-next">${nx ? `Next reward: <b>${nx.set.icon} ${esc(nx.set.title(nx.n))}</b> <span class="rs-left">· ${esc(leftText(nx))}</span>` : '🏆 Every reward earned — legendary.'}</span>`;
+    strip.title = 'Your level, points and rewards';
+    strip.setAttribute('aria-label', `Level ${st.level}, ${st.rank}: ${fmtNum(st.points)} points, ${fmtNum(st.to - st.points)} to level ${st.level + 1}.` +
+      (nx ? ` Next reward: ${nx.set.title(nx.n)}, ${leftText(nx)}.` : '') + ' Open your rewards');
+  }
+  checkRewards(st);
+}
+
+// The Rewards part of the dashboard: the level, then every ladder as a row of steps.
+let rewardPicked = null;   // the reward whose details show under the rows
+function rewardLine(set, n, st) {
+  const head = `<b>${set.icon} ${esc(set.title(n))}</b>`, day = st.earnedOn[rewardId(set, n)];
+  if (day) return `${head} — earned ${esc(day === currentDay ? 'today' : friendlyDate(day, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))}.`;
+  const x = nextStep(set, st);
+  const sofar = set.key === 'streak'
+    ? `Now: ${plural(st.streak, set.unit)}${st.value.streak > st.streak ? ` (best: ${plural(st.value.streak, set.unit)})` : ''}.`
+    : `So far: ${plural(st.value[set.key], set.unit)}.`;
+  return `${head} — ${esc(set.how(n))} ${esc(sofar)}${x && x.n === n ? ` <b>${esc(leftText(x))}.</b>` : ''}`;
+}
+function renderDashRewards() {
+  const el = $('dash-rewards');
+  if (!el) return;
+  const st = rewardsState();
+  const pct = Math.min(100, Math.round((st.points - st.from) / (st.to - st.from) * 100));
+  const nextRank = rankOf(st.level + 1);
+  el.innerHTML = `
+    <div class="dash-h-row"><h4 class="dash-h">Rewards</h4><span class="dash-note" style="margin:0">${st.earned} of ${st.total} earned</span></div>
+    <div class="rw-level">
+      <div class="rw-level-row"><span class="rw-level-num">Level ${st.level}</span><span class="rw-level-rank">${esc(st.rank)}</span>
+        <span class="rw-today">${st.today ? `+${fmtNum(st.today)} points today` : 'no points yet today'}</span></div>
+      <span class="rw-track" role="progressbar" aria-label="Points toward level ${st.level + 1}" aria-valuemin="${st.from}" aria-valuemax="${st.to}" aria-valuenow="${st.points}"><span class="rw-fill" style="width:${pct}%"></span></span>
+      <div class="rw-level-label"><span>${plural(st.to - st.points, ['point', 'points'])} to level ${st.level + 1}${nextRank !== st.rank ? ` — ${esc(nextRank)}` : ''}</span><span>${fmtNum(st.points)} / ${fmtNum(st.to)}</span></div>
+    </div>
+    <div class="rw-sets">${REWARD_SETS.map(set => {
+      const nx = nextStep(set, st), got = set.steps.filter(n => st.earnedOn[rewardId(set, n)]).length;
+      return `<div class="rw-set">
+        <div class="rw-set-h"><b>${set.icon} ${esc(set.name)}</b><span>${got} of ${set.steps.length}</span></div>
+        <div class="rw-badges">${set.steps.map(n => {
+          const id = rewardId(set, n), have = !!st.earnedOn[id], isNext = !!nx && nx.n === n;
+          const label = `${set.title(n)}: ${have ? 'earned' : isNext ? `next — ${leftText(nx)}` : 'not yet'}`;
+          return `<button class="rw-badge ${have ? 'got' : ''} ${isNext ? 'next' : ''}" data-reward="${id}" aria-pressed="false" aria-label="${esc(label)}" title="${esc(label)}"${isNext ? ` style="--p:${Math.round(nx.frac * 100)}%"` : ''}>${have ? '✓ ' : ''}${shortNum(n)}</button>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('')}</div>
+    <div class="rw-readout" id="rw-readout" aria-live="polite"></div>
+    <p class="dash-note">Points: +10 for each rule you live · +25 for your mission · +25 for finishing Focus · and on a day that counts toward your streak, +2 for each day of it (up to +60). Tap a reward to see what it takes.</p>`;
+  const show = (id) => {
+    const r = rewardById(id);
+    if (!r) return;
+    $('rw-readout').innerHTML = rewardLine(r.set, r.n, st);
+    for (const b of el.querySelectorAll('.rw-badge')) { const on = b.dataset.reward === id; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); }
+  };
+  for (const b of el.querySelectorAll('.rw-badge')) b.onclick = () => { rewardPicked = b.dataset.reward; show(rewardPicked); };
+  const pick = (rewardPicked && rewardById(rewardPicked)) || headlineReward(st);
+  if (pick) show(pick.id);
+  // each row scrolls sideways: bring its next step (or its last one earned) into view
+  requestAnimationFrame(() => {
+    for (const row of el.querySelectorAll('.rw-badges')) {
+      const got = row.querySelectorAll('.rw-badge.got'), at = row.querySelector('.rw-badge.next') || got[got.length - 1];
+      if (at) row.scrollLeft += at.getBoundingClientRect().left - row.getBoundingClientRect().left - 64;
+    }
+  });
+}
+function openRewards() {
+  openHistory();
+  // once the sheet is drawn, its Rewards part comes into view, just under the sheet's pinned title
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const el = $('dash-rewards'), sheet = el && el.closest('.modal');
+    if (!sheet) return;
+    const head = sheet.querySelector('.modal-heading');
+    sheet.scrollTop += el.getBoundingClientRect().top - (head ? head.getBoundingClientRect().bottom : sheet.getBoundingClientRect().top) - 4;
+  }));
+}
+
+// Celebrating: a new reward, or a new level, gets a card with confetti — when you have just
+// earned it here. One that arrives from your other device, or is found when the app opens,
+// is added quietly: it was celebrated where it happened.
+const REWARDS_SEEN_KEY = 'mastery_rewards_seen';
+let rewardsSeen = null;   // { ids: [rewards already shown on this device], level }
+let lastKeyAt = 0;
+document.addEventListener('keydown', () => { lastKeyAt = Date.now(); }, { capture: true, passive: true });
+const justActed = () => Date.now() - Math.max(lastTap ? lastTap.t : 0, lastKeyAt) < 2500;
+function saveRewardsSeen() { try { localStorage.setItem(REWARDS_SEEN_KEY, JSON.stringify(rewardsSeen)); } catch (e) { /* ignore */ } }
+function checkRewards(st) {
+  const earned = Object.keys(st.earnedOn);
+  if (!rewardsSeen) {
+    try { rewardsSeen = JSON.parse(localStorage.getItem(REWARDS_SEEN_KEY)); } catch (e) { rewardsSeen = null; }
+    if (!rewardsSeen || !Array.isArray(rewardsSeen.ids)) {
+      // the first time on this device: everything earned so far is welcomed in one card, not one by one
+      rewardsSeen = { ids: earned, level: st.level };
+      saveRewardsSeen();
+      if (data.books.length) setTimeout(showRewardIntro, 1200);
+      return;
+    }
+  }
+  const seen = new Set(rewardsSeen.ids);
+  const fresh = earned.filter(id => !seen.has(id));
+  const levelUp = st.level > (rewardsSeen.level || 1);
+  if (!fresh.length && !levelUp) return;
+  rewardsSeen = { ids: [...rewardsSeen.ids, ...fresh], level: Math.max(st.level, rewardsSeen.level || 1) };
+  saveRewardsSeen();
+  if (justActed()) showRewardCard(fresh.map(rewardById).filter(Boolean), levelUp ? st : null, st);
+}
+function showRewardIntro() {
+  if ($('reward-pop')) return;
+  const st = rewardsState();
+  openRewardPop({
+    icon: '🎖️', kicker: 'New: rewards', title: `You're Level ${st.level} — ${st.rank}`,
+    text: `Living your principles now earns points, levels and rewards. You've already earned ${plural(st.earned, ['reward', 'rewards'])} from the days you've lived so far.`,
+    next: headlineReward(st), main: 'See my rewards', mainOpens: true, other: 'Close'
+  });
+}
+function showRewardCard(items, levelSt, st) {
+  if (!items.length && !levelSt) return;
+  const one = items.length === 1 && !levelSt ? items[0] : null;
+  openRewardPop({
+    icon: levelSt ? '🎖️' : items[0].set.icon,
+    kicker: levelSt ? 'Level up!' : one ? 'New reward!' : 'New rewards!',
+    title: levelSt ? `Level ${levelSt.level} — ${levelSt.rank}` : one ? one.set.title(one.n) : `${items.length} rewards earned`,
+    text: one ? one.set.cheer(one.n)
+      : levelSt ? (items.length ? 'And new rewards:' : `${plural(levelSt.to - levelSt.points, ['point', 'points'])} to level ${levelSt.level + 1}.`) : '',
+    list: one ? [] : items, next: headlineReward(st), main: 'Nice!', other: 'See rewards', otherOpens: true, confetti: true
+  });
+}
+function closeRewardPop() {
+  const pop = $('reward-pop');
+  if (!pop) return;
+  pop.remove();
+  if (pop._back && pop._back.isConnected) pop._back.focus({ preventScroll: true });
+}
+function openRewardPop(o) {
+  closeRewardPop();
+  const pop = document.createElement('div');
+  pop.className = 'reward-pop show';
+  pop.id = 'reward-pop';
+  pop._back = document.activeElement;
+  pop.innerHTML = `
+    <div class="reward-card" role="dialog" aria-modal="true" aria-labelledby="rc-title">
+      <div class="rc-icon" aria-hidden="true">${o.icon}</div>
+      <div class="rc-kicker">${esc(o.kicker)}</div>
+      <h3 id="rc-title">${esc(o.title)}</h3>
+      ${o.text ? `<p>${esc(o.text)}</p>` : ''}
+      ${o.list && o.list.length ? `<ul class="rc-list">${o.list.map(x => `<li>${x.set.icon} ${esc(x.set.title(x.n))}</li>`).join('')}</ul>` : ''}
+      ${o.next ? `<p class="rc-next">Next: ${o.next.set.icon} ${esc(o.next.set.title(o.next.n))} <span class="rs-left">· ${esc(leftText(o.next))}</span></p>` : ''}
+      <div class="rc-actions">
+        <button class="rc-other">${esc(o.other)}</button>
+        <button class="primary-btn rc-main">${esc(o.main)}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(pop);
+  const act = (opens) => { closeRewardPop(); if (opens) openRewards(); };
+  pop.querySelector('.rc-main').onclick = () => act(o.mainOpens);
+  pop.querySelector('.rc-other').onclick = () => act(o.otherOpens);
+  pop.addEventListener('click', (e) => { if (e.target === pop) closeRewardPop(); });
+  pop.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') e.stopPropagation();   // closes this card only, not a sheet under it
+    bookDialogKeydown(e, pop.querySelector('.reward-card'), closeRewardPop);
+  });
+  pop.querySelector('.rc-main').focus({ preventScroll: true });
+  if (o.confetti) requestAnimationFrame(() => burst(pop.querySelector('.rc-icon'), 34));
+}
+// "+12": the points a tick just earned, rising from under your finger
+function floatPoints(n) {
+  const tap = recentTap();
+  if (!(n > 0) || !tap || reduceMotion()) return;
+  const s = document.createElement('span');
+  s.className = 'pts-float';
+  s.setAttribute('aria-hidden', 'true');
+  s.textContent = `+${n}`;
+  s.style.left = `${tap.x}px`;
+  s.style.top = `${tap.y - 22}px`;
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 950);
 }
 
 function openHistory() {
@@ -4691,6 +5087,7 @@ function renderAll() {
   renderCountdown();
   renderProgress();
   renderStreak();
+  renderRewards();
   renderToday();
   renderChips();
   renderGrid();
@@ -4708,6 +5105,7 @@ function popTick(el) { el.classList.remove('pop'); void el.offsetWidth; el.class
 function toggleTick(uid) {
   if (staleDay()) return;
   const ticks = getTicks();
+  const pointsBefore = todayPoints();
   setTicks(ticks.includes(uid) ? ticks.filter(u => u !== uid) : [...ticks, uid]);
 
   // Surgical update instead of re-rendering all cards (huge win with many books).
@@ -4755,6 +5153,8 @@ function toggleTick(uid) {
   renderProgress();
   renderCountdown();
   renderStreak();
+  renderRewards();   // level, points, next reward — and a card for a reward just earned
+  if (done) floatPoints(todayPoints() - pointsBefore);
   renderChips();   // keep the 🎯 Focus / 🏆 Mastery counts in step
   // These filters change membership on a tick → need a grid rebuild
   // (not while a whole-library search is showing — no filter is in force then).
@@ -6770,6 +7170,7 @@ $('sort-modal').addEventListener('click', (e) => {
 
 $('btn-history').onclick = openHistory;
 $('streak').onclick = openHistory;
+$('reward-strip').onclick = openRewards;
 $('history-close').onclick = () => closeModal('history-modal');
 $('history-modal').addEventListener('click', (e) => { if (e.target === $('history-modal')) closeModal('history-modal'); });
 $('hist-prev').onclick = () => { histMonth = shiftMonth(histMonth, -1); histDay = null; renderHistory(); };
