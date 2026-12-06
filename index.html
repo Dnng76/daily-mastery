@@ -163,6 +163,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --amber: #e0a53c;
     --cyan: #54b8c7;
     --violet: #a892f5;
+    /* effects: glows, the light that sweeps a card just lived, the ✨ spark's gold */
+    --green-glow: rgba(46, 204, 113, 0.5);
+    --amber-glow: rgba(224, 165, 60, 0.55);
+    --red-glow: rgba(224, 82, 82, 0.55);
+    --gold: #ffd76a;
+    --gold-glow: rgba(255, 215, 106, 0.5);
+    --shine: rgba(255, 255, 255, 0.1);
     --radius: 8px;
     --button-bg: #202027;
     --button-border: #464651;
@@ -260,6 +267,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --amber: #8d5400;
     --cyan: #0c6f85;
     --violet: #6245d0;
+    --green-glow: rgba(22, 122, 59, 0.4);
+    --amber-glow: rgba(176, 111, 0, 0.42);
+    --red-glow: rgba(194, 42, 42, 0.42);
+    --gold: #d99a00;
+    --gold-glow: rgba(217, 154, 0, 0.42);
+    --shine: rgba(255, 255, 255, 0.8);
     --button-bg: #ffffff;
     --button-border: #bdbdc8;
     --button-hover: #f0f0f4;
@@ -761,10 +774,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .spotlight .std { color: var(--text); font-size: 0.95rem; margin-bottom: 18px; overflow-wrap: anywhere; max-width: 75ch; border-left: 2px solid var(--cyan); padding: 2px 0 2px 12px; }
   .std-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
   /* titles break evenly (no one word alone on the last line); paragraphs avoid a lone last word */
-  .card-title, .spotlight h2, .challenge .ch-rule { text-wrap: balance; }
-  .card-body .para, .mission-body .para, .card-body li, .mission-body li { text-wrap: pretty; }
-  /* "Remember": the line to carry with you, so it reads as one */
-  .card-body .remember-text, .mission-body .remember-text { color: var(--text); font-weight: 600; font-size: 1.05rem; line-height: 1.55; border-left: 2px solid var(--green); padding-left: 14px; }
+  .card-title, .spotlight h2 { text-wrap: balance; }
+  .card-body .para, .mission-body .para, .card-body li, .mission-body li,
+  .challenge .ch-rule, .spotlight .std, .standard-text, .empty p { text-wrap: pretty; }
+  /* "Remember": the line to carry with you, so it reads as one
+     (.para.remember-text: it must outrank the dim colour .para sets further down) */
+  .card-body .para.remember-text, .mission-body .para.remember-text { color: var(--text); font-weight: 600; font-size: 1.05rem; line-height: 1.55; border-left: 2px solid var(--green); padding-left: 14px; }
   .spotlight .spot-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
   /* ---------- Yesterday's mission, until noon (renderGrace) ---------- */
@@ -773,6 +788,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .grace-rule { margin: 4px 0 10px; font-size: 0.85rem; line-height: 1.45; color: var(--text-dim); overflow-wrap: anywhere; }
   .grace-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 4px; }
   .grace-actions .link-btn { padding: 8px 12px; font-size: 0.9rem; }
+  #grace-no, #plan-edit { min-width: 44px; }
 
   /* ---------- Today's Mission ---------- */
   .spotlight.mission .kicker { color: var(--amber); }
@@ -984,7 +1000,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .card:not(.open) .card-top { display: contents; }
   .card:not(.open) .card-top-left { grid-column: 1; grid-row: 1; min-height: 24px; margin-bottom: 6px; }
   .card:not(.open) .card-top-right { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
-  .card:not(.open) .card-expand { grid-column: 1; grid-row: 2; }
+  .card:not(.open) .card-expand { grid-column: 1; grid-row: 2; align-items: center; }   /* a one-line title sits mid-way in its 44px row */
+  /* a "↻ grow" tag joins the row: the level shows as its icon alone, so the row stays one line */
+  .card-top-left.has-grow .lvl-word { display: none; }
   .card:not(.open) .card-snippet { grid-column: 1 / -1; }
 
   .tick {
@@ -1018,12 +1036,19 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .tick:active { transform: scale(0.9); background: transparent; }
   .tick.on { color: var(--on-accent); }
   .tick.on::before { background: var(--green); border-color: var(--green); }
-  .tick.pop { animation: tick-pop 0.28s ease; }
+  .tick.pop { animation: tick-pop 0.38s ease; }
   @keyframes tick-pop {
-    0% { transform: scale(1); }
-    45% { transform: scale(1.25); }
+    0% { transform: scale(0.82); }
+    45% { transform: scale(1.3); }
+    75% { transform: scale(0.95); }
     100% { transform: scale(1); }
   }
+  /* a ✓ just set: a ring spreads out from it */
+  .tick.pop::after {
+    content: ""; position: absolute; inset: 7px; box-sizing: border-box; border-radius: 50%;
+    border: 2px solid var(--green); pointer-events: none; opacity: 0; animation: tick-ring 0.55s ease-out;
+  }
+  @keyframes tick-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
 
   .card-body { display: none; margin-top: 20px; font-size: 0.95rem; line-height: 1.7; }
   .card.open .card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -1221,10 +1246,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     border-radius: 8px;
     font-size: 0.85rem;
     z-index: 200;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+    transition: transform 0.32s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.2s ease;   /* springs up into place */
     width: max-content;
     max-width: calc(100vw - 32px);
     text-align: center;
+    white-space: pre-line;   /* messages joined for one tap: one per line (toastJoin) */
   }
   #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
   .toast-btn {
@@ -1455,20 +1481,42 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .rc-actions .primary-btn { min-width: 96px; }
 
   @keyframes pts-up {
-    0% { opacity: 0; transform: translate(-50%, 0) scale(0.9); }
-    15% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -48px); }
+    0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+    16% { opacity: 1; transform: translate(-50%, -10px) scale(1.25); }
+    32% { opacity: 1; transform: translate(-50%, -16px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -58px) scale(0.95); }
   }
   .pts-float {
-    position: fixed; z-index: 150; pointer-events: none; font-size: 0.95rem; font-weight: 800; color: var(--amber);
-    text-shadow: 0 1px 2px var(--bg); animation: pts-up 0.9s ease-out forwards;
+    position: fixed; z-index: 150; pointer-events: none; font-size: 1.1rem; font-weight: 800; color: var(--amber);
+    text-shadow: 0 1px 2px var(--bg), 0 0 12px var(--amber-glow); animation: pts-up 1.05s ease-out forwards;
   }
+  .pts-float.big { font-size: 1.45rem; }   /* a mission's or a finished Focus's points */
+  /* the strip under the header takes the points in: its number jumps, its bar grows and brightens */
+  .reward-strip.gain .rs-pts { animation: pts-gain 0.55s ease; }
+  .reward-strip.gain .rs-fill { animation: bar-shine 0.9s ease-out; }
+  @keyframes pts-gain { 0% { transform: scale(1); } 35% { transform: scale(1.16); color: var(--amber); } 100% { transform: scale(1); } }
+  @keyframes bar-shine { 0% { filter: brightness(1.7); } 100% { filter: brightness(1); } }
+  /* the reward card: rays turn slowly behind its icon, which drops in */
+  .rc-icon { position: relative; z-index: 0; }
+  .rc-icon::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+    border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0.55;
+    background: repeating-conic-gradient(from 0deg, var(--amber-glow) 0deg 9deg, transparent 9deg 30deg);
+    /* (the mask's colour is never seen: it only says where the rays show) */
+    -webkit-mask: radial-gradient(circle, #000 16%, transparent 66%); mask: radial-gradient(circle, #000 16%, transparent 66%);
+    animation: rays-spin 16s linear infinite;
+  }
+  @keyframes rays-spin { to { transform: rotate(360deg); } }
+  @keyframes icon-drop { 0% { transform: scale(0.3) translateY(-18px); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: none; opacity: 1; } }
+  .reward-pop.show .rc-icon { animation: icon-drop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
   .reward-pop.show { animation: fade-in 0.2s ease-out; }
   .reward-pop.show > .reward-card { animation: sheet-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
   /* ---------- Motion ----------
-     Short (under a third of a second) and only on things you just did, so nothing
-     waits on an animation. Reduce Motion on the device switches all of it off (below). */
+     Small and quick on every tick; bigger for the day's wins (mission lived, Focus
+     done, a reward). Only on things you just did, and nothing waits on an animation.
+     Reduce Motion on the device switches all of it off (below; the helpers that add
+     pieces to the page check it too). */
   @keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
   @keyframes sheet-up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
   @keyframes sheet-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -1490,13 +1538,83 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   @media (min-width: 560px) { .modal-backdrop.show > .modal { animation-name: sheet-pop; } }
   .card.open .card-body { animation: body-in 0.25s ease-out; }
   .rise:not(.flash) { animation: rise-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 30ms); }
+  /* the flame is alive once today counts; in the evening an uncounted day pulses red */
+  .streak-badge .fl { display: inline-block; transform-origin: 50% 85%; }
+  .streak-badge.banked .fl { animation: flame 1.9s ease-in-out infinite; }
+  @keyframes flame {
+    0%, 100% { transform: scale(1) rotate(-4deg); }
+    30% { transform: scale(1.12, 1.2) rotate(3deg); }
+    60% { transform: scale(0.96, 1.04) rotate(-2deg); }
+  }
+  .streak-badge.at-risk { animation: risk-pulse 1.8s ease-in-out infinite; }
+  @keyframes risk-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--red-glow); } }
   .streak-badge.bump, .lvl.bump { animation: bump 0.5s ease; }
+  /* the ring nods at every tick, and keeps a glow once Focus is finished */
+  .ring-box.full .ring { filter: drop-shadow(0 0 5px var(--green-glow)); }
+  .ring-box.step .ring { animation: ring-step 0.42s ease; }
+  @keyframes ring-step { 0% { transform: scale(1); } 45% { transform: scale(1.1); } 100% { transform: scale(1); } }
   .ring-box.cheer .ring { animation: ring-cheer 0.9s ease; }
   .confetti {
     position: fixed; z-index: 150; width: 8px; height: 8px; margin: -4px 0 0 -4px;
     border-radius: 2px; pointer-events: none;
     animation: confetti 0.95s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
   }
+  .confetti.round { border-radius: 50%; }
+  .confetti.strip { width: 4px; height: 12px; margin: -6px 0 0 -2px; border-radius: 1px; }
+  /* confetti falling down the whole screen: a finished Focus or challenge, a new reward or level */
+  @keyframes confetti-fall {
+    0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    85%  { opacity: 1; }
+    100% { transform: translate(var(--sway), var(--fall)) rotate(var(--rot)); opacity: 0; }
+  }
+  .confetti.rain { animation-name: confetti-fall; animation-timing-function: cubic-bezier(0.3, 0.1, 0.65, 1); }
+  /* light sweeps across a card just lived (gold when it held the day's ✨ spark), and
+     across the mission or challenge panel when its rule is lived */
+  @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+  .card.sheen, .card.sheen-gold, #spotlight-box.win .spotlight, #challenge-box.win .challenge {
+    background-image: linear-gradient(105deg, transparent 43%, var(--shine) 50%, transparent 57%);
+    background-size: 260% 100%; background-repeat: no-repeat; animation: sheen 0.8s ease-out;
+  }
+  .card.sheen-gold { background-image: linear-gradient(105deg, transparent 40%, var(--gold-glow) 50%, transparent 60%); animation-duration: 1.1s; }
+  #spotlight-box.win .spotlight, #challenge-box.win .challenge { background-image: linear-gradient(105deg, transparent 40%, var(--green-glow) 50%, transparent 60%); animation-duration: 1s; }
+  /* a mission just set lands in its panel */
+  #spotlight-box.stamp .spotlight { animation: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.12s both; }
+  @keyframes stamp { 0% { transform: scale(1.04); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
+  /* pieces the effects add to the page for a second (see "Motion helpers" in the code) */
+  .spark-dot {
+    position: fixed; z-index: 150; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+    pointer-events: none; animation: spark-out 0.5s ease-out forwards;
+  }
+  @keyframes spark-out { from { transform: translate(0, 0) scale(1.2); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+  .fx-star {
+    position: fixed; z-index: 150; margin: -8px 0 0 -8px; background: var(--gold); pointer-events: none; opacity: 0;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: star-twinkle 1s ease-out forwards;
+  }
+  @keyframes star-twinkle {
+    0%   { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
+    25%  { transform: translate(calc(var(--dx) * 0.7), calc(var(--dy) * 0.7)) scale(1.2) rotate(40deg); opacity: 1; }
+    55%  { transform: translate(var(--dx), var(--dy)) scale(0.7) rotate(70deg); opacity: 1; }
+    75%  { transform: translate(var(--dx), var(--dy)) scale(1.05) rotate(90deg); opacity: 0.9; }
+    100% { transform: translate(var(--dx), calc(var(--dy) - 8px)) scale(0) rotate(120deg); opacity: 0; }
+  }
+  .fx-emoji { position: fixed; z-index: 150; pointer-events: none; line-height: 1; opacity: 0; animation: emoji-rise 1.15s ease-out forwards; }
+  @keyframes emoji-rise {
+    0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+    20%  { transform: translate(-50%, calc(-50% - var(--rise) * 0.25)) scale(1.15); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--sway)), calc(-50% - var(--rise))) scale(0.9); opacity: 0; }
+  }
+  .edge-glow {
+    position: fixed; inset: 0; z-index: 149; pointer-events: none; opacity: 0;
+    box-shadow: inset 0 0 70px 8px var(--green-glow); animation: edge-glow 1.1s ease-out forwards;
+  }
+  .edge-glow.amber { box-shadow: inset 0 0 70px 8px var(--amber-glow); }
+  @keyframes edge-glow { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+  .pulse-ring {
+    position: fixed; z-index: 150; box-sizing: border-box; border: 2px solid var(--amber); pointer-events: none;
+    animation: pulse-ring 0.7s ease-out forwards;
+  }
+  @keyframes pulse-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.5, 1.9); opacity: 0; } }
   /* a tap on the sun/moon fades the colours across instead of flashing (class set for ½ s) */
   html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
     transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease;
@@ -1815,7 +1933,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v63 · 2026-12-06 (easier reading, challenge days count, rules grow, daily spark)';
+const APP_VERSION = 'v64 · 2026-12-07 (more effects: sparks, flames, stars, confetti rain; fixes)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -2305,9 +2423,9 @@ function isDone(uid) { return doneSet().has(uid); }
 let _livedCache = null;
 function livedCounts() {
   if (_livedCache) return _livedCache;
-  const c = new Map();
+  const c = new Map(), floor = historyFloor();   // (the same days on every device: see historyFloor)
   for (const k of Object.keys(data)) {
-    if (!k.startsWith('ticks_')) continue;
+    if (!k.startsWith('ticks_') || k.slice(6) < floor) continue;
     for (const uid of data[k] || []) c.set(uid, (c.get(uid) || 0) + 1);
   }
   return (_livedCache = c);
@@ -2432,12 +2550,16 @@ function tickedBeforeToday(day, uid) {
   return !(e > 0 && e >= dayStartMs());
 }
 // uid -> day number of most recent tick strictly before today
+// The Focus draw reads only the last HISTORY_DAYS days: a device that hasn't ticked for a
+// while still holds older day lists (they are only cleared on a tick), and counting those
+// would give it a different list from your other device.
+function historyFloor() { return addDays(currentDay, -HISTORY_DAYS); }
 function lastTickedMap() {
-  const map = {};
+  const map = {}, floor = historyFloor();
   for (const k of Object.keys(data)) {
     if (!k.startsWith('ticks_')) continue;
     const day = k.slice(6);
-    if (day >= currentDay) continue;
+    if (day >= currentDay || day < floor) continue;
     const dn = Math.floor(Date.parse(day + 'T00:00:00') / 86400000);
     for (const uid of data[k] || []) if (tickedBeforeToday(day, uid) && (!(uid in map) || dn > map[uid])) map[uid] = dn;
   }
@@ -2454,10 +2576,10 @@ function getDailyFocus() {
   const dayN = Math.floor(Date.parse(currentDay + 'T00:00:00') / 86400000);
   const last = lastTickedMap();
   // days lived BEFORE today (so the selection stays fixed while you tick today)
-  const pastLived = {};
+  const pastLived = {}, floor = historyFloor();
   for (const k of Object.keys(data)) {
     const day = k.slice(6);
-    if (!k.startsWith('ticks_') || day >= currentDay) continue;
+    if (!k.startsWith('ticks_') || day >= currentDay || day < floor) continue;
     for (const uid of data[k] || []) if (tickedBeforeToday(day, uid)) pastLived[uid] = (pastLived[uid] || 0) + 1;
   }
   const scored = all.map(r => {
@@ -2669,6 +2791,7 @@ function setMission(uid) {
   planEditing = !lived;        // straight into "When ___, I will ___" (nothing to plan once it's lived)
   renderToday();
   renderStatus();   // a rule you'd already lived → today may count now
+  playOnce($('spotlight-box'), 'stamp', 700);   // the new mission lands in its panel
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (lived) {
     const s = computeStreak();
@@ -3070,20 +3193,99 @@ function burst(anchor, n = 22) {
 let lastTap = null;
 document.addEventListener('pointerdown', (e) => { lastTap = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { capture: true, passive: true });
 function recentTap() { return lastTap && Date.now() - lastTap.t < 1500 ? lastTap : null; }
-function burstAt(x, y, n = 22) {
+// Every effect piece goes through here: on the page for `ms`, then gone. No more than
+// FX_MAX at once, so fast tapping (or several wins on one tap) can't pile them up.
+const FX_MAX = 170;
+let fxLive = 0;
+function fxEl(cls, css, text) {
+  const s = document.createElement('span');
+  s.className = cls;
+  s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = css;
+  if (text) s.textContent = text;
+  return s;
+}
+function fxSpawn(nodes, ms) {
+  nodes = nodes.slice(0, Math.max(0, FX_MAX - fxLive));
+  if (!nodes.length) return;
+  fxLive += nodes.length;
+  document.body.append(...nodes);
+  setTimeout(() => { nodes.forEach(p => p.remove()); fxLive -= nodes.length; }, ms);
+}
+const confettiShape = (i) => (i % 3 === 1 ? ' round' : i % 3 === 2 ? ' strip' : '');
+function burstAt(x, y, n = 22, spread = 1) {
   if (reduceMotion()) return;
   const pieces = [];
   for (let i = 0; i < n; i++) {
-    const s = document.createElement('span');
-    const a = (Math.PI * 2 * i) / n + Math.random() * 0.4, d = 46 + Math.random() * 56;
-    s.className = 'confetti';
-    s.setAttribute('aria-hidden', 'true');
-    s.style.cssText = `left:${x}px;top:${y}px;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]};` +
-      `--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d - 24).toFixed(1)}px;--rot:${Math.round(Math.random() * 540 - 270)}deg`;
-    pieces.push(s);
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.4, d = (46 + Math.random() * 56) * spread;
+    pieces.push(fxEl('confetti' + confettiShape(i), `left:${x}px;top:${y}px;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]};` +
+      `--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d - 24).toFixed(1)}px;--rot:${Math.round(Math.random() * 540 - 270)}deg`));
   }
-  document.body.append(...pieces);
-  setTimeout(() => pieces.forEach(p => p.remove()), 1100);
+  fxSpawn(pieces, 1100);
+}
+// Confetti falling down the whole screen — the big wins: Focus finished, a challenge
+// completed, a new reward or level.
+function confettiRain(n = 40) {
+  if (reduceMotion()) return;
+  const pieces = [];
+  for (let i = 0; i < n; i++) {
+    pieces.push(fxEl('confetti rain' + confettiShape(i), `left:${Math.round(Math.random() * innerWidth)}px;top:-14px;background:${CONFETTI_COLORS[i % CONFETTI_COLORS.length]};` +
+      `--sway:${Math.round(Math.random() * 90 - 45)}px;--fall:${innerHeight + 40}px;--rot:${Math.round(Math.random() * 900 - 450)}deg;` +
+      `animation-duration:${(1.5 + Math.random() * 1.1).toFixed(2)}s;animation-delay:${(Math.random() * 0.5).toFixed(2)}s`));
+  }
+  fxSpawn(pieces, 3300);
+}
+// A few bursts high on the screen, one after another.
+function fireworks(k = 3) {
+  if (reduceMotion()) return;
+  for (let i = 0; i < k; i++) {
+    setTimeout(() => burstAt(innerWidth * (0.2 + Math.random() * 0.6), innerHeight * (0.16 + Math.random() * 0.3), 18, 1.25), 200 + i * 260);
+  }
+}
+// The small things every tick gets: a few sparks flying out from under your finger.
+function sparkDots(x, y, color = 'var(--green)', n = 7) {
+  if (reduceMotion()) return;
+  const dots = [];
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.5, d = 24 + Math.random() * 14;
+    dots.push(fxEl('spark-dot', `left:${x}px;top:${y}px;background:${color};--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px`));
+  }
+  fxSpawn(dots, 560);
+}
+// Gold stars that twinkle out and fade: the day's ✨ spark, found.
+function starBurst(x, y, n = 10) {
+  if (reduceMotion()) return;
+  const stars = [];
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.6, d = 30 + Math.random() * 46, size = Math.round(10 + Math.random() * 10);
+    stars.push(fxEl('fx-star', `left:${x}px;top:${y}px;width:${size}px;height:${size}px;--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d - 10).toFixed(1)}px;` +
+      `animation-delay:${(Math.random() * 0.18).toFixed(2)}s`));
+  }
+  fxSpawn(stars, 1250);
+}
+// An emoji (🔥 for a streak day, 🌿 for a rule that grew) rising from a point and fading.
+function emojiRise(x, y, emoji, n = 4) {
+  if (reduceMotion()) return;
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    out.push(fxEl('fx-emoji', `left:${Math.round(x + Math.random() * 40 - 20)}px;top:${Math.round(y)}px;--sway:${Math.round(Math.random() * 30 - 15)}px;` +
+      `--rise:${Math.round(56 + Math.random() * 44)}px;font-size:${(1 + Math.random() * 0.5).toFixed(2)}rem;animation-delay:${(i * 0.09).toFixed(2)}s`, emoji));
+  }
+  fxSpawn(out, 1550);
+}
+// The edges of the screen glow for a moment: today's win (mission lived, goal reached, Focus done).
+function edgeGlow(kind = '') {
+  if (reduceMotion()) return;
+  fxSpawn([fxEl('edge-glow' + (kind ? ' ' + kind : ''), '')], 1150);
+}
+// A ring that spreads out from an element and fades (the 🔥 badge when the streak grows, a level badge).
+function ringPulse(el) {
+  if (!el || reduceMotion()) return;
+  const r = el.getBoundingClientRect();
+  if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+  const cs = getComputedStyle(el);   // the ring takes the element's own colour and corners
+  fxSpawn([fxEl('pulse-ring', `left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px;` +
+    `border-color:${cs.color};border-radius:${cs.borderRadius}`)], 750);
 }
 
 let lastProgress = null;   // { day, done, total, hit } as last drawn → a cheer when Focus has just been finished
@@ -3102,14 +3304,18 @@ function renderProgress(fromTick) {
     playOnce(box, 'cheer', 950);
     const tap = recentTap();
     if (tap) burstAt(tap.x, tap.y, 26); else burst(box.querySelector('.ring'), 26);
+    confettiRain(36);
+    edgeGlow();
     // a message too (the ring is often scrolled out of sight); joins a mission message shown this moment
     if (Date.now() - toastAt < 400 && $('toast').classList.contains('show')) toastJoin('🎯 Focus done');
     else toast(total === 1 ? '🎯 Focus done — lived today' : `🎯 Focus done — all ${total} lived today`);
   } else if (fresh && !prev.hit && hit && done < total) {
     const tap = recentTap();
     if (tap) burstAt(tap.x, tap.y, 26); else burst($('streak'), 26);
+    edgeGlow();
     toastJoin(`🎯 Goal reached — ${t} rules lived today`);
-  }
+  } else if (fresh && done > prev.done) playOnce($('ring-label').closest('.ring-box'), 'step', 440);   // the ring nods at each rule lived
+  $('ring-label').closest('.ring-box').classList.toggle('full', total > 0 && done >= total);
   const pct = total ? Math.round(done / total * 100) : 0;
   const r = 22, circ = 2 * Math.PI * r;   // r matches the circles in the header's <svg class="ring">
   const bar = $('ring-bar');
@@ -3325,7 +3531,9 @@ function renderChallenge() {
 
   const todayDone = isDone(c.uid);
   // its full text can be read here too — unless it is today's mission (read it up there)
-  const m = todaysMission(), canRead = !(m && m.uid === c.uid);
+  // (the rule's text is in the mission panel when it is today's mission — but a reading
+  // already open here stays open when a tick makes it the mission)
+  const m = todaysMission(), canRead = !(m && m.uid === c.uid) || challengeReading;
   const reading = canRead && challengeReading;
   // Today's day is lived: one short row instead of the whole panel (see challengeUnfolded)
   if (todayDone && !challengeUnfolded) {
@@ -3408,7 +3616,7 @@ function renderGrace() {
   const g = graceMission();
   // what "Yes" would save: the rest day (yesterday would be it), or the streak itself
   const info = g ? streakInfo() : null;
-  const stake = !g ? '' : info.current > 0 && info.pending === g.day ? ' Yes keeps your rest day for later.'
+  const stake = !g ? '' : info.current > 0 && (info.pending === g.day || info.rests.has(g.day)) ? ' Yes keeps your rest day for later.'
     : dayCounts(addDays(g.day, -1)) ? ' Yes keeps your 🔥 streak.' : '';
   const html = g ? `
     <div class="grace" role="group" aria-labelledby="grace-q">
@@ -4302,7 +4510,7 @@ function cardHtml(book, rule, uid, showTag, snippet = '', needles = null) {
   <div class="card ${done ? 'done' : ''} ${open ? 'open' : ''} ${isStarred(uid) ? 'starred' : ''}"
        id="card-${cssId(uid)}" data-uid="${uid}" style="border-left-color:${tint(book)}">
     <div class="card-top">
-      <div class="card-top-left">
+      <div class="card-top-left${growPick(uid) ? ' has-grow' : ''}">
         ${showTag ? bookTag(book, uid) : ''}
         <span class="rule-n">RULE ${rule.n}</span>
         <span class="lvl-slot">${lvlBadge(uid)}</span>
@@ -4369,14 +4577,19 @@ function renderEmptyState() {
   const box = $('empty-box');
   if (!box || allRules().length) return;
   const signedOut = fbReady() && authChecked && !fbUser;
-  const bringing = !!fbUser && (syncStatus.state === 'syncing' || !booksSeen) && syncStatus.state !== 'error';
-  const pick = matchMedia('(hover: hover) and (pointer: fine)').matches
-    ? 'Drop a rules PDF anywhere on this page, or pick a file to import your first book.'
-    : 'Pick a rules PDF from Files to import your first book.';
+  // (offline, the wait could be long: say so, and leave Import in reach)
+  const cut = syncStatus.state === 'offline' || syncStatus.state === 'error';
+  const bringing = !!fbUser && (syncStatus.state === 'syncing' || !booksSeen) && !cut;
+  const waiting = !!fbUser && !booksSeen && syncStatus.state === 'offline';
+  const pick = signedOut ? 'Sign in to bring the library from your account, or import a rules PDF to start a new one.'
+    : matchMedia('(hover: hover) and (pointer: fine)').matches
+      ? 'Drop a rules PDF anywhere on this page, or pick a file to import your first book.'
+      : 'Pick a rules PDF from Files to import your first book.';
   const html = `
       <div class="empty">
         <strong>${bringing ? '⏳ Bringing your library from your account…' : 'Your library is empty'}</strong>
         <p>Each day: pick one rule as your mission, live it, tick it — that keeps your 🔥 streak.</p>
+        ${waiting ? '<p>You\'re offline: the library from your account will arrive once you\'re connected.</p>' : ''}
         ${bringing ? '' : `<p>${pick}</p>
         <div class="empty-actions">
           ${signedOut ? `<button class="primary-btn" id="empty-signin">Sign in to bring your library</button>` : ''}
@@ -4813,7 +5026,7 @@ function renderCountdown() {
   el.textContent = `${dayLabel} · ` + (
     left <= 0 && total ? 'focus done 🎉'
     : atRisk || restWait ? `${timeLeft} to keep 🔥 ${s}`
-    : counted ? `${timeLeft} left · ✓ counted`
+    : counted ? `${timeLeft} left · ✓ counted`
     : `${timeLeft} left` + (need > 0 ? ` · ${need} to go` : ''));
   const goalText = `live your mission, or ${plural(focusGoalToday(r), ['rule', 'rules'])}`;
   el.title = left <= 0 && total ? 'Today\'s focus is done'
@@ -4876,8 +5089,9 @@ function renderStreak() {
   const el = $('streak');
   if (!el) return;
   const s = computeStreak();
-  // the flame jumps when the streak has just gone up (never on opening the app)
-  if (lastStreakShown != null && s > lastStreakShown) playOnce(el, 'bump', 520);
+  // the flame jumps when the streak has just gone up (never on opening the app); when it
+  // was your tap that did it, a ring spreads from the badge and flames rise from your finger
+  const grew = lastStreakShown != null && s > lastStreakShown, tapS = grew ? recentTap() : null;
   lastStreakShown = s;
   // Always there once you have a book or any history: it is the way into the dashboard.
   if (s > 0 || data.books.length || Object.keys(data.daylog || {}).length) {
@@ -4885,7 +5099,8 @@ function renderStreak() {
     // the badge gets a red edge (see EVENING_HOUR)
     const counted = dayCounts(currentDay), pending = s > 0 && !counted;
     el.hidden = false;
-    el.innerHTML = `<span class="fl">🔥</span> ${s}${counted ? ' ✓' : ''}`;
+    const html = `<span class="fl">🔥</span> ${s}${counted ? ' ✓' : ''}`;
+    if (el._html !== html) { el.innerHTML = html; el._html = html; }   // (left alone when unchanged: the flame's flicker isn't restarted)
     el.classList.toggle('zero', s === 0);
     el.classList.toggle('banked', counted);
     el.classList.toggle('pending', pending);
@@ -4893,6 +5108,10 @@ function renderStreak() {
     const today = counted ? ' Today is counted.' : pending ? ' Today isn\'t counted yet.' : '';
     el.title = `${s}-day streak.${today} A day counts when you live your mission or as many rules as your daily Focus; one day off a week is a rest day that keeps it going. Tap for your dashboard.`;
     el.setAttribute('aria-label', `${s}-day streak, ${counted ? 'today counted' : 'today not counted yet'}. Open dashboard`);
+    if (grew) {
+      playOnce(el, 'bump', 520);
+      if (tapS) { ringPulse(el); emojiRise(tapS.x, tapS.y - 18, '🔥', 4); }
+    }
   } else el.hidden = true;
 }
 
@@ -5107,7 +5326,13 @@ const REWARD_SETS = [
    earns no points, only its own row of rewards, and nothing is stored: it is read from
    the day log like every other reward. */
 const SPARK_MAX = 12;
-function sparkAt(day, r) { return Math.min(1 + hashStr('spark|' + day) % SPARK_MAX, dayGoal(r)); }
+function sparkAt(day, r) {
+  // (mixed once more: the plain hash of one date and the next moved the spark by a single
+  // place from day to day, which made it easy to guess)
+  let h = hashStr('spark|' + day);
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16;
+  return Math.min(1 + (h >>> 0) % SPARK_MAX, dayGoal(r));
+}
 function sparkFound(day, r) { return !!r && (r.t || 0) >= sparkAt(day, r); }
 const ordinal = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
 const rewardId = (set, n) => `${set.key}-${n}`;
@@ -5189,6 +5414,7 @@ function headlineReward(st) {
 }
 
 // The strip under the top buttons: your level, the points to the next one, the next reward.
+let lastStrip = null;   // { level, pct, points } as last drawn on the strip
 function renderRewards() {
   const strip = $('reward-strip');
   if (!strip) return;
@@ -5205,6 +5431,16 @@ function renderRewards() {
         <span class="rs-pts">${fmtNum(st.points - st.from)} / ${fmtNum(st.to - st.from)} pts</span></span>
       <span class="rs-track"><span class="rs-fill" style="width:${pct}%"></span></span>
       <span class="rs-next">${nx ? `Next reward: <b>${nx.set.icon} ${esc(nx.set.title(nx.n))}</b> <span class="rs-left">· ${esc(leftText(nx))}</span>` : '🏆 Every reward earned — legendary.'}</span>`;
+    // points you have just earned here: the bar grows from where it stood, and the number jumps
+    const was = lastStrip;
+    lastStrip = { level: st.level, pct, points: st.points };
+    if (was && was.level === st.level && st.points > was.points && justActed() && !reduceMotion()) {
+      const fill = strip.querySelector('.rs-fill');
+      fill.style.width = `${was.pct}%`;
+      void fill.offsetWidth;
+      fill.style.width = `${pct}%`;
+      playOnce(strip, 'gain', 920);
+    }
     strip.title = 'Your level, points and rewards';
     strip.setAttribute('aria-label', `Level ${st.level}, ${st.rank}: ${fmtNum(st.points)} points${st.today > 0 ? ` (${fmtNum(st.today)} today)` : ''}, ${fmtNum(st.to - st.points)} to level ${st.level + 1}.` +
       (nx ? ` Next reward: ${nx.set.title(nx.n)}, ${leftText(nx)}.` : '') + ' Open your rewards');
@@ -5378,20 +5614,20 @@ function openRewardPop(o) {
     bookDialogKeydown(e, pop.querySelector('.reward-card'), closeRewardPop);
   });
   pop.querySelector('.rc-main').focus({ preventScroll: true });
-  if (o.confetti) requestAnimationFrame(() => burst(pop.querySelector('.rc-icon'), 34));
+  if (o.confetti) requestAnimationFrame(() => { burst(pop.querySelector('.rc-icon'), 34); confettiRain(46); fireworks(3); });
 }
 // "+12": the points a tick just earned, rising from under your finger
 function floatPoints(n) {
   const tap = recentTap();
   if (!(n > 0) || !tap || reduceMotion()) return;
   const s = document.createElement('span');
-  s.className = 'pts-float';
+  s.className = n >= 25 ? 'pts-float big' : 'pts-float';
   s.setAttribute('aria-hidden', 'true');
   s.textContent = `+${n}`;
   s.style.left = `${tap.x}px`;
   s.style.top = `${tap.y - 22}px`;
   document.body.appendChild(s);
-  setTimeout(() => s.remove(), 950);
+  setTimeout(() => s.remove(), 1100);
 }
 
 function openHistory() {
@@ -5560,15 +5796,31 @@ function toggleTick(uid) {
     const slot = card.querySelector('.lvl-slot');
     if (slot) slot.innerHTML = lvlBadge(uid);   // living it moves the mastery level
   }
+  // every rule lived: sparks from under your finger (or from its ✓) and light across its card
+  if (done) {
+    const tb = card && card.querySelector('.tick[data-tick]'), box = tb && tb.getBoundingClientRect();
+    const at = recentTap() || (box && box.width ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : null);
+    if (at) sparkDots(at.x, at.y);
+    playOnce(card, 'sheen', 820);
+  }
 
   // A challenge day lived with no mission set today: the challenge rule becomes today's
   // mission, so the day counts for the streak — as it does on day 1, when a challenge is
   // started from the mission card. (A different mission you set still decides the day.)
   // It is an ordinary mission entry, so every device, older ones too, reads it the same.
   const cNow = done ? activeChallenge() : null;
-  if (cNow && cNow.uid === uid && cNow.dayIdx < cNow.duration && !todaysMission()) {
-    const p = plan(), cur = p.missions[currentDay];
-    p.missions[currentDay] = { uid, at: Math.max(Date.now(), ((cur && cur.at) || 0) + 1), ...missionCredit(cur) };
+  const pm = plan().missions, cur = pm[currentDay];
+  // (a mission whose rule this device can't show was chosen on your other device: it stays)
+  const noMission = !cur || !cur.uid || isHidden(cur.uid);
+  if (cNow && cNow.uid === uid && cNow.dayIdx < cNow.duration && noMission) {
+    // Stamped at the start of the day, not now: a mission you choose yourself — here, or on
+    // your other device before the two have met — is always the newer one, and wins.
+    pm[currentDay] = { uid, at: Math.max(dayStartMs(), ((cur && cur.at) || 0) + 1), auto: 1, ...missionCredit(cur) };
+    missionUnfolded = true;   // lived from the challenge panel: the mission panel above doesn't fold away under your finger
+    save();
+  } else if (!done && cur && cur.auto && cur.uid === uid && !missionWas(cur).length) {
+    // unticked again: the mission the challenge tick had written is taken back
+    pm[currentDay] = { uid: null, at: (cur.at || 0) + 1 };
     save();
   }
 
@@ -5584,15 +5836,20 @@ function toggleTick(uid) {
       const c = isChallenge ? activeChallenge() : null;
       const s = computeStreak(), counts = dayCounts(currentDay);   // (computeStreak brings the day log up to date)
       const cheer = (anchor, n) => { const tap = recentTap(); if (tap) burstAt(tap.x, tap.y, n); else burst(anchor, n); };
-      if (c && c.finished && c.doneCount >= c.duration) {
+      if (c && c.finished && c.doneCount >= c.duration && c.dayIdx < c.duration) {   // (on its last day — not on a later tick of a challenge left open)
         toast(`🏆 ${c.duration} for ${c.duration} — challenge complete!`);
         cheer($('challenge-box'), 30);
+        confettiRain(44); fireworks(3); edgeGlow('amber');
+        playOnce($('challenge-box'), 'win', 1050);
       } else if (c && c.dayIdx < c.duration) {
+        playOnce($('challenge-box'), 'win', 1050);
         toast(`✓ Challenge day ${c.dayIdx + 1} of ${c.duration} ${counts ? `· 🔥 ${s}` : 'lived'}`);
-        if (isMission) cheer($('ch-lived') || $('challenge-box'));
+        if (isMission) { cheer($('ch-lived') || $('challenge-box')); edgeGlow(); playOnce($('spotlight-box'), 'win', 1050); }
       } else if (isMission) {
+        edgeGlow();
+        playOnce($('spotlight-box'), 'win', 1050);
         toast(counts ? `⚔️ Mission accomplished · 🔥 ${s}` : '⚔️ Mission accomplished');
-        cheer($('mission-lived') || $('spotlight-box'));
+        cheer($('mission-lived') || $('spotlight-box'), 30);
       }
     }
   }
@@ -5604,6 +5861,9 @@ function toggleTick(uid) {
     toastJoin(`${lvAfter.icon} Rule ${hit ? hit.rule.n : ''} grew — ${lvAfter.label} · lived ${lvAfter.n} days`);
     playOnce(card && card.querySelector('.lvl-slot .lvl'), 'bump', 520);
     playOnce($('spotlight-box').querySelector('.mission-meta .lvl'), 'bump', 520);
+    ringPulse(card && card.querySelector('.lvl-slot .lvl'));
+    const tapG = recentTap();
+    if (tapG) emojiRise(tapG.x, tapG.y - 16, lvAfter.icon, 3);
   }
   // ✨ the rule that holds today's spark (see sparkAt)
   if (done) {
@@ -5611,7 +5871,8 @@ function toggleTick(uid) {
     const rec = data.daylog && data.daylog[currentDay], k = sparkAt(currentDay, rec);
     if (rec && (rec.t || 0) >= k && ticks.length < k) {
       toastJoin(`✨ Spark found — it was in your ${ordinal(k)} rule today`);
-      const tap = recentTap(); if (tap) burstAt(tap.x, tap.y, 16);
+      const tap = recentTap(); if (tap) starBurst(tap.x, tap.y);
+      playOnce(card, 'sheen-gold', 1150);
     }
   }
 
@@ -7457,22 +7718,26 @@ function renderSyncUI() {
 
 /* ================= Toast ================= */
 
-let toastTimer = null, toastAt = 0;
+let toastTimer = null, toastAt = 0, toastLines = 1;
 // ms = 0 keeps the message up until the next one replaces it (progress messages)
 function toast(msg, ms = 2800) {
   const t = $('toast');
   toastAt = Date.now();
+  toastLines = 1;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
   if (ms) toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
-// A second message for the same tap joins the one shown a moment ago ("⚔️ Mission
-// accomplished · 🎯 Goal reached") instead of replacing it.
+// A second message for the same tap joins the one shown a moment ago instead of replacing
+// it: each on its own line, and the more lines, the longer it stays up.
 function toastJoin(msg, ms) {
   const t = $('toast');
-  if (Date.now() - toastAt < 400 && t.classList.contains('show') && !t.querySelector('button')) toast(`${t.textContent} · ${msg}`, ms || 3600);
-  else toast(msg, ms);
+  if (Date.now() - toastAt < 400 && t.classList.contains('show') && !t.querySelector('button')) {
+    const lines = toastLines + 1;
+    toast(`${t.textContent}\n${msg}`, Math.max(ms || 0, Math.min(7000, 2400 + 1200 * lines)));
+    toastLines = lines;
+  } else toast(msg, ms);
 }
 function hideToast() { clearTimeout(toastTimer); $('toast').classList.remove('show'); }
 
