@@ -170,20 +170,20 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --gold: #ffd76a;
     --gold-glow: rgba(255, 215, 106, 0.5);
     --shine: rgba(255, 255, 255, 0.1);
-    --radius: 8px;
-    --button-bg: #202027;
-    --button-border: #464651;
-    --button-hover: #2a2a33;
+    --radius: 14px;
+    --button-bg: rgba(255, 255, 255, 0.06);
+    --button-border: rgba(255, 255, 255, 0.16);
+    --button-hover: rgba(255, 255, 255, 0.1);
     --button-text: #f0f0f5;
     /* text drawn ON a colour: on the app's green, and on a book's own colour */
     --on-accent: #0a0a0c;
     --on-book: #0a0a0c;
     /* plain buttons, panels, dividers */
     --button-border-strong: #555561;
-    --button-active: #2b2b35;
+    --button-active: rgba(255, 255, 255, 0.13);
     --count-bg: #ffffff0c;
     --divider: #363640;
-    --panel-bg: #18181d;
+    --panel-bg: rgba(0, 0, 0, 0.22);
     --label-text: #c5c5cf;
     --card-hover-border: #44444e;
     --overlay-bg: rgba(10, 10, 12, 0.92);
@@ -251,6 +251,53 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --lived-on-edge: #69bc88;
     --practicing-text: #7fd6a4;
     --practicing-border: #1f4a33;
+    /* the Aurora look (see "Look: Aurora"): the glow behind the page, frosted-glass
+       panels, the gradients on the ring, the level bar and the main buttons */
+    --aurora:
+      radial-gradient(70% 38% at 0% 0%, rgba(46, 204, 113, 0.24), transparent 70%),
+      radial-gradient(60% 34% at 100% 4%, rgba(124, 92, 255, 0.26), transparent 70%),
+      radial-gradient(80% 40% at 50% 100%, rgba(56, 189, 248, 0.09), transparent 70%);
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-strong: rgba(255, 255, 255, 0.075);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-edge: rgba(255, 255, 255, 0.15);
+    --glass-hi: rgba(255, 255, 255, 0.07);
+    --glass-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.9);
+    --bar-glass: rgba(10, 10, 12, 0.66);
+    --wash-mix: 17%;
+    --glow-mix: 85%;
+    --grad-accent: linear-gradient(135deg, #5ef0a0, #22c55e 45%, #14b8a6);
+    --on-grad: #03140b;
+    --accent-shadow: 0 10px 26px -12px rgba(34, 197, 94, 0.85);
+    --grad-gold: linear-gradient(90deg, #ff9f1c, #ffd76a);
+    --gold-text: linear-gradient(90deg, #ffe08a, #ffad33);
+    --gold-shadow: 0 0 14px rgba(255, 196, 80, 0.6);
+    --fire-text: linear-gradient(180deg, #ffe08a, #ff8a3d);
+    --title-grad: linear-gradient(90deg, #ffffff 0%, #b8f5d4 55%, #cbbcff 100%);
+    --ring-a: #5ef0a0;
+    --ring-b: #8b6cff;
+    --ring-glow: rgba(46, 204, 113, 0.35);
+    --browse-grad: linear-gradient(120deg, rgba(56, 189, 248, 0.2), rgba(124, 92, 255, 0.1));
+    --browse-glow: 0 12px 30px -18px rgba(56, 189, 248, 0.7);
+    --strip-grad: linear-gradient(120deg, rgba(255, 190, 80, 0.14), rgba(255, 255, 255, 0.03) 70%);
+    --strip-border: rgba(255, 205, 110, 0.26);
+    --strip-glow: 0 14px 34px -20px rgba(255, 170, 50, 0.7);
+    --hero-glow: rgba(255, 140, 40, 0.16);
+    --streak-grad: linear-gradient(180deg, rgba(255, 166, 60, 0.22), rgba(255, 110, 40, 0.08));
+    --streak-border: rgba(255, 170, 70, 0.4);
+    --streak-glow: 0 0 22px -6px rgba(255, 140, 40, 0.55);
+    --streak-ink: #ffc46b;
+    --chip-grad: linear-gradient(135deg, rgba(46, 204, 113, 0.28), rgba(46, 204, 113, 0.08));
+    --chip-glow: 0 0 18px -6px rgba(46, 204, 113, 0.8);
+    --chip-on-ink: #c9ffe0;
+    --done-wash: rgba(46, 204, 113, 0.16);
+    --tick-ring: rgba(255, 255, 255, 0.34);
+    --tick-glow: 0 0 16px rgba(46, 204, 113, 0.65);
+    --bar-grad: linear-gradient(to top, #22c55e, #5ef0a0);
+    --sheet-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.7);
+    --toast-bg: rgba(28, 29, 36, 0.88);
+    --toast-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+    --card-shadow-pop: 0 18px 60px rgba(0, 0, 0, 0.45);
   }
   :root[data-theme="light"] {
     color-scheme: light;
@@ -273,7 +320,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --gold: #d99a00;
     --gold-glow: rgba(217, 154, 0, 0.42);
     --shine: rgba(255, 255, 255, 0.8);
-    --button-bg: #ffffff;
+    --button-bg: rgba(255, 255, 255, 0.85);
     --button-border: #bdbdc8;
     --button-hover: #f0f0f4;
     --button-text: #1b1b21;
@@ -283,7 +330,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --button-active: #e5e5eb;
     --count-bg: #0000000f;
     --divider: #dcdce3;
-    --panel-bg: #f7f7f9;
+    --panel-bg: rgba(240, 240, 246, 0.7);
     --label-text: #50505c;
     --card-hover-border: #b9b9c4;
     --overlay-bg: rgba(255, 255, 255, 0.92);
@@ -347,6 +394,51 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --lived-on-edge: #4f9f73;
     --practicing-text: #1f7a48;
     --practicing-border: #a9d9bb;
+    --aurora:
+      radial-gradient(70% 38% at 0% 0%, rgba(34, 197, 94, 0.16), transparent 70%),
+      radial-gradient(60% 34% at 100% 4%, rgba(124, 92, 255, 0.15), transparent 70%),
+      radial-gradient(80% 40% at 50% 100%, rgba(56, 189, 248, 0.1), transparent 70%);
+    --glass: rgba(255, 255, 255, 0.74);
+    --glass-strong: rgba(255, 255, 255, 0.94);
+    --glass-border: rgba(20, 22, 40, 0.1);
+    --glass-edge: rgba(20, 22, 40, 0.18);
+    --glass-hi: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 10px 28px -18px rgba(30, 32, 60, 0.35);
+    --bar-glass: rgba(244, 244, 246, 0.76);
+    --wash-mix: 14%;
+    --glow-mix: 45%;
+    --grad-accent: linear-gradient(135deg, #178040, #15803d 45%, #0f766e);
+    --on-grad: #ffffff;
+    --accent-shadow: 0 8px 20px -10px rgba(21, 128, 61, 0.55);
+    --grad-gold: linear-gradient(90deg, #b45309, #e59a0b);
+    --gold-text: linear-gradient(90deg, #92400e, #b45309);
+    --gold-shadow: 0 0 10px rgba(217, 119, 6, 0.35);
+    --fire-text: linear-gradient(180deg, #c2410c, #9a3412);
+    --title-grad: linear-gradient(90deg, #17171b 0%, #166534 55%, #5b3fc4 100%);
+    --ring-a: #16a34a;
+    --ring-b: #6245d0;
+    --ring-glow: rgba(22, 163, 74, 0.25);
+    --browse-grad: linear-gradient(120deg, rgba(14, 165, 233, 0.14), rgba(124, 92, 255, 0.08));
+    --browse-glow: 0 10px 24px -16px rgba(14, 116, 144, 0.45);
+    --strip-grad: linear-gradient(120deg, rgba(245, 158, 11, 0.14), rgba(255, 255, 255, 0.6) 70%);
+    --strip-border: rgba(217, 119, 6, 0.3);
+    --strip-glow: 0 10px 26px -18px rgba(217, 119, 6, 0.5);
+    --hero-glow: rgba(245, 158, 11, 0.14);
+    --streak-grad: linear-gradient(180deg, #fff4e0, #ffe6c7);
+    --streak-border: #f0c48a;
+    --streak-glow: 0 4px 14px -6px rgba(217, 119, 6, 0.45);
+    --streak-ink: #8d5400;
+    --chip-grad: linear-gradient(135deg, rgba(22, 163, 74, 0.16), rgba(22, 163, 74, 0.05));
+    --chip-glow: 0 4px 14px -8px rgba(22, 163, 74, 0.6);
+    --chip-on-ink: #14532d;
+    --done-wash: rgba(22, 163, 74, 0.13);
+    --tick-ring: rgba(20, 22, 40, 0.38);
+    --tick-glow: 0 0 12px rgba(22, 163, 74, 0.45);
+    --bar-grad: linear-gradient(to top, #14632f, #1a8a45);
+    --sheet-shadow: 0 -10px 36px -18px rgba(30, 32, 60, 0.35);
+    --toast-bg: rgba(255, 255, 255, 0.92);
+    --toast-shadow: 0 12px 30px -14px rgba(30, 32, 60, 0.35);
+    --card-shadow-pop: 0 18px 60px rgba(30, 32, 60, 0.25);
   }
   /* Installed on an iPhone/iPad, the clock and battery at the top are always drawn
      in WHITE over the page's own background. In the light look that would be white
@@ -1512,6 +1604,144 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .reward-pop.show { animation: fade-in 0.2s ease-out; }
   .reward-pop.show > .reward-card { animation: sheet-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
+  /* ---------- Look: Aurora ----------
+     Since v65. A soft glow of colour behind the page (--aurora), panels of frosted
+     glass that let it show through, each card and book row tinted from its own book's
+     colour (--bc, set on it by the code), and gradients on what shows progress: the
+     ring, the level bar, the main buttons. Every colour is a named value at the top,
+     in both looks; this part only puts them together. */
+  :root { --font-round: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--aurora); }
+  /* titles and big numbers in Apple's rounded type (others keep the usual type) */
+  header h1, .spotlight h2, .ring text, .streak-badge, .rs-level, .dash-num, .rw-level-num, .reward-card h3 { font-family: var(--font-round); }
+  header h1 {
+    font-weight: 800; letter-spacing: -0.01em;
+    background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .brand-icon { border-radius: 11px; box-shadow: 0 0 0 1px var(--glass-border), var(--accent-shadow); }
+  .streak-badge { color: var(--streak-ink); background: var(--streak-grad); border-color: var(--streak-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--streak-glow); }
+  .streak-badge.banked { background: var(--streak-grad); border-color: var(--amber-border-strong); box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 24px -4px var(--amber-glow); }
+  .streak-badge.zero { color: var(--text-dim); background: var(--glass); border-color: var(--glass-border); box-shadow: none; }
+  .ring { filter: drop-shadow(0 0 4px var(--ring-glow)); }
+  .ring .track { stroke: var(--glass-border); }
+  .ring .bar { stroke: url(#ring-grad); }
+
+  button { border-radius: 12px; }
+  .book-navigation { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
+  #btn-browse { border-radius: 18px; background: var(--browse-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--browse-glow); }
+  @media (hover: hover) { #btn-browse:hover { background: var(--browse-grad), var(--glass-strong); } }
+  #btn-find, #btn-theme { border-radius: 16px; border-color: var(--glass-edge); background: var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi); }
+  @media (hover: hover) { #btn-find:hover, #btn-theme:hover { background: var(--glass-strong); } }
+  .primary-btn, .lived-btn:not(.on) { background: var(--grad-accent); border-color: transparent; color: var(--on-grad); box-shadow: inset 0 1px 0 var(--glass-hi), var(--accent-shadow); }
+  @media (hover: hover) { .primary-btn:hover, .lived-btn:not(.on):hover { background: var(--grad-accent); border-color: transparent; filter: brightness(1.08); } }
+  .primary-btn:active, .lived-btn:not(.on):active { background: var(--grad-accent); filter: brightness(0.92); }
+
+  /* your level and the next reward */
+  .reward-strip { margin-bottom: 16px; padding: 12px 16px 13px; border-radius: 18px; border-color: var(--strip-border); background: var(--strip-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--strip-glow); }
+  @media (hover: hover) { .reward-strip:hover { background: var(--strip-grad), var(--glass-strong); } }
+  .rs-level, .rw-level-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rs-level { font-size: 1.02rem; }
+  .rs-track, .rw-track, .dash-meter-track { height: 8px; background: var(--glass-border); }
+  .rs-fill, .rw-fill, .dash-meter-fill { background: var(--grad-gold); box-shadow: var(--gold-shadow); }
+  .grace { border-radius: 18px; background: var(--strip-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); }
+
+  /* the mission and the challenge: panels of glass lit from one corner by their colour */
+  .spotlight, .challenge {
+    border: 1px solid var(--glass-border); border-radius: 22px; background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  }
+  .spotlight { padding: 18px 12px 20px 16px; margin-bottom: 16px; }
+  .spotlight .spot-actions button { padding-left: 12px; padding-right: 12px; }
+  .spotlight.mission.accomplished, .challenge.finished { border-color: var(--chip-on-border); }
+  .challenge { margin: 0 0 16px; padding: 16px; }
+  .spotlight h2 { font-weight: 800; letter-spacing: -0.01em; }
+  .spotlight .std, .card-body .standard-text, .mission-body .standard-text { border-left-color: var(--cyan); border-image: linear-gradient(var(--cyan), var(--violet)) 1; }
+  .card-body .para.remember-text, .mission-body .para.remember-text { border-image: linear-gradient(var(--green), var(--cyan)) 1; }
+  .today-fold, .today-fold:active {
+    border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--green); padding: 10px 12px 12px 18px; margin: 0 0 16px;
+  }
+  @media (hover: hover) { .today-fold:hover { background: var(--glass-strong); border-color: var(--glass-border); } }
+  .challenge-fold, .challenge-fold:hover, .challenge-fold:active { border-color: var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--amber-fill); }
+  .challenge-fold { margin: 0 0 16px; }
+
+  /* the search bar: frosted, from edge to edge, so the list blurs as it passes under it */
+  .toolbar {
+    margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px;
+    background: var(--bar-glass); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  }
+  .toolbar input[type="search"] { border-radius: 14px; border-color: var(--glass-edge); background: var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi); }
+  #btn-sort, #btn-more { border-radius: 14px; }
+  .chip { border-radius: 999px; }
+  .chip.active.neutral { color: var(--chip-on-ink); background: var(--chip-grad); border-color: var(--chip-on-border); box-shadow: var(--chip-glow); }
+
+  /* rules: glass cards with their book's colour down the left edge, washing in */
+  .card {
+    border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--bc, var(--border)), var(--glass-shadow);
+  }
+  .card.done { --wash: linear-gradient(100deg, var(--done-wash), transparent 55%); background: var(--wash), var(--glass); }
+  .card-actions { border-radius: 0 0 17px 17px; border-top-color: var(--glass-border); }
+  .tick::before { border-color: var(--tick-ring); }
+  .tick.on { color: var(--on-grad); }
+  .tick.on::before { background: var(--grad-accent); border-color: transparent; box-shadow: var(--tick-glow); }
+  .book-tag { border-radius: 999px; padding: 3px 9px; }
+  .section-header {
+    border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass); padding-left: 16px;
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--bc, var(--border));
+  }
+  .section-header.sec-open { background: var(--glass-strong); }
+  @media (hover: hover) { .section-header:hover { background: var(--glass-strong); } }
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .card:not(.done) { --wash: linear-gradient(100deg, color-mix(in srgb, var(--bc, transparent) var(--wash-mix), transparent), transparent 52%); background: var(--wash), var(--glass); }
+    .spotlight {
+      --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--bc, var(--green)) 24%, transparent), transparent 62%);
+      background: var(--wash), var(--glass);
+      box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 50px -30px color-mix(in srgb, var(--bc, var(--green)) var(--glow-mix), transparent);
+    }
+    .challenge {
+      --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--amber-fill) 20%, transparent), transparent 62%);
+      background: var(--wash), var(--glass);
+      box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 50px -30px color-mix(in srgb, var(--amber-fill) var(--glow-mix), transparent);
+    }
+    .challenge.finished { --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--green) 22%, transparent), transparent 62%); }
+  }
+
+  /* sheets, the dashboard, the reward card, the toast */
+  .modal { border-color: var(--glass-border); border-radius: 22px 22px 0 0; box-shadow: var(--sheet-shadow); }
+  @media (min-width: 560px) { .modal { border-radius: 22px; } }
+  /* A sheet's sticky heading sits at its very top edge, so nothing scrolls by in a strip above it:
+     the sheet's top padding moves into the heading (as the Browse sheet's head already does). */
+  .history-modal, .sort-modal, .more-modal, .reminders-modal, #library-modal .modal { padding-top: 0; }
+  .modal > .modal-heading { padding-top: 28px; }   /* 20px sheet padding + its own 8px */
+  #library-modal .library-head { padding-top: 20px; }
+  @media (max-width: 480px) {
+    .modal > .modal-heading { padding-top: 26px; }
+    #library-modal .library-head { padding-top: 18px; }
+  }
+  .rename-field, .sync-row input, .picker-sort-label select, .mission-plan, .plan-form { border-radius: 12px; }
+  .hist-stat, .dash-level { border-radius: 14px; }
+  .dash-hero { border-radius: 18px; background: radial-gradient(120% 100% at 0% 0%, var(--hero-glow), transparent 60%), var(--surface-2); }
+  .dash-num { background: var(--fire-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .dash-col.counted .dash-bar { background: var(--bar-grad); }
+  .hist-day.lv3 { background: var(--grad-accent); color: var(--on-grad); }
+  .rw-level { border-radius: 16px; background: var(--strip-grad), var(--surface-2); }
+  .reward-card { border-radius: 22px; background: var(--strip-grad), var(--surface); box-shadow: var(--card-shadow-pop), 0 0 50px -20px var(--amber-glow); }
+  #toast {
+    border-radius: 16px; border-color: var(--glass-border); background: var(--toast-bg); box-shadow: var(--toast-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  }
+  @media (max-width: 480px) { .toolbar { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } }
+  /* "Reduce transparency" on the device: solid bars instead of frosted ones */
+  @media (prefers-reduced-transparency: reduce) {
+    .toolbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    #toast { background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  /* high-contrast modes draw text in their own colour: no see-through gradient text there */
+  @media (forced-colors: active) {
+    header h1, .rs-level, .rw-level-num, .dash-num { background: none; color: CanvasText; }
+  }
+
   /* ---------- Motion ----------
      Small and quick on every tick; bigger for the day's wins (mission lived, Focus
      done, a reward). Only on things you just did, and nothing waits on an animation.
@@ -1571,12 +1801,13 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   /* light sweeps across a card just lived (gold when it held the day's ✨ spark), and
      across the mission or challenge panel when its rule is lived */
   @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+  /* (the second layer keeps the panel's own tint, --wash, under the passing light) */
   .card.sheen, .card.sheen-gold, #spotlight-box.win .spotlight, #challenge-box.win .challenge {
-    background-image: linear-gradient(105deg, transparent 43%, var(--shine) 50%, transparent 57%);
-    background-size: 260% 100%; background-repeat: no-repeat; animation: sheen 0.8s ease-out;
+    background-image: linear-gradient(105deg, transparent 43%, var(--shine) 50%, transparent 57%), var(--wash, none);
+    background-size: 260% 100%, 100% 100%; background-repeat: no-repeat; animation: sheen 0.8s ease-out;
   }
-  .card.sheen-gold { background-image: linear-gradient(105deg, transparent 40%, var(--gold-glow) 50%, transparent 60%); animation-duration: 1.1s; }
-  #spotlight-box.win .spotlight, #challenge-box.win .challenge { background-image: linear-gradient(105deg, transparent 40%, var(--green-glow) 50%, transparent 60%); animation-duration: 1s; }
+  .card.sheen-gold { background-image: linear-gradient(105deg, transparent 40%, var(--gold-glow) 50%, transparent 60%), var(--wash, none); animation-duration: 1.1s; }
+  #spotlight-box.win .spotlight, #challenge-box.win .challenge { background-image: linear-gradient(105deg, transparent 40%, var(--green-glow) 50%, transparent 60%), var(--wash, none); animation-duration: 1s; }
   /* a mission just set lands in its panel */
   #spotlight-box.stamp .spotlight { animation: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.12s both; }
   @keyframes stamp { 0% { transform: scale(1.04); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
@@ -1681,6 +1912,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       <button class="streak-badge" id="streak" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
       <div class="ring-box" role="progressbar" aria-label="Today's focus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <svg class="ring" viewBox="0 0 52 52">
+          <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ring-a)"></stop><stop offset="1" style="stop-color: var(--ring-b)"></stop></linearGradient></defs>
           <circle class="track" cx="26" cy="26" r="22"></circle>
           <circle class="bar" id="ring-bar" cx="26" cy="26" r="22"></circle>
           <text id="ring-text" x="26" y="26">0</text>
@@ -1933,7 +2165,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v64 · 2026-12-07 (more effects: sparks, flames, stars, confetti rain; fixes)';
+const APP_VERSION = 'v65 · 2026-12-13 (new look: Aurora)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -3432,7 +3664,7 @@ function renderSpotlight() {
     const why = done ? '✓ accomplished' : counts ? 'live this one rule today'
       : s > 0 ? `live it to keep 🔥 ${s}` : 'live it to start your 🔥';
     box.innerHTML = `
-      <div class="spotlight mission ${done ? 'accomplished' : ''}" style="border-left-color:${done ? 'var(--green)' : tint(book)}">
+      <div class="spotlight mission ${done ? 'accomplished' : ''}" style="--bc:${done ? 'var(--green)' : tint(book)}">
         ${done && !planEditing
           ? `<div class="fold-head"><div class="kicker">⚔️ Today's mission · ✓ accomplished</div><button class="link-btn fold-btn" id="mission-fold" aria-expanded="true" title="Fold today's mission away" aria-label="Fold today's mission away">${uiIcon('ChevronUp')}</button></div>`
           : `<div class="kicker">⚔️ Today's mission · ${why}</div>`}
@@ -3480,7 +3712,7 @@ function renderSpotlight() {
     : spot.score === 1 ? 'last lived yesterday'
     : `not lived in ${spot.score} days`;
   box.innerHTML = `
-    <div class="spotlight mission" style="border-left-color:${tint(spot.book)}">
+    <div class="spotlight mission" style="--bc:${tint(spot.book)}">
       <div class="kicker">⚔️ Suggested mission · living it counts today</div>
       <div class="mission-meta">${bookTag(spot.book, spot.uid)}${lvlBadge(spot.uid)}<span class="rule-n">Suggested · ${why}</span></div>
       <h2>Rule ${spot.rule.n} — ${esc(spot.rule.title)}</h2>
@@ -4508,7 +4740,7 @@ function cardHtml(book, rule, uid, showTag, snippet = '', needles = null) {
   const open = expanded.has(uid);
   return `
   <div class="card ${done ? 'done' : ''} ${open ? 'open' : ''} ${isStarred(uid) ? 'starred' : ''}"
-       id="card-${cssId(uid)}" data-uid="${uid}" style="border-left-color:${tint(book)}">
+       id="card-${cssId(uid)}" data-uid="${uid}" style="--bc:${tint(book)}">
     <div class="card-top">
       <div class="card-top-left${growPick(uid) ? ' has-grow' : ''}">
         ${showTag ? bookTag(book, uid) : ''}
@@ -4660,7 +4892,7 @@ function renderGrid() {
       const isOpen = openBooks.has(book.id), color = tint(book);
       const done = items.reduce((n, r) => n + (ds.has(r.uid) ? 1 : 0), 0);
       const pct = items.length ? Math.round(done / items.length * 100) : 0;
-      let out = `<div class="section-header ${part ? 'part-header' : ''} ${isOpen ? 'sec-open' : ''}" data-collapse="${book.id}" style="border-left-color:${color}">
+      let out = `<div class="section-header ${part ? 'part-header' : ''} ${isOpen ? 'sec-open' : ''}" data-collapse="${book.id}" style="--bc:${color}">
         <span class="book-tag" style="background:${color}">${esc(label)}</span>
         <span class="section-count">${countText(done, items.length)}</span>
         <span class="sec-bar"><span class="sec-bar-fill" style="width:${pct}%;background:${color}"></span></span>
@@ -4682,7 +4914,7 @@ function renderGrid() {
       let done = 0, total = 0;
       for (const b of u.items) for (const r of byBook.get(b.id).items) { total++; if (ds.has(r.uid)) done++; }
       const pct = total ? Math.round(done / total * 100) : 0;
-      html += `<div class="section-header series-header ${isOpen ? 'sec-open' : ''}" data-series="${esc(s.key)}" data-books="${u.items.map(b => b.id).join(' ')}" style="border-left-color:${s.color}">
+      html += `<div class="section-header series-header ${isOpen ? 'sec-open' : ''}" data-series="${esc(s.key)}" data-books="${u.items.map(b => b.id).join(' ')}" style="--bc:${s.color}">
         <span class="book-tag" style="background:${s.color}">${esc(s.name)}</span>
         <span class="series-parts">${esc(partsLabel(u.items))}</span>
         <span class="section-count">${countText(done, total)}</span>
@@ -4719,7 +4951,7 @@ function renderGrid() {
     if (bookHits.length) {
       const SHOW = 6;
       booksHtml = `<div class="search-note" role="status">${bookHits.length} book${bookHits.length === 1 ? '' : 's'} named “${esc(term)}”</div>`
-        + bookHits.slice(0, SHOW).map(b => `<div class="section-header book-hit" data-open-book="${b.id}" style="border-left-color:${tint(b)}">
+        + bookHits.slice(0, SHOW).map(b => `<div class="section-header book-hit" data-open-book="${b.id}" style="--bc:${tint(b)}">
             <span class="book-tag" style="background:${tint(b)}">${esc(bookShort(b))}</span>
             <span class="section-count">${plural(b.rules.length, ['rule', 'rules'])}</span>
             <button class="collapse-arrow" aria-label="Open ${esc(bookShort(b))}">${uiIcon('ChevronRight')}</button>
