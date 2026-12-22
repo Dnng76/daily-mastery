@@ -13,6 +13,7 @@
 <!-- PNG icons + manifest for installing to the phone home screen (served from the site) -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="summit.css">
 <!-- Appearance (light / dark): decided here, before anything is drawn, so the page
      never flashes the wrong colours. The choice (auto / light / dark) is kept per
      device in 'mastery_theme'; "auto" follows the device's own light/dark setting.
@@ -170,7 +171,12 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --gold: #ffd76a;
     --gold-glow: rgba(255, 215, 106, 0.5);
     --shine: rgba(255, 255, 255, 0.1);
-    --radius: 14px;
+    --radius: 8px;
+    --trail: #69dfb5;
+    --trail-tint: #14312a;
+    --sun-ink: #ffb076;
+    --sun-fill: #ff9655;
+    --sun-tint: #2b201b;
     --button-bg: rgba(255, 255, 255, 0.06);
     --button-border: rgba(255, 255, 255, 0.16);
     --button-hover: rgba(255, 255, 255, 0.1);
@@ -251,49 +257,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --lived-on-edge: #69bc88;
     --practicing-text: #7fd6a4;
     --practicing-border: #1f4a33;
-    /* the Aurora look (see "Look: Aurora"): the glow behind the page, frosted-glass
-       panels, the gradients on the ring, the level bar and the main buttons */
-    --aurora:
-      radial-gradient(70% 38% at 0% 0%, rgba(46, 204, 113, 0.24), transparent 70%),
-      radial-gradient(60% 34% at 100% 4%, rgba(124, 92, 255, 0.26), transparent 70%),
-      radial-gradient(80% 40% at 50% 100%, rgba(56, 189, 248, 0.09), transparent 70%);
-    --glass: rgba(255, 255, 255, 0.045);
-    --glass-strong: rgba(255, 255, 255, 0.075);
+    /* Sheets, dashboard and interaction feedback */
     --glass-border: rgba(255, 255, 255, 0.09);
-    --glass-edge: rgba(255, 255, 255, 0.15);
-    --glass-hi: rgba(255, 255, 255, 0.07);
-    --glass-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.9);
-    --bar-glass: rgba(10, 10, 12, 0.66);
-    --wash-mix: 17%;
-    --glow-mix: 85%;
-    --grad-accent: linear-gradient(135deg, #5ef0a0, #22c55e 45%, #14b8a6);
-    --on-grad: #03140b;
-    --accent-shadow: 0 10px 26px -12px rgba(34, 197, 94, 0.85);
-    --grad-gold: linear-gradient(90deg, #ff9f1c, #ffd76a);
-    --gold-text: linear-gradient(90deg, #ffe08a, #ffad33);
-    --gold-shadow: 0 0 14px rgba(255, 196, 80, 0.6);
-    --fire-text: linear-gradient(180deg, #ffe08a, #ff8a3d);
-    --title-grad: linear-gradient(90deg, #ffffff 0%, #b8f5d4 55%, #cbbcff 100%);
-    --ring-a: #5ef0a0;
-    --ring-b: #8b6cff;
-    --ring-glow: rgba(46, 204, 113, 0.35);
-    --browse-grad: linear-gradient(120deg, rgba(56, 189, 248, 0.2), rgba(124, 92, 255, 0.1));
-    --browse-glow: 0 12px 30px -18px rgba(56, 189, 248, 0.7);
-    --strip-grad: linear-gradient(120deg, rgba(255, 190, 80, 0.14), rgba(255, 255, 255, 0.03) 70%);
-    --strip-border: rgba(255, 205, 110, 0.26);
-    --strip-glow: 0 14px 34px -20px rgba(255, 170, 50, 0.7);
-    --hero-glow: rgba(255, 140, 40, 0.16);
-    --streak-grad: linear-gradient(180deg, rgba(255, 166, 60, 0.22), rgba(255, 110, 40, 0.08));
     --streak-border: rgba(255, 170, 70, 0.4);
-    --streak-glow: 0 0 22px -6px rgba(255, 140, 40, 0.55);
-    --streak-ink: #ffc46b;
-    --chip-grad: linear-gradient(135deg, rgba(46, 204, 113, 0.28), rgba(46, 204, 113, 0.08));
-    --chip-glow: 0 0 18px -6px rgba(46, 204, 113, 0.8);
-    --chip-on-ink: #c9ffe0;
-    --done-wash: rgba(46, 204, 113, 0.16);
     --tick-ring: rgba(255, 255, 255, 0.34);
-    --tick-glow: 0 0 16px rgba(46, 204, 113, 0.65);
-    --bar-grad: linear-gradient(to top, #22c55e, #5ef0a0);
     --sheet-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.7);
     --toast-bg: rgba(28, 29, 36, 0.88);
     --toast-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
@@ -301,6 +268,11 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   :root[data-theme="light"] {
     color-scheme: light;
+    --trail: #086952;
+    --trail-tint: #d9efe6;
+    --sun-ink: #943d10;
+    --sun-fill: #c1541e;
+    --sun-tint: #ffebdf;
     --bg: #f4f4f6;
     --surface: #ffffff;
     --surface-2: #ebebef;
@@ -394,47 +366,9 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     --lived-on-edge: #4f9f73;
     --practicing-text: #1f7a48;
     --practicing-border: #a9d9bb;
-    --aurora:
-      radial-gradient(70% 38% at 0% 0%, rgba(34, 197, 94, 0.16), transparent 70%),
-      radial-gradient(60% 34% at 100% 4%, rgba(124, 92, 255, 0.15), transparent 70%),
-      radial-gradient(80% 40% at 50% 100%, rgba(56, 189, 248, 0.1), transparent 70%);
-    --glass: rgba(255, 255, 255, 0.74);
-    --glass-strong: rgba(255, 255, 255, 0.94);
     --glass-border: rgba(20, 22, 40, 0.1);
-    --glass-edge: rgba(20, 22, 40, 0.18);
-    --glass-hi: rgba(255, 255, 255, 0.95);
-    --glass-shadow: 0 10px 28px -18px rgba(30, 32, 60, 0.35);
-    --bar-glass: rgba(244, 244, 246, 0.76);
-    --wash-mix: 14%;
-    --glow-mix: 45%;
-    --grad-accent: linear-gradient(135deg, #178040, #15803d 45%, #0f766e);
-    --on-grad: #ffffff;
-    --accent-shadow: 0 8px 20px -10px rgba(21, 128, 61, 0.55);
-    --grad-gold: linear-gradient(90deg, #b45309, #e59a0b);
-    --gold-text: linear-gradient(90deg, #92400e, #b45309);
-    --gold-shadow: 0 0 10px rgba(217, 119, 6, 0.35);
-    --fire-text: linear-gradient(180deg, #c2410c, #9a3412);
-    --title-grad: linear-gradient(90deg, #17171b 0%, #166534 55%, #5b3fc4 100%);
-    --ring-a: #16a34a;
-    --ring-b: #6245d0;
-    --ring-glow: rgba(22, 163, 74, 0.25);
-    --browse-grad: linear-gradient(120deg, rgba(14, 165, 233, 0.14), rgba(124, 92, 255, 0.08));
-    --browse-glow: 0 10px 24px -16px rgba(14, 116, 144, 0.45);
-    --strip-grad: linear-gradient(120deg, rgba(245, 158, 11, 0.14), rgba(255, 255, 255, 0.6) 70%);
-    --strip-border: rgba(217, 119, 6, 0.3);
-    --strip-glow: 0 10px 26px -18px rgba(217, 119, 6, 0.5);
-    --hero-glow: rgba(245, 158, 11, 0.14);
-    --streak-grad: linear-gradient(180deg, #fff4e0, #ffe6c7);
     --streak-border: #f0c48a;
-    --streak-glow: 0 4px 14px -6px rgba(217, 119, 6, 0.45);
-    --streak-ink: #8d5400;
-    --chip-grad: linear-gradient(135deg, rgba(22, 163, 74, 0.16), rgba(22, 163, 74, 0.05));
-    --chip-glow: 0 4px 14px -8px rgba(22, 163, 74, 0.6);
-    --chip-on-ink: #14532d;
-    --done-wash: rgba(22, 163, 74, 0.13);
     --tick-ring: rgba(20, 22, 40, 0.38);
-    --tick-glow: 0 0 12px rgba(22, 163, 74, 0.45);
-    --bar-grad: linear-gradient(to top, #14632f, #1a8a45);
     --sheet-shadow: 0 -10px 36px -18px rgba(30, 32, 60, 0.35);
     --toast-bg: rgba(255, 255, 255, 0.92);
     --toast-shadow: 0 12px 30px -14px rgba(30, 32, 60, 0.35);
@@ -838,7 +772,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .book-link { cursor: pointer; position: relative; }
   /* the tag is 24px tall: an invisible margin around it makes a finger-sized target
      (a near miss opened the card instead of going to the book) */
-  .book-link::after { content: ''; position: absolute; inset: -10px -4px; }
+  .book-link::after { content: ''; position: absolute; inset: -10px 0; }
   @media (hover: hover) { .book-link:hover { filter: brightness(1.12); } }
   .book-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   .library-head .picker-options { margin-top: 8px; }
@@ -948,7 +882,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .ch-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .ch-score { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
   /* a narrow phone: the ring already shows "3/15", so its words go — the header keeps one row */
-  @media (max-width: 400px) { .ring-label { display: none; } }
   #btn-browse > span:not(.filter-count) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .challenge.finished { border-left-color: var(--green); }
   .challenge.finished h3 { font-size: 1.02rem; margin: 6px 0 4px; overflow-wrap: anywhere; }
@@ -1604,108 +1537,205 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   .reward-pop.show { animation: fade-in 0.2s ease-out; }
   .reward-pop.show > .reward-card { animation: sheet-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-  /* ---------- Look: Aurora ----------
-     Since v65. A soft glow of colour behind the page (--aurora), panels of frosted
-     glass that let it show through, each card and book row tinted from its own book's
-     colour (--bc, set on it by the code), and gradients on what shows progress: the
-     ring, the level bar, the main buttons. Every colour is a named value at the top,
-     in both looks; this part only puts them together. */
-  :root { --font-round: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--aurora); }
-  /* titles and big numbers in Apple's rounded type (others keep the usual type) */
-  header h1, .spotlight h2, .ring text, .streak-badge, .rs-level, .dash-num, .rw-level-num, .reward-card h3 { font-family: var(--font-round); }
-  header h1 {
-    font-weight: 800; letter-spacing: -0.01em;
-    background: var(--title-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* ---------- Summit: the daily review ---------- */
+  .masthead {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
+    border-bottom: 1px solid var(--border); padding: 6px 0 18px; margin-bottom: 18px;
   }
-  .brand-icon { border-radius: 11px; box-shadow: 0 0 0 1px var(--glass-border), var(--accent-shadow); }
-  .streak-badge { color: var(--streak-ink); background: var(--streak-grad); border-color: var(--streak-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--streak-glow); }
-  .streak-badge.banked { background: var(--streak-grad); border-color: var(--amber-border-strong); box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 24px -4px var(--amber-glow); }
-  .streak-badge.zero { color: var(--text-dim); background: var(--glass); border-color: var(--glass-border); box-shadow: none; }
-  .ring { filter: drop-shadow(0 0 4px var(--ring-glow)); }
-  .ring .track { stroke: var(--glass-border); }
-  .ring .bar { stroke: url(#ring-grad); }
-
-  button { border-radius: 12px; }
-  .book-navigation { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
-  #btn-browse { border-radius: 18px; background: var(--browse-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--browse-glow); }
-  @media (hover: hover) { #btn-browse:hover { background: var(--browse-grad), var(--glass-strong); } }
-  #btn-find, #btn-theme { border-radius: 16px; border-color: var(--glass-edge); background: var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi); }
-  @media (hover: hover) { #btn-find:hover, #btn-theme:hover { background: var(--glass-strong); } }
-  .primary-btn, .lived-btn:not(.on) { background: var(--grad-accent); border-color: transparent; color: var(--on-grad); box-shadow: inset 0 1px 0 var(--glass-hi), var(--accent-shadow); }
-  @media (hover: hover) { .primary-btn:hover, .lived-btn:not(.on):hover { background: var(--grad-accent); border-color: transparent; filter: brightness(1.08); } }
-  .primary-btn:active, .lived-btn:not(.on):active { background: var(--grad-accent); filter: brightness(0.92); }
-
-  /* your level and the next reward */
-  .reward-strip { margin-bottom: 16px; padding: 12px 16px 13px; border-radius: 18px; border-color: var(--strip-border); background: var(--strip-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--strip-glow); }
-  @media (hover: hover) { .reward-strip:hover { background: var(--strip-grad), var(--glass-strong); } }
-  .rs-level, .rw-level-num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .rs-level { font-size: 1.02rem; }
-  .rs-track, .rw-track, .dash-meter-track { height: 8px; background: var(--glass-border); }
-  .rs-fill, .rw-fill, .dash-meter-fill { background: var(--grad-gold); box-shadow: var(--gold-shadow); }
-  .grace { border-radius: 18px; background: var(--strip-grad), var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); }
-
-  /* the mission and the challenge: panels of glass lit from one corner by their colour */
-  .spotlight, .challenge {
-    border: 1px solid var(--glass-border); border-radius: 22px; background: var(--glass);
-    box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  .masthead header { flex: 1 1 auto; min-width: 0; padding: 0; }
+  .brand-icon { border-radius: 8px; }
+  header h1 { font-size: 1.32rem; font-weight: 750; white-space: normal; line-height: 1.2; }
+  .day-left { margin-top: 4px; color: var(--text-dim); }
+  .streak-badge {
+    color: var(--sun-ink); background: var(--sun-tint); border-color: transparent;
+    border-radius: 8px; font-variant-numeric: tabular-nums;
   }
-  .spotlight { padding: 18px 12px 20px 16px; margin-bottom: 16px; }
-  .spotlight .spot-actions button { padding-left: 12px; padding-right: 12px; }
-  .spotlight.mission.accomplished, .challenge.finished { border-color: var(--chip-on-border); }
-  .challenge { margin: 0 0 16px; padding: 16px; }
-  .spotlight h2 { font-weight: 800; letter-spacing: -0.01em; }
-  .spotlight .std, .card-body .standard-text, .mission-body .standard-text { border-left-color: var(--cyan); border-image: linear-gradient(var(--cyan), var(--violet)) 1; }
-  .card-body .para.remember-text, .mission-body .para.remember-text { border-image: linear-gradient(var(--green), var(--cyan)) 1; }
-  .today-fold, .today-fold:active {
-    border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass);
-    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--green); padding: 10px 12px 12px 18px; margin: 0 0 16px;
+  .streak-badge .fl { vertical-align: middle; }
+  .streak-badge .fl .ui-icon { width: 20px; height: 20px; }
+  .streak-badge.banked { color: var(--sun-ink); border-color: var(--streak-border); background: var(--sun-tint); }
+  .streak-badge.zero { color: var(--text-dim); border-color: var(--border); background: var(--surface); }
+  .ring .track { stroke: var(--divider); }
+  .ring .bar { stroke: var(--trail); }
+  .ring-label { font-variant-numeric: tabular-nums; }
+  .ring-label strong { color: var(--text); display: block; font-size: 0.94rem; }
+  .masthead .book-navigation { border: none; padding: 0; margin: 0; gap: 8px; }
+  #btn-browse, #btn-find, #btn-theme { min-height: 44px; background: var(--surface); border-color: var(--divider); }
+  #btn-browse { padding: 10px 14px; gap: 9px; }
+  #btn-find, #btn-theme { width: 44px; }
+  #btn-browse > .ui-icon:first-child { color: var(--trail); width: 20px; height: 20px; }
+  #btn-find .ui-icon, #btn-theme .ui-icon { width: 19px; height: 19px; color: var(--text-dim); }
+  #btn-browse .filter-count { padding: 3px 7px; }
+  @media (hover: hover) {
+    #btn-browse:hover, #btn-find:hover, #btn-theme:hover { background: var(--surface-2); border-color: var(--trail); }
   }
-  @media (hover: hover) { .today-fold:hover { background: var(--glass-strong); border-color: var(--glass-border); } }
-  .challenge-fold, .challenge-fold:hover, .challenge-fold:active { border-color: var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--amber-fill); }
-  .challenge-fold { margin: 0 0 16px; }
+  @media (max-width: 800px) {
+    .masthead header, .masthead .book-navigation { flex-basis: 100%; }
+  }
+  @media (max-width: 480px) {
+    .masthead { padding: 0 0 14px; margin-bottom: 14px; gap: 12px; }
+    header h1 { font-size: 1.12rem; }
+    .streak-badge { padding: 4px 7px; }
+    .brand { flex: 1 1 0; }
+    .brand-icon { width: 32px; height: 32px; }
+    #btn-browse { gap: 6px; padding: 9px 10px; }
+    #btn-browse > span:not(.filter-count) { white-space: normal; overflow-wrap: anywhere; }
+    .masthead .book-navigation { min-width: 0; }
+  }
+  @media (max-width: 359px) { .brand-icon { display: none; } }
 
-  /* the search bar: frosted, from edge to edge, so the list blurs as it passes under it */
-  .toolbar {
-    margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px;
-    background: var(--bar-glass); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  /* Only the short mission introduction shares space with the artwork. Long
+     rules, plans and challenge controls always have the full reading width. */
+  .summit-art { background-size: contain; background-position: center; background-repeat: no-repeat; aspect-ratio: 3 / 2; }
+  .spotlight { padding: 0 0 22px; border: none; margin-bottom: 0; }
+  .mission-intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+    grid-template-rows: auto auto; align-items: center; gap: 12px 20px;
   }
-  .toolbar input[type="search"] { border-radius: 14px; border-color: var(--glass-edge); background: var(--glass); box-shadow: inset 0 1px 0 var(--glass-hi); }
-  #btn-sort, #btn-more { border-radius: 14px; }
-  .chip { border-radius: 999px; }
-  .chip.active.neutral { color: var(--chip-on-ink); background: var(--chip-grad); border-color: var(--chip-on-border); box-shadow: var(--chip-glow); }
+  .mission-intro .summit-art { width: 100%; grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .mission-info { grid-column: 1; align-self: end; min-width: 0; }
+  .mission-intro .mission-lead { grid-column: 1; align-self: start; min-width: 0; }
+  .spotlight.mission .kicker, .mission-fold .kicker {
+    color: var(--trail); font-weight: 700; display: inline-flex; align-items: center; gap: 7px;
+    line-height: 1.4; text-transform: uppercase; letter-spacing: 0;
+  }
+  .spotlight .kicker .ui-icon, .mission-fold .kicker .ui-icon { width: 16px; height: 16px; }
+  .spotlight .mission-meta { gap: 6px 10px; margin-top: 5px; }
+  .mission-note { font-size: 0.8rem; color: var(--text-faint); line-height: 1.4; overflow-wrap: anywhere; }
+  .spotlight h2, #empty-box .empty strong {
+    font-family: Georgia, Cambria, 'Times New Roman', serif; font-size: 2.35rem; font-weight: 600;
+    line-height: 1.15; letter-spacing: 0; margin: 0; max-width: 30ch; text-wrap: balance;
+  }
+  .spotlight .std { color: var(--text-dim); line-height: 1.6; font-size: 1.02rem; padding: 0; margin: 12px 0 0; border: none; max-width: 63ch; }
+  .spotlight .std-label { letter-spacing: 0; }
+  .mission-lead .mission-note { margin-top: 10px; }
+  .spotlight .spot-actions { margin-top: 18px; gap: 10px; }
+  .spotlight .spot-actions button { min-height: 46px; }
+  .spotlight .mission-body, .spotlight .plan-form { margin-top: 16px; }
+  .spotlight .mission-plan { margin-top: 14px; }
+  .primary-btn, .lived-btn:not(.on) { color: var(--on-accent); background: var(--trail); border-color: var(--trail); font-weight: 700; }
+  @media (hover: hover) {
+    .primary-btn:hover, .lived-btn:not(.on):hover { background: var(--green-hover); border-color: var(--green-hover); }
+  }
+  @media (min-width: 801px) {
+    .mission-intro { position: relative; display: block; padding-right: 41%; min-height: 156px; }
+    .mission-intro .summit-art { position: absolute; top: 0; right: 0; width: 39%; height: calc(100% + 64px); max-height: 285px; }
+    .mission-intro .mission-lead { margin-top: 16px; }
+    .spotlight:not(.suggested) .summit-art, .mission-intro:has(+ .mission-body) .summit-art { height: 100%; }
+    .spotlight.suggested .spot-actions { max-width: 60%; }
+    .spotlight:has(.mission-body) .mission-intro { min-height: 126px; }
+  }
+  @media (min-width: 620px) and (max-width: 800px) {
+    .mission-intro { grid-template-columns: minmax(0, 1fr) 34%; }
+    .spotlight h2, #empty-box .empty strong { font-size: 1.85rem; }
+    .spotlight .std { font-size: 0.97rem; margin-top: 9px; }
+  }
+  @media (max-width: 619px) {
+    .mission-intro { grid-template-columns: minmax(0, 1fr) 35%; column-gap: 8px; }
+    .mission-info { align-self: center; }
+    .mission-intro .summit-art { grid-row: 1; max-width: 210px; justify-self: end; }
+    .mission-intro .mission-lead { grid-column: 1 / -1; }
+    .spotlight h2, #empty-box .empty strong { font-size: 1.85rem; }
+    .spotlight .std { font-size: 0.97rem; margin-top: 9px; }
+  }
+  @media (max-width: 540px) {
+    .spotlight h2, #empty-box .empty strong { font-size: 1.62rem; line-height: 1.2; }
+    .spotlight .spot-actions { gap: 8px; margin-top: 14px; }
+    .spotlight .spot-actions button { padding: 10px; }
+    .spotlight.suggested .spot-actions { display: grid; grid-template-columns: minmax(0, 1fr) 46px; }
+    .spotlight.suggested #today-read { grid-column: 1 / -1; }
+    .spotlight.suggested #spot-smart { grid-column: 1 / -1; }
+    #spot-shuffle { width: 46px; }
+    .spotlight .mission-meta { gap: 5px 8px; }
+    .spotlight { padding-bottom: 18px; }
+  }
+  .today-fold, .challenge, .challenge-fold { border-radius: 0; margin: 0 0 18px; }
+  .challenge { border-left-width: 2px; }
+  .reward-strip {
+    position: relative; padding: 14px 32px 14px 0; margin: 0 0 20px; background: transparent;
+    border: 0; border-block: 1px solid var(--border); border-radius: 0;
+  }
+  .reward-strip > .ui-icon { position: absolute; right: 3px; top: calc(50% - 9px); color: var(--text-faint); }
+  @media (hover: hover) { .reward-strip:hover { background: var(--surface); border-color: var(--divider); } }
+  .rs-top { flex-wrap: wrap; gap: 4px 9px; align-items: center; }
+  .rs-level { display: inline-flex; align-items: center; gap: 6px; color: var(--sun-ink); font-size: 0.9rem; }
+  .rs-level .ui-icon { width: 18px; height: 18px; }
+  .rs-rank { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+  .rs-track { height: 5px; background: var(--divider); margin: 8px 0; }
+  .rs-fill { background: var(--sun-fill); min-width: 0; }
+  .rs-next { color: var(--text-faint); }
+  @media (min-width: 801px) {
+    .reward-strip:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+    .rs-next { grid-column: 2; grid-row: 1 / 3; font-size: 0.86rem; }
+    .rs-track { margin: 7px 0 0; }
+  }
 
-  /* rules: glass cards with their book's colour down the left edge, washing in */
-  .card {
-    border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass);
-    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--bc, var(--border)), var(--glass-shadow);
+  /* Search and rule index */
+  .toolbar { gap: 8px; background: var(--bg); }
+  .toolbar input[type="search"] { padding: 10px 12px; border-color: var(--divider); }
+  .toolbar input[type="search"]:focus { border-color: var(--trail); }
+  .chips { gap: 4px; margin-bottom: 14px; }
+  .chip { border-radius: 7px; font-size: 0.87rem; padding: 8px 13px; }
+  .chip.active.neutral { background: var(--trail-tint); color: var(--trail); border-color: transparent; }
+  .grid { gap: 12px; }
+  .card, .section-header { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .card { min-width: 0; }
+  .card-title { line-height: 1.4; font-weight: 650; color: var(--text); }
+  .card:not(.open) { align-self: stretch; grid-template-rows: auto 1fr; }
+  .card:not(.open) .card-top-right { align-self: start; }
+  .card:not(.open) .card-expand { align-self: start; }
+  .card-top-left { gap: 6px 10px; }
+  .card.open { border-color: var(--divider); box-shadow: inset 3px 0 0 var(--bc); }
+  .card.open .card-title { font-size: 1.18rem; }
+  .card-actions { border-radius: 0 0 7px 7px; }
+  .book-tag { border-radius: 4px; }
+  .book-link {
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; color: var(--text-dim);
+    line-height: 1.4; font-size: 0.82rem; overflow-wrap: anywhere;
   }
-  .card.done { --wash: linear-gradient(100deg, var(--done-wash), transparent 55%); background: var(--wash), var(--glass); }
-  .card-actions { border-radius: 0 0 17px 17px; border-top-color: var(--glass-border); }
+  .book-link::before { content: ""; width: 4px; height: 14px; flex-shrink: 0; background: var(--bc); border-radius: 1px; }
+  .book-link > span { min-width: 0; }
+  .book-link .ui-icon { width: 14px; height: 14px; }
+  .book-link:hover { color: var(--text); }
+  .rule-n { font-weight: 500; font-variant-numeric: tabular-nums; text-transform: none; }
+  .lvl { display: inline-flex; align-items: center; gap: 4px; border: none; padding: 0; font-weight: 500; vertical-align: middle; }
+  .lvl .ui-icon { width: 15px; height: 15px; }
+  .lvl-learning, .lvl-practicing, .lvl-living { color: var(--practicing-text); }
   .tick::before { border-color: var(--tick-ring); }
-  .tick.on { color: var(--on-grad); }
-  .tick.on::before { background: var(--grad-accent); border-color: transparent; box-shadow: var(--tick-glow); }
-  .book-tag { border-radius: 999px; padding: 3px 9px; }
-  .section-header {
-    border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass); padding-left: 16px;
-    box-shadow: inset 0 1px 0 var(--glass-hi), inset 4px 0 0 var(--bc, var(--border));
+  .tick.on::before { border-color: var(--trail); background: var(--trail); }
+  .card.done { background: var(--done-bg); }
+  .section-header { box-shadow: inset 3px 0 0 var(--bc); }
+  @media (max-width: 480px) {
+    .card:not(.open) { column-gap: 6px; padding: 12px 12px 12px 15px; }
+    .card:not(.open) .card-top-left { margin-bottom: 4px; }
+    .chip { padding-inline: 11px; }
+    .toolbar button { padding-inline: 10px; }
+    .rs-rank { flex: 1 1 auto; }
+    .rs-top { gap: 4px 7px; }
+    .rs-today { font-weight: 500; }
+    .rs-left { white-space: normal; }
   }
-  .section-header.sec-open { background: var(--glass-strong); }
-  @media (hover: hover) { .section-header:hover { background: var(--glass-strong); } }
-  @supports (color: color-mix(in srgb, red, blue)) {
-    .card:not(.done) { --wash: linear-gradient(100deg, color-mix(in srgb, var(--bc, transparent) var(--wash-mix), transparent), transparent 52%); background: var(--wash), var(--glass); }
-    .spotlight {
-      --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--bc, var(--green)) 24%, transparent), transparent 62%);
-      background: var(--wash), var(--glass);
-      box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 50px -30px color-mix(in srgb, var(--bc, var(--green)) var(--glow-mix), transparent);
-    }
-    .challenge {
-      --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--amber-fill) 20%, transparent), transparent 62%);
-      background: var(--wash), var(--glass);
-      box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 50px -30px color-mix(in srgb, var(--amber-fill) var(--glow-mix), transparent);
-    }
-    .challenge.finished { --wash: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--green) 22%, transparent), transparent 62%); }
+  @media (max-width: 359px) {
+    .rs-top { display: flex; }
+    .rs-pts { order: 3; }
+    .rs-today { order: 2; }
+    .rs-rank { flex: 1 1 48%; }
+    .masthead .book-navigation { gap: 6px; }
+    #btn-browse { padding-inline: 7px; gap: 5px; }
+    #btn-browse > .ui-icon:last-child { display: none; }
+    #btn-browse .filter-count { margin-left: auto; }
   }
+
+  /* First visit: use the same landscape and type as a populated mission. */
+  #empty-box .empty { padding: 20px 0 32px; border: none; background: transparent; max-width: 630px; margin-inline: auto; }
+  #empty-box .summit-art { width: min(100%, 380px); margin: 0 auto 16px; }
+  #empty-box .empty strong { margin: 0 auto 12px; }
+  #empty-box .empty p { font-size: 0.96rem; color: var(--text-dim); max-width: 44ch; margin: 0 auto 20px; }
+  body.lib-empty .toolbar input, body.lib-empty #btn-find, body.lib-empty .book-navigation #btn-browse { display: none; }
+  body.lib-empty .masthead { flex-wrap: nowrap; gap: 8px; }
+  body.lib-empty .masthead header { flex: 1 1 auto; }
+  body.lib-empty .book-navigation { flex: 0 0 auto; }
+  body.lib-empty .toolbar { margin: 0; padding: 0; position: static; justify-content: flex-end; }
+  body.lib-empty .toolbar #btn-more { font-weight: 500; color: var(--text-dim); background: transparent; border-color: transparent; }
 
   /* sheets, the dashboard, the reward card, the toast */
   .modal { border-color: var(--glass-border); border-radius: 22px 22px 0 0; box-shadow: var(--sheet-shadow); }
@@ -1721,12 +1751,10 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   }
   .rename-field, .sync-row input, .picker-sort-label select, .mission-plan, .plan-form { border-radius: 12px; }
   .hist-stat, .dash-level { border-radius: 14px; }
-  .dash-hero { border-radius: 18px; background: radial-gradient(120% 100% at 0% 0%, var(--hero-glow), transparent 60%), var(--surface-2); }
-  .dash-num { background: var(--fire-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .dash-col.counted .dash-bar { background: var(--bar-grad); }
-  .hist-day.lv3 { background: var(--grad-accent); color: var(--on-grad); }
-  .rw-level { border-radius: 16px; background: var(--strip-grad), var(--surface-2); }
-  .reward-card { border-radius: 22px; background: var(--strip-grad), var(--surface); box-shadow: var(--card-shadow-pop), 0 0 50px -20px var(--amber-glow); }
+  .dash-hero, .rw-level { border-radius: var(--radius); background: var(--surface-2); }
+  .dash-num { color: var(--sun-ink); }
+  .dash-col.counted .dash-bar, .hist-day.lv3 { background: var(--trail); color: var(--on-accent); }
+  .reward-card { border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow-pop); }
   #toast {
     border-radius: 16px; border-color: var(--glass-border); background: var(--toast-bg); box-shadow: var(--toast-shadow);
     -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
@@ -1854,15 +1882,22 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 400px) {
     .ring-box { flex-direction: column; gap: 2px; }
-    .ring-label { text-align: center; }
+    .ring-label { font-size: 0; }
+    .ring-label strong { font-size: 0.75rem; line-height: 1; color: var(--trail); }
   }
 </style>
 </head>
 <body>
 <!-- Lucide 1.8.0 icons, ISC/MIT; see LUCIDE-LICENSE.txt. -->
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+<symbol id="ui-Medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"></path><path d="M11 12 5.12 2.2"></path><path d="m13 12 5.88-9.8"></path><path d="M8 7h8"></path><circle cx="12" cy="17" r="5"></circle><path d="M12 18v-2h-.5"></path></symbol>
+<symbol id="ui-Flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></symbol>
+<symbol id="ui-Sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></symbol>
+<symbol id="ui-Trees" viewBox="0 0 24 24"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"></path><path d="M7 16v6"></path><path d="M13 19v3"></path><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"></path></symbol>
+<symbol id="ui-Leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></symbol>
+<symbol id="ui-Trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path></symbol>
 <symbol id="ui-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
 <symbol id="ui-Target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
 <symbol id="ui-Flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></symbol>
@@ -1900,6 +1935,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 <div class="drop-overlay">Drop PDF to add to library</div>
 
 <div class="wrap">
+  <div class="masthead">
   <header>
     <div class="brand">
       <img class="brand-icon" src="icon-192.png" alt="" width="40" height="40">
@@ -1912,7 +1948,6 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
       <button class="streak-badge" id="streak" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
       <div class="ring-box" role="progressbar" aria-label="Today's focus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <svg class="ring" viewBox="0 0 52 52">
-          <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--ring-a)"></stop><stop offset="1" style="stop-color: var(--ring-b)"></stop></linearGradient></defs>
           <circle class="track" cx="26" cy="26" r="22"></circle>
           <circle class="bar" id="ring-bar" cx="26" cy="26" r="22"></circle>
           <text id="ring-text" x="26" y="26">0</text>
@@ -1922,22 +1957,21 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
     </div>
   </header>
 
-  <div id="sync-alert" role="status" hidden></div>
-
   <nav class="book-navigation" aria-label="Book navigation">
     <button id="btn-browse" aria-haspopup="dialog" aria-controls="book-picker"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ui-Library"></use></svg><span>Browse books</span><span class="filter-count" id="browse-count">0</span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#ui-ChevronRight"></use></svg></button>
     <button id="btn-find" data-icon="Search" title="Search your principles" aria-label="Search your principles"></button>
     <button id="btn-theme" title="Switch between light and dark" aria-label="Switch between light and dark"><svg class="ui-icon to-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ui-Sun"></use></svg><svg class="ui-icon to-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#ui-Moon"></use></svg></button>
   </nav>
-
-  <button class="reward-strip" id="reward-strip" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
+  </div>
+  <div id="sync-alert" role="status" hidden></div>
 
   <div id="grace-box"></div>
   <div id="spotlight-box"></div>
   <div id="challenge-box"></div>
+  <button class="reward-strip" id="reward-strip" hidden aria-haspopup="dialog" aria-controls="history-modal"></button>
 
   <div class="toolbar">
-    <input type="search" id="search" placeholder="Search principles…" aria-label="Search principles" autocomplete="off" enterkeyhint="search">
+    <input type="search" id="search" placeholder="Search…" aria-label="Search books and principles" autocomplete="off" enterkeyhint="search">
     <button id="btn-sort" data-icon="ListFilter" aria-haspopup="dialog" aria-controls="sort-modal" aria-label="Sort and filter your books" title="Sort your books: newest first, A–Z, or one letter">Sort</button>
     <button id="btn-more" data-icon="Ellipsis" aria-haspopup="dialog" aria-controls="more-modal" title="Add PDF, library, history, reminders, backup…">More</button>
   </div>
@@ -2165,7 +2199,7 @@ async function ensurePdfJs() {
 
 /* ================= Storage ================= */
 
-const APP_VERSION = 'v65 · 2026-12-13 (new look: Aurora)';
+const APP_VERSION = 'v66 · 2026-12-21 (Summit)';
 const STORE_KEY = 'mastery_data';
 
 const PALETTE = [
@@ -2676,7 +2710,8 @@ function masteryOf(uid) {
 function lvlBadge(uid) {
   const m = masteryOf(uid);
   if (!m) return '';
-  return `<span class="lvl lvl-${m.key}" title="${m.label} — lived ${m.n} day${m.n === 1 ? '' : 's'} in the last ${HISTORY_DAYS}">${m.icon}<span class="lvl-word"> ${m.label}</span></span>`;
+  const icon = { learning: 'Sprout', practicing: 'Leaf', living: 'Trees', mastered: 'Trophy' }[m.key];
+  return `<span class="lvl lvl-${m.key}" title="${m.label} — lived ${m.n} day${m.n === 1 ? '' : 's'} in the last ${HISTORY_DAYS}">${uiIcon(icon)}<span class="lvl-word">${m.label}</span></span>`;
 }
 
 // ticks that still point at an existing rule (stale ids can appear after a book is re-imported on another device)
@@ -3385,7 +3420,7 @@ const pickerSeriesOpen = new Map();
 function bookTag(book, uid) {
   const name = esc(bookShort(book)), color = tint(book);
   return uid
-    ? `<span class="book-tag book-link" role="link" tabindex="0" data-goto="${uid}" title="Open ${name}" style="background:${color}">${name}<span aria-hidden="true"> ›</span></span>`
+    ? `<span class="book-tag book-link" role="link" tabindex="0" data-goto="${uid}" title="Open ${name}" style="--bc:${color}"><span>${name}</span>${uiIcon('ChevronRight')}</span>`
     : `<span class="book-tag" style="background:${color}">${name}</span>`;
 }
 
@@ -3557,7 +3592,7 @@ function renderProgress(fromTick) {
   // inside the circle; a Focus of 100 or more shows the done count alone (the label
   // beside the ring and the line under the title carry the rest).
   $('ring-text').textContent = total >= 100 ? String(done) : `${done}/${total}`;
-  $('ring-label').innerHTML = `${pct}% of<br>focus done`;
+  $('ring-label').innerHTML = `<strong>${pct}%</strong>Focus done`;
   $('ring-label').closest('.ring-box').title = `${done} of today's ${total} focus rules lived (${pct}%)`;
   $('ring-label').closest('.ring-box').setAttribute('aria-valuenow', String(pct));
   $('ring-label').closest('.ring-box').setAttribute('aria-valuetext', `${done} of ${total} focus principles completed`);
@@ -3585,9 +3620,9 @@ function missionPlanHtml(m, done) {
   if (planEditing) {
     return `<form class="plan-form" id="plan-form">
       <label for="plan-when">When…</label>
-      <input id="plan-when" class="rename-field" maxlength="140" autocomplete="off" placeholder="I sit down at my desk at 9" value="${esc(m.when || '')}">
+      <input id="plan-when" class="rename-field" maxlength="140" autocomplete="off" placeholder="I sit down at 9" value="${esc(m.when || '')}">
       <label for="plan-will">I will…</label>
-      <input id="plan-will" class="rename-field" maxlength="140" autocomplete="off" placeholder="write my top 3 tasks before opening my phone" value="${esc(m.will || '')}">
+      <input id="plan-will" class="rename-field" maxlength="140" autocomplete="off" placeholder="list my top 3 tasks" value="${esc(m.will || '')}">
       <div class="plan-hint">Pick a real moment in today. A specific "when" is what makes it happen.</div>
       <div class="plan-actions">
         <button type="button" id="plan-skip">${m.when || m.will ? 'Cancel' : 'Skip'}</button>
@@ -3627,6 +3662,19 @@ function renderSpotlight() {
   // the rule's action, labelled — left out while the full rule is open (it is in there too)
   const std = (uid, rule) => rule.standard && todayOpenUid !== uid
     ? `<div class="std">${rule.today && rule.standard === rule.today ? '<span class="std-label">Today’s action</span>' : ''}${esc(rule.standard)}</div>` : '';
+  const intro = ({ book, uid, rule }, heading, note) => `
+    <div class="mission-intro">
+      <div class="mission-info">
+        ${heading}
+        <div class="mission-meta">${bookTag(book, uid)}<span class="rule-n">Rule ${esc(rule.n)}</span>${lvlBadge(uid)}</div>
+      </div>
+      <div class="summit-art" aria-hidden="true"></div>
+      <div class="mission-lead">
+        <h2>${esc(rule.title)}</h2>
+        ${std(uid, rule)}
+        ${note ? `<p class="mission-note">${esc(note)}</p>` : ''}
+      </div>
+    </div>`;
   // collapsing a long rule from its bottom: bring the panel's top back on screen
   const backToTop = (closing) => {
     if (!closing || box.getBoundingClientRect().top >= 0) return;
@@ -3652,7 +3700,7 @@ function renderSpotlight() {
       box.innerHTML = `
         <button class="today-fold mission-fold" id="mission-unfold" aria-expanded="false" title="Show today's mission">
           <span class="fold-copy">
-            <span class="kicker">⚔️ Today's mission · ✓ accomplished</span>
+            <span class="kicker">${uiIcon('Check')} Today's mission complete</span>
             <span class="fold-title">Rule ${rule.n} — ${esc(rule.title)}</span>
           </span>${uiIcon('ChevronDown')}
         </button>`;
@@ -3661,16 +3709,13 @@ function renderSpotlight() {
     }
     // what living it does for today: one mission is enough to keep the streak
     const s = computeStreak(), counts = dayCounts(currentDay);
-    const why = done ? '✓ accomplished' : counts ? 'live this one rule today'
-      : s > 0 ? `live it to keep 🔥 ${s}` : 'live it to start your 🔥';
+    const why = done || counts ? '' : s > 0 ? `Keep your ${s}-day streak going.` : 'Complete this mission to start a streak.';
+    const heading = done && !planEditing
+      ? `<div class="fold-head"><div class="kicker">${uiIcon('Check')} Mission complete</div><button class="link-btn fold-btn" id="mission-fold" aria-expanded="true" title="Fold today's mission away" aria-label="Fold today's mission away">${uiIcon('ChevronUp')}</button></div>`
+      : `<div class="kicker">${uiIcon('Flag')} Today's mission</div>`;
     box.innerHTML = `
-      <div class="spotlight mission ${done ? 'accomplished' : ''}" style="--bc:${done ? 'var(--green)' : tint(book)}">
-        ${done && !planEditing
-          ? `<div class="fold-head"><div class="kicker">⚔️ Today's mission · ✓ accomplished</div><button class="link-btn fold-btn" id="mission-fold" aria-expanded="true" title="Fold today's mission away" aria-label="Fold today's mission away">${uiIcon('ChevronUp')}</button></div>`
-          : `<div class="kicker">⚔️ Today's mission · ${why}</div>`}
-        <div class="mission-meta">${bookTag(book, uid)}${lvlBadge(uid)}</div>
-        <h2>Rule ${rule.n} — ${esc(rule.title)}</h2>
-        ${std(uid, rule)}
+      <div class="spotlight mission ${done ? 'accomplished' : ''}">
+        ${intro(mission, heading, why)}
         ${body(uid, rule)}
         ${missionPlanHtml(mEntry, done)}
         <div class="spot-actions">
@@ -3707,16 +3752,12 @@ function renderSpotlight() {
 
   const spot = spotlightRule();
   if (!spot) { box.innerHTML = ''; return; }
-  const why = spot.random ? 'random pick'
-    : spot.score >= NEVER_TICKED ? 'never lived yet'
-    : spot.score === 1 ? 'last lived yesterday'
-    : `not lived in ${spot.score} days`;
+  const why = spot.random ? 'Random pick' : spot.score >= NEVER_TICKED ? 'Not yet practiced'
+    : spot.score === 0 ? 'Practiced today' : spot.score === 1 ? 'Last practiced yesterday'
+    : `Last practiced ${spot.score} days ago`;
   box.innerHTML = `
-    <div class="spotlight mission" style="--bc:${tint(spot.book)}">
-      <div class="kicker">⚔️ Suggested mission · living it counts today</div>
-      <div class="mission-meta">${bookTag(spot.book, spot.uid)}${lvlBadge(spot.uid)}<span class="rule-n">Suggested · ${why}</span></div>
-      <h2>Rule ${spot.rule.n} — ${esc(spot.rule.title)}</h2>
-      ${std(spot.uid, spot.rule)}
+    <div class="spotlight mission suggested">
+      ${intro(spot, `<div class="kicker">${uiIcon('Sparkles')} Suggested mission</div>`, why)}
       ${body(spot.uid, spot.rule)}
       <div class="spot-actions">
         <button class="primary-btn" id="mission-pick" title="Choose this rule as your focus for today">${buttonContent('Flag', "Set today's mission")}</button>
@@ -4744,7 +4785,7 @@ function cardHtml(book, rule, uid, showTag, snippet = '', needles = null) {
     <div class="card-top">
       <div class="card-top-left${growPick(uid) ? ' has-grow' : ''}">
         ${showTag ? bookTag(book, uid) : ''}
-        <span class="rule-n">RULE ${rule.n}</span>
+        <span class="rule-n">Rule ${esc(rule.n)}</span>
         <span class="lvl-slot">${lvlBadge(uid)}</span>
         ${growPick(uid) ? `<span class="grow-tag" title="Back in today's Focus to grow: live it again to move it up a level">↻ grow</span>` : ''}
       </div>
@@ -4819,13 +4860,13 @@ function renderEmptyState() {
       : 'Pick a rules PDF from Files to import your first book.';
   const html = `
       <div class="empty">
-        <strong>${bringing ? '⏳ Bringing your library from your account…' : 'Your library is empty'}</strong>
-        <p>Each day: pick one rule as your mission, live it, tick it — that keeps your 🔥 streak.</p>
+        <div class="summit-art" aria-hidden="true"></div>
+        <strong>${bringing ? 'Loading your library…' : 'Start your library'}</strong>
         ${waiting ? '<p>You\'re offline: the library from your account will arrive once you\'re connected.</p>' : ''}
         ${bringing ? '' : `<p>${pick}</p>
         <div class="empty-actions">
           ${signedOut ? `<button class="primary-btn" id="empty-signin">Sign in to bring your library</button>` : ''}
-          <button id="empty-import">${buttonContent('Upload', 'Import a PDF')}</button>
+          <button id="empty-import" class="${signedOut ? '' : 'primary-btn'}">${buttonContent('Upload', 'Import a PDF')}</button>
         </div>`}
       </div>`;
   if (html === _emptyHtml) return;   // unchanged → leave it (keeps keyboard focus)
@@ -5331,7 +5372,7 @@ function renderStreak() {
     // the badge gets a red edge (see EVENING_HOUR)
     const counted = dayCounts(currentDay), pending = s > 0 && !counted;
     el.hidden = false;
-    const html = `<span class="fl">🔥</span> ${s}${counted ? ' ✓' : ''}`;
+    const html = `<span class="fl">${uiIcon('Flame')}</span> ${s}${counted ? ' ✓' : ''}`;
     if (el._html !== html) { el.innerHTML = html; el._html = html; }   // (left alone when unchanged: the flame's flicker isn't restarted)
     el.classList.toggle('zero', s === 0);
     el.classList.toggle('banked', counted);
@@ -5658,11 +5699,12 @@ function renderRewards() {
     const nx = headlineReward(st);
     // the numbers say what the bar shows: the points made in this level, of the level's size
     strip.innerHTML = `
-      <span class="rs-top"><span class="rs-level">Level ${st.level}</span><span class="rs-rank">${esc(st.rank)}</span>
+      <span class="rs-top"><span class="rs-level">${uiIcon('Medal')} Level ${st.level}</span><span class="rs-rank">${esc(st.rank)}</span>
         ${st.today > 0 ? `<span class="rs-today">+${fmtNum(st.today)} today</span>` : ''}
         <span class="rs-pts">${fmtNum(st.points - st.from)} / ${fmtNum(st.to - st.from)} pts</span></span>
       <span class="rs-track"><span class="rs-fill" style="width:${pct}%"></span></span>
-      <span class="rs-next">${nx ? `Next reward: <b>${nx.set.icon} ${esc(nx.set.title(nx.n))}</b> <span class="rs-left">· ${esc(leftText(nx))}</span>` : '🏆 Every reward earned — legendary.'}</span>`;
+      <span class="rs-next">${nx ? `Next reward: <b>${esc(nx.set.title(nx.n))}</b> <span class="rs-left">· ${esc(leftText(nx))}</span>` : 'Every reward earned'}</span>
+      ${uiIcon('ChevronRight')}`;
     // points you have just earned here: the bar grows from where it stood, and the number jumps
     const was = lastStrip;
     lastStrip = { level: st.level, pct, points: st.points };
